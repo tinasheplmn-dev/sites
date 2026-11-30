@@ -1,0 +1,19 @@
+# Tafel (mettafel.nl)
+
+> Tafel bouwt voor restaurants en afhaalzaken in Nederland een eigen website met online bestellen en reserveren, zonder commissie per bestelling. Betalingen lopen via de eigen Mollie-rekening van de zaak. Tafel verhuist de vaste gasten van bezorgplatforms (Thuisbezorgd, Uber Eats, Deliveroo) naar het eigen kanaal met een overstapcampagne van zes weken.
+
+## Feiten
+- Prijzen: Serveer €79 per maand (inrichting €950), Tafel Compleet €109 per maand (inrichting €1.500), Volle Zaal €149 per maand (inrichting €2.500). Prijzen exclusief btw, maandelijks opzegbaar, 0% commissie, €0 per bestelling.
+- Onderdelen: website, online bestellen (afhalen en eigen bezorging), reserveren, keukenscherm met belsignaal, bonprinter, overstapcampagne.
+- Vijf beloften in het contract: geld rechtstreeks op eigen rekening; geen bestelling raakt zoek; maandelijks opzegbaar met data-export; AVG-verwerkersovereenkomst; één aanspreekpunt met naam en nummer.
+- Gratis online-scan: typ de zaaknaam en krijg een score op 100 voor website, vindbaarheid in Google en AI-zoekmachines, concurrentie, gastervaring, Google-bedrijfsprofiel en commissie.
+- Contact: info@mettafel.nl, WhatsApp +31 6 36 50 35 09.
+
+## Pagina's
+- [Home](https://mettafel.nl/): wat Tafel is, de commissie-checker, prijzen, de vijf beloften
+- [Gratis scan](https://mettafel.nl/scan): de online-scan voor restaurants
+- [Hoe het werkt](https://mettafel.nl/hoe-het-werkt): website, bestellen, reserveren, keuken, overstapcampagne
+- [Prijzen](https://mettafel.nl/prijzen): de drie pakketten en de commissie-checker
+- [Over ons](https://mettafel.nl/over-ons): wie Tafel bouwt
+- [Contact](https://mettafel.nl/contact): een gratis gesprek plannen
+- English: https://mettafel.nl/en/

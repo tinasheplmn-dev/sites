@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<base href="/sites/mettafel/">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inloggen | Tafel</title>
+<meta name="description" content="Log in op je Tafel-omgeving: bestellingen, reserveringen, menukaart en cijfers van je zaak.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mettafel.nl/inloggen">
+<link rel="alternate" hreflang="nl" href="https://mettafel.nl/inloggen">
+<link rel="alternate" hreflang="en" href="https://mettafel.nl/en/login">
+<meta name="theme-color" content="#0B1F18">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/onest-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/motion.css">
+<style>
+  .inlog { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--papier); }
+  .inlog-links { background-color: var(--groen-diep); background-image: radial-gradient(70% 55% at 30% 0%, rgba(185,138,68,.3), transparent 70%), var(--verloop-groen); color: var(--papier); padding: clamp(2rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+  .inlog-links::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(246,243,236,.09) 1px, transparent 1.2px); background-size: 24px 24px; mask-image: radial-gradient(70% 70% at 40% 40%, #000, transparent); -webkit-mask-image: radial-gradient(70% 70% at 40% 40%, #000, transparent); pointer-events: none; }
+  .inlog-links > * { position: relative; }
+  .inlog-links .logo { color: var(--papier); }
+  .inlog-links h1 { font-size: clamp(2rem, 3.4vw, 3.2rem); max-width: 14ch; margin-top: 1rem; }
+  .inlog-links p { color: var(--dim-op-donker); margin-top: 1rem; max-width: 42ch; }
+  .inlog-links .bon { max-width: 360px; margin-top: 2.5rem; rotate: -1.5deg; }
+  .inlog-links .voetnoot { font-family: var(--mono); font-size: .76rem; letter-spacing: .06em; color: var(--dim-op-donker); margin-top: 2rem; }
+  .inlog-rechts { display: grid; place-content: center; padding: clamp(2rem, 5vw, 4rem) var(--gutter); }
+  .inlog-vak { width: min(420px, 100%); }
+  .inlog-vak h2 { font-size: 1.9rem; }
+  .inlog-vak p.dim { margin-top: .5rem; }
+  .veld { display: grid; gap: .4rem; margin-top: 1.2rem; }
+  .veld label { font-weight: 500; font-size: .95rem; }
+  .veld input { width: 100%; min-height: 54px; padding: .8rem 1rem; border-radius: var(--radius-klein); border: 1.5px solid var(--lijn); background: var(--kaart); font-size: 1rem; }
+  .veld input:focus { outline: 0; border-color: var(--messing); box-shadow: 0 0 0 3px rgba(185,138,68,.25); }
+  .veld .rij { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .veld .rij a { font-size: .88rem; color: var(--messing-tekst); text-decoration: underline; text-underline-offset: 3px; }
+  .inlog-vak .knop { width: 100%; margin-top: 1.4rem; }
+  .inlog-melding { margin-top: 1rem; padding: .9rem 1rem; border-radius: var(--radius-klein); background: var(--salie); color: var(--groen); font-size: .95rem; display: none; }
+  .inlog-melding.aan { display: block; }
+  .inlog-vak .onder { margin-top: 1.6rem; font-size: .92rem; color: var(--dim); }
+  .inlog-vak .onder a { color: var(--groen); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .terug { position: absolute; top: 1.2rem; right: 1.4rem; font-family: var(--mono); font-size: .8rem; letter-spacing: .06em; }
+  @media (max-width: 860px) { .inlog { grid-template-columns: 1fr; } .inlog-links { min-height: 46vh; } .inlog-links .bon { display: none; } .terug { position: static; display: inline-block; margin-bottom: 1rem; } }
+</style>
+</head>
+<body>
+<main class="inlog" id="main">
+  <section class="inlog-links" aria-label="Over Tafel">
+    <div>
+      <a class="logo" href="index.html" aria-label="Tafel, naar de homepage">TAFEL<span class="punt">.</span></a>
+      <h1>Jouw zaak, jouw cijfers, jouw gasten.</h1>
+      <p>Bestellingen, reserveringen, menukaart en het scorebord van je zaak. Alles op één plek, van jou.</p>
+      <div class="bon" aria-hidden="true">
+        <div class="bon-kop"><b>Vandaag</b><small>scorebord · za 18.12</small></div>
+        <div class="bon-regel"><span>Directe bestellingen</span><span class="mono">38</span></div>
+        <div class="bon-regel"><span>Reserveringen</span><span class="mono">12</span></div>
+        <div class="bon-regel"><span>Omzet via eigen site</span><span class="mono">€1.247</span></div>
+        <div class="bon-regel totaal"><span>Commissie bespaard</span><span class="ok">€174,58</span></div>
+      </div>
+    </div>
+    <p class="voetnoot">Zonder commissie · Jouw gasten, jouw gegevens · Eén aanspreekpunt</p>
+  </section>
+  <section class="inlog-rechts" aria-labelledby="inlog-kop">
+    <a class="terug" href="index.html">← mettafel.nl</a>
+    <div class="inlog-vak">
+      <h2 id="inlog-kop">Inloggen</h2>
+      <p class="dim">Met het e-mailadres dat je bij de inrichting hebt opgegeven.</p>
+      <form data-inlog novalidate>
+        <div class="veld">
+          <label for="email">E-mailadres</label>
+          <input id="email" name="email" type="email" autocomplete="username" inputmode="email" required placeholder="naam@jouwzaak.nl">
+        </div>
+        <div class="veld">
+          <div class="rij"><label for="wachtwoord">Wachtwoord</label><a href="#" data-vergeten>Wachtwoord vergeten?</a></div>
+          <input id="wachtwoord" name="wachtwoord" type="password" autocomplete="current-password" required placeholder="••••••••••">
+        </div>
+        <button class="knop knop-messing" type="submit">Inloggen <span class="pijl">→</span></button>
+        <div class="inlog-melding" data-melding role="status" aria-live="polite"></div>
+      </form>
+      <p class="onder">Nog geen Tafel? <a href="scan.html">Begin met de gratis scan</a> of <a href="https://wa.me/31636503509?text=Hoi%20Tafel%2C%20ik%20kan%20niet%20inloggen." rel="noopener">app ons</a> als je er niet in komt.</p>
+    </div>
+  </section>
+</main>
+<script>
+/* Inloggen: de backend volgt. Tot die tijd legt het formulier uit wat er gebeurt,
+   zonder iets te versturen. De echte koppeling komt op POST /api/inloggen. */
+(function () {
+  var form = document.querySelector('[data-inlog]');
+  var melding = document.querySelector('[data-melding]');
+  function zeg(t) { melding.textContent = t; melding.classList.add('aan'); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.email.value || !form.wachtwoord.value) { zeg('Vul je e-mailadres en wachtwoord in.'); return; }
+    zeg('De klantomgeving wordt op dit moment overgezet. Je ontvangt per e-mail bericht zodra je hier kunt inloggen. Dringend? App ons.');
+  });
+  document.querySelector('[data-vergeten]').addEventListener('click', function (e) {
+    e.preventDefault();
+    zeg('Stuur een berichtje naar info@mettafel.nl, dan zetten we een nieuw wachtwoord voor je klaar.');
+  });
+})();
+</script>
+</body>
+</html>
