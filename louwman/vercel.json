@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/diensten/:dienst", "destination": "/:dienst", "permanent": true },
+    { "source": "/schilder/:plaats/:dienst", "destination": "/schilder-:plaats", "permanent": true },
+    { "source": "/schilder/:plaats", "destination": "/schilder-:plaats", "permanent": true }
+  ]
+}
