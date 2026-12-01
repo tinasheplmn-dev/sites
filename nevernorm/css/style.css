@@ -936,3 +936,33 @@ details[open] > summary .wissel { transform: rotate(45deg); background: var(--me
 @media (max-width: 860px) { .tweeluik .vlak { min-height: 0; } .tweeluik .vlak .uitleg { margin-top: .6rem; } }
 /* de spuitbus blijft altijd links van de tekst: schuif de rebel zo nodig iets naar links */
 @media (min-width: 861px) { .hero-rebel { left: min(max(-8vw, calc(50% - 840px)), calc(100vw - max(var(--gutter), 50vw - 620px) - min(46.5vw, 690px) - 16px - 0.91 * clamp(660px, calc(100svh - 106px), 900px))); } }
+
+/* hero, ronde 4: kop iets lager, kernzin, vier voordelen als gestempelde iconen */
+@media (min-width: 861px) {
+  .hero-inhoud { top: clamp(1.6rem, calc(11vh - 2.6rem), 4.4rem); }
+  .hero-lead { margin-top: clamp(.9rem, 2.4vh, 1.6rem); }
+  .hero-knoppen { margin-top: clamp(1.3rem, 3.2vh, 2.2rem); }
+}
+.hero-lead { max-width: 21em !important; }
+.hero-voordelen { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: .75rem 1.8rem; margin-top: clamp(1.1rem, 2.8vh, 1.8rem); animation: op .7s var(--vlot) 1.5s both; }
+.hero-voordelen li { display: flex; align-items: center; gap: .7rem; font-size: .98rem; font-weight: 800; line-height: 1.2; }
+.stempelico { flex: none; display: grid; place-items: center; width: 34px; height: 34px; background: var(--inkt); color: var(--merk); transform: rotate(-4deg); box-shadow: 3px 3px 0 var(--merk); }
+.hero-voordelen li:nth-child(even) .stempelico { transform: rotate(3deg); }
+.stempelico .ico { width: 17px; height: 17px; stroke-width: 2.4; }
+@media (max-width: 860px) {
+  .hero-voordelen { grid-template-columns: 1fr 1fr; gap: .7rem 1rem; margin-top: 1.1rem; }
+  .hero-voordelen li { font-size: .86rem; gap: .55rem; }
+  .stempelico { width: 30px; height: 30px; }
+  .stempelico .ico { width: 15px; height: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-voordelen { animation: none; } }
+.vragen .sectiekop h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); }
+
+/* spuitwolk boven de footer: zachte randen, geen harde snijlijnen meer, en de wolk
+   begint achter de letters zodat er geen begin- of eindpunt te zien is */
+.slot .wolk { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, rgba(0,0,0,.6) 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, rgba(0,0,0,.6) 70%, transparent 100%); opacity: .85; }
+.slot .wolk { right: max(-6%, calc(50% - 760px)); top: 14%; width: min(42vw, 600px); }
+.slot .wolk.l { left: max(-6%, calc(50% - 780px)); right: auto; top: 46%; width: min(30vw, 420px); }
+@media (min-width: 861px) { .hero-rebel { bottom: calc(-1.5% - 3.5vh - .5rem); } }
+.slot .lead { text-wrap: balance; }
+@media (max-width: 860px) { .hero-voordelen + .hero-knoppen { margin-top: 1.5rem; } }
