@@ -96,6 +96,7 @@
   }
   function stap(naam, staat, tekst) {
     var li = $('[data-stap="' + naam + '"]'); if (!li) return;
+    if (staat === 'loopt' && klaarStappen[naam]) return;
     li.className = staat;
     if (staat === 'loopt') status(tekst || li.textContent + '...');
     if (staat === 'klaar' || staat === 'mis') { klaarStappen[naam] = 1; balk(); }
