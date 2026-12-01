@@ -25,6 +25,38 @@
 </head>
 <body class="scanpagina">
 <a class="sr" href="#inhoud">Naar de inhoud</a>
+<svg class="verf-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+<filter id="spuit" x="-6%" y="-30%" width="112%" height="170%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="golf"/>
+<feDisplacementMap in="SourceGraphic" in2="golf" scale="5" xChannelSelector="R" yChannelSelector="G" result="vorm"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="korrel"/>
+<feDisplacementMap in="vorm" in2="korrel" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="rand"/>
+<feGaussianBlur in="vorm" stdDeviation="2.4" result="zacht"/>
+<feComponentTransfer in="zacht" result="gloed"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+<feGaussianBlur in="vorm" stdDeviation="8" result="wijd"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="2" result="ruis"/>
+<feColorMatrix in="ruis" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.6" result="stip"/>
+<feComposite in="wijd" in2="stip" operator="in" result="spikkel"/>
+<feComponentTransfer in="spikkel" result="spikkels"><feFuncA type="linear" slope="3"/></feComponentTransfer>
+<feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="11" result="vlek"/>
+<feColorMatrix in="vlek" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.45 1.14" result="dekking"/>
+<feComposite in="rand" in2="dekking" operator="in" result="laag"/>
+<feMerge><feMergeNode in="spikkels"/><feMergeNode in="gloed"/><feMergeNode in="laag"/></feMerge>
+</filter>
+<filter id="spuit-klein" x="-4%" y="-30%" width="108%" height="160%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="6" result="golf"/>
+<feDisplacementMap in="SourceGraphic" in2="golf" scale="3" xChannelSelector="R" yChannelSelector="G" result="vorm"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="3" result="korrel"/>
+<feDisplacementMap in="vorm" in2="korrel" scale="2" xChannelSelector="R" yChannelSelector="G" result="rand"/>
+<feGaussianBlur in="vorm" stdDeviation="1.6" result="zacht"/>
+<feComponentTransfer in="zacht" result="gloed"><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+<feGaussianBlur in="vorm" stdDeviation="5" result="wijd"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="8" result="ruis"/>
+<feColorMatrix in="ruis" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.8" result="stip"/>
+<feComposite in="wijd" in2="stip" operator="in" result="spikkel"/>
+<feComponentTransfer in="spikkel" result="spikkels"><feFuncA type="linear" slope="3"/></feComponentTransfer>
+<feMerge><feMergeNode in="spikkels"/><feMergeNode in="gloed"/><feMergeNode in="rand"/></feMerge>
+</filter></defs></svg>
 <div class="topbalk"><div class="wrap">
   <span class="links">Creative growth agency voor lokale ondernemers</span>
   <span><span class="sterren" aria-hidden="true">★★★★★</span> 4,8/5 · Live binnen 14 dagen</span>
@@ -63,17 +95,7 @@
   <img class="massa" src="assets/img/massa-1400.webp" srcset="assets/img/massa-800.webp 800w, assets/img/massa-1400.webp 1400w, assets/img/massa-2172.webp 2172w" sizes="(max-width: 640px) 220vw, 112vw" width="2172" height="524" alt="" decoding="async">
 </section>
 
-<section class="scan-bezig" id="scan-bezig" aria-label="De scan loopt" hidden>
-  <div class="wrap bezig-raster">
-    <div class="toestel" aria-hidden="true"><div class="scherm" id="bezig-scherm"><span class="straal"></span></div></div>
-    <div>
-      <span class="sticker roze">Scan loopt</span>
-      <h2 id="bezig-naam">We lichten je site door</h2>
-      <ol class="bezig-lijst" id="bezig-lijst" aria-live="polite"></ol>
-      <p class="bezig-noot">De snelheidsmeting van Google duurt het langst: meestal 15 tot 40 seconden.</p>
-    </div>
-  </div>
-</section>
+<section class="scan-bezig" id="scan-bezig" aria-label="De scan loopt" hidden></section>
 
 <section class="scan-rapport" id="scan-rapport" aria-label="Je scanrapport" hidden></section>
 

@@ -27,6 +27,38 @@
 </head>
 <body>
 <a class="sr" href="#inhoud">Naar de inhoud</a>
+<svg class="verf-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+<filter id="spuit" x="-6%" y="-30%" width="112%" height="170%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="golf"/>
+<feDisplacementMap in="SourceGraphic" in2="golf" scale="5" xChannelSelector="R" yChannelSelector="G" result="vorm"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="korrel"/>
+<feDisplacementMap in="vorm" in2="korrel" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="rand"/>
+<feGaussianBlur in="vorm" stdDeviation="2.4" result="zacht"/>
+<feComponentTransfer in="zacht" result="gloed"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+<feGaussianBlur in="vorm" stdDeviation="8" result="wijd"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="2" result="ruis"/>
+<feColorMatrix in="ruis" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.6" result="stip"/>
+<feComposite in="wijd" in2="stip" operator="in" result="spikkel"/>
+<feComponentTransfer in="spikkel" result="spikkels"><feFuncA type="linear" slope="3"/></feComponentTransfer>
+<feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="11" result="vlek"/>
+<feColorMatrix in="vlek" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.45 1.14" result="dekking"/>
+<feComposite in="rand" in2="dekking" operator="in" result="laag"/>
+<feMerge><feMergeNode in="spikkels"/><feMergeNode in="gloed"/><feMergeNode in="laag"/></feMerge>
+</filter>
+<filter id="spuit-klein" x="-4%" y="-30%" width="108%" height="160%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="6" result="golf"/>
+<feDisplacementMap in="SourceGraphic" in2="golf" scale="3" xChannelSelector="R" yChannelSelector="G" result="vorm"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="3" result="korrel"/>
+<feDisplacementMap in="vorm" in2="korrel" scale="2" xChannelSelector="R" yChannelSelector="G" result="rand"/>
+<feGaussianBlur in="vorm" stdDeviation="1.6" result="zacht"/>
+<feComponentTransfer in="zacht" result="gloed"><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+<feGaussianBlur in="vorm" stdDeviation="5" result="wijd"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="8" result="ruis"/>
+<feColorMatrix in="ruis" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.8" result="stip"/>
+<feComposite in="wijd" in2="stip" operator="in" result="spikkel"/>
+<feComponentTransfer in="spikkel" result="spikkels"><feFuncA type="linear" slope="3"/></feComponentTransfer>
+<feMerge><feMergeNode in="spikkels"/><feMergeNode in="gloed"/><feMergeNode in="rand"/></feMerge>
+</filter></defs></svg>
 <div class="topbalk"><div class="wrap">
   <span class="links">Creative growth agency voor lokale ondernemers</span>
   <span><span class="sterren" aria-hidden="true">★★★★★</span> 4,8/5 · Live binnen 14 dagen</span>
@@ -46,8 +78,8 @@
 <section class="hero" aria-label="Never the norm">
   <div class="hero-inhoud">
     <p class="sticker hero-oog">Creative growth agency<span class="breed"> · websites en marketing</span></p>
-    <h1 aria-label="Never the norm."><span class="nevel" aria-hidden="true"></span><span class="regel" aria-hidden="true">Never the</span><span class="regel roze" aria-hidden="true">norm.</span></h1>
-    <p class="lead">Wij geven lokale ondernemers de slagkracht van grote merken.<span class="breed"> Jouw zaak boven de massa uit.</span></p>
+    <h1 aria-label="Never the norm."><span class="nevel" aria-hidden="true"></span><span class="regel" aria-hidden="true"><span class="l" style="--r:-0.0deg;--y:0.004em">N</span><span class="l" style="--r:-1.9deg;--y:-0.015em">e</span><span class="l" style="--r:-0.3deg;--y:0.000em">v</span><span class="l" style="--r:-2.1deg;--y:0.023em">e</span><span class="l" style="--r:0.4deg;--y:-0.005em">r</span> <span class="l" style="--r:-1.1deg;--y:0.017em">t</span><span class="l" style="--r:0.8deg;--y:-0.025em">h</span><span class="l" style="--r:-0.0deg;--y:-0.016em">e</span><i class="drup" style="left:16%;--h:0.42em;--d:1.55s"></i><i class="drup" style="left:83%;--h:0.3em;--d:1.7s"></i></span><span class="regel roze" aria-hidden="true"><span class="l" style="--r:-0.8deg;--y:-0.017em">n</span><span class="l" style="--r:2.2deg;--y:-0.007em">o</span><span class="l" style="--r:0.8deg;--y:-0.015em">r</span><span class="l" style="--r:2.3deg;--y:-0.004em">m</span><span class="l" style="--r:-0.6deg;--y:-0.001em">.</span><i class="drup" style="left:9%;--h:0.55em;--d:2.05s"></i><i class="drup" style="left:47%;--h:0.34em;--d:2.2s"></i><i class="drup" style="left:73%;--h:0.62em;--d:2.1s"></i></span></h1>
+    <p class="lead hero-lead">Wij geven lokale ondernemers <span class="markeer">de slagkracht van grote merken.</span></p>
     <div class="hero-knoppen">
       <a class="knop groot" href="scan.html">Scan je website gratis <svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
       <a class="knop groot open" href="#pakketten">Bekijk de pakketten</a>
@@ -85,11 +117,11 @@
           <span class="sticker">De norm</span>
           <h3>Zo doet de massa het</h3>
           <ul>
-            <li><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg>Maanden wachten op je site</li>
             <li><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg>Een template met jouw logo erop</li>
-            <li><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg>Pas zien wat je krijgt als het af is</li>
+            <li><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg>Alle aandacht tot je tekent, daarna ben je een nummer</li>
             <li><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg>Een accountmanager als doorgeefluik</li>
-            <li><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg>Na de oplevering hoor je niemand meer</li>
+            <li><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg>Maanden wachten op je site</li>
+            <li><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg>Ziet er leuk uit, levert niks op</li>
           </ul>
         </div>
       </aside>
@@ -113,9 +145,10 @@
       <span class="sticker onthul">Gratis · klaar binnen een minuut</span>
       <h2 class="onthul" style="margin-top:1.1rem">Hoe staat jouw site ervoor?</h2>
       <p class="lead onthul">Typ je bedrijfsnaam of je webadres. Je krijgt een eerlijk rapport: waar je site klanten laat lopen, en wat je eraan doet.</p>
-      <form class="zoekveld onthul" action="scan.html" method="get" role="search" aria-label="Start de websitescan">
+      <form class="zoekveld onthul" action="scan.html" method="get" role="search" aria-label="Start de websitescan" data-scan-zoek>
         <label class="sr" for="scan-q">Bedrijfsnaam of webadres</label>
-        <input id="scan-q" name="q" type="text" placeholder="Bijv. Bakkerij Jansen of jouwzaak.nl" autocomplete="off" required>
+        <input id="scan-q" name="q" type="text" placeholder="Bijv. Bakkerij Jansen of jouwzaak.nl" autocomplete="off" aria-autocomplete="list" aria-controls="home-suggesties" required>
+        <ul class="suggesties" id="home-suggesties" role="listbox" aria-label="Gevonden bedrijven" hidden></ul>
         <button type="submit">Scan mijn site <svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></button>
       </form>
       <ul class="meetpunten onthul">
@@ -161,8 +194,15 @@
       <h2 class="onthul">Drie pakketten. <span class="roze">Eén prijs.</span></h2>
       <p class="lead onthul">Eenmalig, exclusief btw. Geen uurtje-factuurtje, geen verrassingen achteraf.</p>
     </div>
+    <form class="kiezer onthul" data-kiezer aria-label="Welk pakket past bij jou?">
+      <p class="kiezer-kop"><span class="sticker roze">Twijfel je?</span> Drie vragen, tien seconden.</p>
+      <fieldset><legend>Hoeveel pagina's heb je nodig?</legend><label><input type="radio" name="paginas" value="1"><span>1 of 2</span></label><label><input type="radio" name="paginas" value="2"><span>3 tot 5</span></label><label><input type="radio" name="paginas" value="3"><span>6 tot 10</span></label></fieldset>
+      <fieldset><legend>Heb je goede foto's en video?</legend><label><input type="radio" name="beeld" value="1"><span>Ja</span></label><label><input type="radio" name="beeld" value="3"><span>Nee, nog niet</span></label></fieldset>
+      <fieldset><legend>Gevonden worden in Google en AI?</legend><label><input type="radio" name="vind" value="1"><span>De basis is genoeg</span></label><label><input type="radio" name="vind" value="2"><span>Ja, vol gas</span></label></fieldset>
+      <p class="kiezer-uit" aria-live="polite"></p>
+    </form>
     <div class="pakketten">
-      <article class="pakket onthul" style="--i:0">
+      <article class="pakket onthul" style="--i:0" data-pakket="Debut">
   
   <div><h3 class="naam">Debut</h3><p class="belofte-regel">Sterk de markt op.</p></div>
   <p class="prijs"><b>€697</b><span>eenmalig<br>excl. btw</span></p>
@@ -170,7 +210,7 @@
   <ul class="vinklijst"><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Website tot 2 maatwerk pagina's</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Merk- en marketing-essentials</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Converterende teksten in jouw tone of voice</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>SEO-essentials voor betere vindbaarheid</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>1 feedbackronde</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Live binnen 14 dagen</span></li></ul>
   <a class="knop open" href="contact.html?pakket=Debut">Kies Debut <svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
 </article>
-      <article class="pakket top onthul" style="--i:1">
+      <article class="pakket top onthul" style="--i:1" data-pakket="Statement">
   <span class="sticker roze">Meest gekozen</span>
   <div><h3 class="naam">Statement</h3><p class="belofte-regel">Een merk dat niemand meer mist.</p></div>
   <p class="prijs"><b>€997</b><span>eenmalig<br>excl. btw</span></p>
@@ -178,7 +218,7 @@
   <ul class="vinklijst"><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Website tot 5 maatwerk pagina's</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Merk- en marketing-deepdive</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Geavanceerde SEO en vindbaarheid in AI-zoekmachines</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Eerste jaar hosting en onderhoud inbegrepen</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>2 feedbackrondes</span></li></ul>
   <a class="knop" href="contact.html?pakket=Statement">Kies Statement <svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
 </article>
-      <article class="pakket onthul" style="--i:2">
+      <article class="pakket onthul" style="--i:2" data-pakket="Icon">
   
   <div><h3 class="naam">Icon</h3><p class="belofte-regel">Hét merk in je markt.</p></div>
   <p class="prijs"><b>€1.497</b><span>eenmalig<br>excl. btw</span></p>
@@ -189,7 +229,7 @@
     </div>
     <details class="inbegrepen onthul" open data-mobiel-dicht>
       <summary><h3>Bij elke website inbegrepen</h3><span class="wissel"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></span></summary>
-      <ul class="vinklijst"><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Maatwerk ontwerp</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Performance analytics en inzichten</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Beheerdersdashboard: zelf aanpassen zonder tussenpersoon</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Gebouwd voor mobiel, tablet en desktop</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Snel en technisch strak, met SSL-beveiliging</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>SEO-basis: gevonden in Google én in AI-zoekmachines als ChatGPT</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Contactformulier, WhatsApp-knop en knoppen die converteren</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Koppeling met Google Analytics en je Google Bedrijfsprofiel</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>AVG-proof: cookiemelding en privacyverklaring</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Live binnen 14 dagen, met de Never Late en Never Settle Garantie</span></li></ul>
+      <ul class="vinklijst"><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Maatwerk ontwerp, geen template</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Inzicht in je bezoekers en leads</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Zelf aanpassen via je dashboard</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Strak op mobiel, tablet en desktop</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Snel, veilig en met SSL</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Gevonden in Google én ChatGPT</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>WhatsApp-knop en contactformulier</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Gekoppeld aan je Google-profiel</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>AVG-proof, met cookiemelding</span></li><li><span class="punt"><svg class="ico" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Never Late én Never Settle Garantie</span></li></ul>
     </details>
   </div>
 </section>
@@ -237,8 +277,8 @@
 </section>
 
 <section class="slot" aria-label="Aan de slag">
-  <img class="wolk" src="assets/img/spuitwolk.webp" width="536" height="330" alt="" loading="lazy" decoding="async">
-  <img class="wolk l" src="assets/img/spuitwolk.webp" width="536" height="330" alt="" loading="lazy" decoding="async">
+  <img class="wolk" src="assets/img/spuitwolk.webp" width="463" height="272" alt="" loading="lazy" decoding="async">
+  <img class="wolk l" src="assets/img/spuitwolk.webp" width="463" height="272" alt="" loading="lazy" decoding="async">
   <div class="wrap" style="position:relative;z-index:3">
     <h2 class="onthul">Blijf jij in de <span class="roze">massa</span> staan?</h2>
     <p class="lead onthul">Vraag vrijblijvend je websiteconcept aan. Binnen 3 dagen ligt het in je inbox.</p>

@@ -25,6 +25,38 @@
 </head>
 <body>
 <a class="sr" href="#inhoud">Naar de inhoud</a>
+<svg class="verf-defs" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+<filter id="spuit" x="-6%" y="-30%" width="112%" height="170%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="golf"/>
+<feDisplacementMap in="SourceGraphic" in2="golf" scale="5" xChannelSelector="R" yChannelSelector="G" result="vorm"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="korrel"/>
+<feDisplacementMap in="vorm" in2="korrel" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="rand"/>
+<feGaussianBlur in="vorm" stdDeviation="2.4" result="zacht"/>
+<feComponentTransfer in="zacht" result="gloed"><feFuncA type="linear" slope=".5"/></feComponentTransfer>
+<feGaussianBlur in="vorm" stdDeviation="8" result="wijd"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="2" result="ruis"/>
+<feColorMatrix in="ruis" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.6" result="stip"/>
+<feComposite in="wijd" in2="stip" operator="in" result="spikkel"/>
+<feComponentTransfer in="spikkel" result="spikkels"><feFuncA type="linear" slope="3"/></feComponentTransfer>
+<feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="11" result="vlek"/>
+<feColorMatrix in="vlek" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.45 1.14" result="dekking"/>
+<feComposite in="rand" in2="dekking" operator="in" result="laag"/>
+<feMerge><feMergeNode in="spikkels"/><feMergeNode in="gloed"/><feMergeNode in="laag"/></feMerge>
+</filter>
+<filter id="spuit-klein" x="-4%" y="-30%" width="108%" height="160%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="6" result="golf"/>
+<feDisplacementMap in="SourceGraphic" in2="golf" scale="3" xChannelSelector="R" yChannelSelector="G" result="vorm"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="3" result="korrel"/>
+<feDisplacementMap in="vorm" in2="korrel" scale="2" xChannelSelector="R" yChannelSelector="G" result="rand"/>
+<feGaussianBlur in="vorm" stdDeviation="1.6" result="zacht"/>
+<feComponentTransfer in="zacht" result="gloed"><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+<feGaussianBlur in="vorm" stdDeviation="5" result="wijd"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="8" result="ruis"/>
+<feColorMatrix in="ruis" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 14 -8.8" result="stip"/>
+<feComposite in="wijd" in2="stip" operator="in" result="spikkel"/>
+<feComponentTransfer in="spikkel" result="spikkels"><feFuncA type="linear" slope="3"/></feComponentTransfer>
+<feMerge><feMergeNode in="spikkels"/><feMergeNode in="gloed"/><feMergeNode in="rand"/></feMerge>
+</filter></defs></svg>
 <div class="topbalk"><div class="wrap">
   <span class="links">Creative growth agency voor lokale ondernemers</span>
   <span><span class="sterren" aria-hidden="true">★★★★★</span> 4,8/5 · Live binnen 14 dagen</span>
@@ -88,7 +120,7 @@
 </section>
 
 <section class="slot" aria-label="Aan de slag">
-  <img class="wolk" src="assets/img/spuitwolk.webp" width="536" height="330" alt="" loading="lazy" decoding="async">
+  <img class="wolk" src="assets/img/spuitwolk.webp" width="463" height="272" alt="" loading="lazy" decoding="async">
   <div class="wrap" style="position:relative;z-index:3">
     <h2 class="onthul">Klaar om <span class="roze">op te vallen?</span></h2>
     <p class="lead onthul">Vraag vrijblijvend je websiteconcept aan. Binnen 3 dagen ligt het in je inbox.</p>

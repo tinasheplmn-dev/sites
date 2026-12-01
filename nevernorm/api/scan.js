@@ -7,6 +7,11 @@
    GET /api/scan?actie=profiel&id=PLACE_ID      naam, adres, Google-score, of er een site is
    GET /api/scan?actie=inhoud&id=.. | &url=..   leest de homepage: vindbaarheid, conversie, techniek
    GET /api/scan?actie=meting&id=.. | &url=..   meet snelheid en gebruik op mobiel (PageSpeed)
+   GET /api/scan?actie=vindplaats&url=..        zoekt bij een webadres het Google-profiel
+   GET /api/scan?actie=buren&id=..              concurrenten in de buurt en de plek in Google
+   GET /api/scan?actie=social&id=.. | &url=..   sociale kanalen met profielgegevens
+   GET /api/scan?actie=kaart&lat=&lng=&zoom=    kaartbeeld in huisstijl (sleutel blijft op de server)
+   GET /api/scan?actie=beeld&u=..               beeldproxy voor Instagram en TikTok
 
    Veiligheid: een opgegeven adres wordt alleen gelezen als het een openbaar
    webadres is (geen interne of lokale adressen, ook niet na een doorverwijzing).
@@ -111,9 +116,15 @@ async function detail(id, mask) {
   const r = await json(`${BASIS}/places/${encodeURIComponent(id)}?languageCode=nl`, { headers: koppen(mask) }, 8000);
   return r.ok && r.data && r.data.id ? r.data : null;
 }
+async function fotoUrl(naam) {
+  const r = await json(`${BASIS}/${naam}/media?maxWidthPx=640&skipHttpRedirect=true&key=${KEY()}`, {}, 6000);
+  return r.ok && r.data && r.data.photoUri ? r.data.photoUri : null;
+}
+const kort = (t, n) => (t.length > n ? t.slice(0, n - 3).replace(/\s+\S*$/, '') + '...' : t);
 async function profiel(id) {
-  const d = await detail(id, 'id,displayName,formattedAddress,addressComponents,rating,userRatingCount,websiteUri,primaryTypeDisplayName');
+  const d = await detail(id, 'id,displayName,formattedAddress,addressComponents,location,rating,userRatingCount,websiteUri,googleMapsUri,photos,reviews,primaryTypeDisplayName');
   if (!d) return null;
+  const fotos = (await Promise.all((d.photos || []).slice(0, 5).map((f) => fotoUrl(f.name).catch(() => null)))).filter(Boolean);
   const vind = (t) => (d.addressComponents || []).find((c) => (c.types || []).includes(t));
   const plaats = vind('locality') || vind('postal_town');
   return {
@@ -126,8 +137,143 @@ async function profiel(id) {
     aantal: d.userRatingCount || 0,
     heeftSite: !!d.websiteUri,
     siteHost: d.websiteUri ? hostVan(d.websiteUri) : null,
+    lat: d.location ? d.location.latitude : null,
+    lng: d.location ? d.location.longitude : null,
+    fotos,
+    reviews: (d.reviews || []).filter((x) => x.text && x.text.text && x.rating >= 4).slice(0, 4).map((x) => ({
+      auteur: x.authorAttribution ? x.authorAttribution.displayName : '', score: x.rating, wanneer: x.relativePublishTimeDescription || '',
+      tekst: kort(x.text.text.replace(/\s+/g, ' '), 200),
+    })),
   };
 }
+
+/* ---------- buren: wie staan er bij Google naast je, en op welke plek sta jij ---------- */
+function afstandM(a, b) {
+  const R = 6371000, rad = (x) => x * Math.PI / 180;
+  const dLat = rad(b.latitude - a.latitude), dLng = rad(b.longitude - a.longitude);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.latitude)) * Math.cos(rad(b.latitude)) * Math.sin(dLng / 2) ** 2;
+  return Math.round(2 * R * Math.asin(Math.sqrt(h)));
+}
+async function buren(id) {
+  const d = await detail(id, 'id,displayName,location,addressComponents,primaryTypeDisplayName');
+  if (!d || !d.location) return null;
+  const vind = (t) => (d.addressComponents || []).find((c) => (c.types || []).includes(t));
+  const plaats = (vind('locality') || vind('postal_town') || {}).longText || '';
+  const soort = d.primaryTypeDisplayName ? d.primaryTypeDisplayName.text : '';
+  const term = (soort || (d.displayName || {}).text || '').toLowerCase() + (plaats ? ' ' + plaats : '');
+  const r = await json(`${BASIS}/places:searchText`, {
+    method: 'POST', headers: koppen('places.id,places.displayName,places.rating,places.userRatingCount,places.location'),
+    body: JSON.stringify({ textQuery: term, languageCode: 'nl', maxResultCount: 20, locationBias: { circle: { center: d.location, radius: 5000 } } }),
+  }, 8000);
+  const lijst = (r.ok && r.data && r.data.places ? r.data.places : []).map((p, i) => ({ id: p.id, plek: i + 1, naam: p.displayName ? p.displayName.text : '', score: p.rating || null, aantal: p.userRatingCount || 0, loc: p.location }));
+  const eigen = lijst.find((p) => p.id === d.id);
+  const rest = lijst.filter((p) => p.id !== d.id && p.loc).map((p) => Object.assign(p, { afstand: afstandM(d.location, p.loc) })).filter((p) => p.afstand <= 9000).slice(0, 9);
+  const verst = rest.reduce((m, p) => Math.max(m, p.afstand), 0);
+  return {
+    term, plek: eigen ? eigen.plek : null, totaal: lijst.length,
+    lat: d.location.latitude, lng: d.location.longitude,
+    zoom: verst > 4500 ? 12 : verst > 2200 ? 13 : verst > 1000 ? 14 : 15,
+    buren: rest.map((p) => ({ naam: p.naam, score: p.score, aantal: p.aantal, afstand: p.afstand, plek: p.plek, lat: p.loc.latitude, lng: p.loc.longitude })),
+  };
+}
+
+/* Bij een getypt webadres: zoek het bijbehorende Google-profiel (alleen als de website exact overeenkomt). */
+async function vindplaats(url) {
+  const host = hostVan(url);
+  if (!host) return {};
+  const q = host.replace(/\.[a-z]{2,24}$/, '').replace(/[-_.]+/g, ' ');
+  const r = await json(`${BASIS}/places:searchText`, {
+    method: 'POST', headers: koppen('places.id,places.websiteUri'),
+    body: JSON.stringify({ textQuery: q, languageCode: 'nl', maxResultCount: 8, regionCode: 'nl' }),
+  }, 7000);
+  const raak = (r.ok && r.data && r.data.places ? r.data.places : []).find((p) => p.websiteUri && hostVan(p.websiteUri) === host);
+  return raak ? { id: raak.id } : {};
+}
+
+/* ---------- socials: eerst de site, daarna op naam ---------- */
+const GEEN_HANDLE = /^(sharer|sharer\.php|share|tr|plugins|p|reel|reels|explore|accounts|stories|tv|embed|intent|hashtag|login|watch|channel|profile\.php|pages|groups|events|dialog|privacy|policies|legal|about|help|business|developers|tag|discover|music|foryou|wix|wixsite|company|in|school|feed)$/i;
+function socialsUit(html) {
+  const tekst = String(html || '').replace(/\\\//g, '/').replace(/&#x2F;|%2F/gi, '/');
+  const uit = [];
+  const zoek = (naam, re) => {
+    let m;
+    while ((m = re.exec(tekst))) {
+      const h = m[1].replace(/[./]+$/, '').replace(/-\d{6,}$/, '');
+      if (h.length >= 2 && !GEEN_HANDLE.test(h)) { uit.push({ naam, handle: h }); return; }
+    }
+  };
+  zoek('Instagram', /instagr(?:am\.com|\.am)\/([A-Za-z0-9_.]{2,40})/g);
+  zoek('TikTok', /tiktok\.com\/@([A-Za-z0-9_.]{2,40})/g);
+  zoek('Facebook', /facebook\.com\/([A-Za-z0-9_.-]{2,60})/g);
+  zoek('LinkedIn', /linkedin\.com\/company\/([A-Za-z0-9_.-]{2,60})/g);
+  zoek('YouTube', /youtube\.com\/(@[A-Za-z0-9_.-]{2,60})/g);
+  return uit;
+}
+const kaal = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function kandidaten(naam, host) {
+  const lijst = [];
+  const erbij = (h) => { if (h && h.length >= 5 && h.length <= 30 && !lijst.includes(h)) lijst.push(h); };
+  if (host && !/(wixsite|webnode|jimdo|google|facebook|instagram|business\.site|linktr)/.test(host)) erbij(host.split('.')[0].replace(/[^a-z0-9_]/g, ''));
+  const woorden = kaal(naam).replace(/&/g, ' en ').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 5);
+  if (woorden.length) { erbij(woorden.join('')); erbij(woorden.join('_')); erbij(woorden.join('.')); }
+  return lijst.slice(0, 4);
+}
+const BEELD_HOST = /(^|\.)(cdninstagram\.com|fbcdn\.net|tiktokcdn(-eu|-us)?\.com)$/i;
+const beeldVia = (u) => { try { const v = new URL(u); return v.protocol === 'https:' && BEELD_HOST.test(v.hostname) ? 'api/scan?actie=beeld&u=' + encodeURIComponent(v.toString()) : null; } catch (e) { return null; } };
+const ontJson = (t) => t.replace(/\\+\//g, '/').replace(/\\+"/g, '"').replace(/\\+u([0-9a-fA-F]{4})/g, (m, c) => String.fromCharCode(parseInt(c, 16)));
+const uniek = (l, n) => [...new Set(l)].slice(0, n);
+async function tekstVanUrl(url, ms, kop) {
+  const stop = new AbortController(); const t = setTimeout(() => stop.abort(), ms);
+  try { const r = await fetch(url, { signal: stop.signal, headers: Object.assign({ Accept: 'text/html' }, kop || {}) }); return r.ok ? (await r.text()).slice(0, 600000) : ''; } catch (e) { return ''; } finally { clearTimeout(t); }
+}
+async function instagramProfiel(handle) {
+  const html = ontJson(await tekstVanUrl('https://www.instagram.com/' + encodeURIComponent(handle) + '/embed/', 5000));
+  if (!/"followers_count":\d+/.test(html) || !new RegExp('"username":"' + handle.replace(/\./g, '\\.') + '"', 'i').test(html)) return null;
+  const pak = (re) => { const m = re.exec(html); return m ? m[1] : null; };
+  return { handle, volgers: Number(pak(/"followers_count":(\d+)/)) || null, posts: Number(pak(/"posts_count":(\d+)/)) || null,
+    avatar: beeldVia(pak(/"profile_pic_url":"([^"]+)"/) || ''), beelden: uniek([...html.matchAll(/"display_url":"([^"]+)"/g)].map((m) => beeldVia(m[1])).filter(Boolean), 6) };
+}
+async function tiktokProfiel(handle) {
+  const html = (await tekstVanUrl('https://www.tiktok.com/embed/@' + encodeURIComponent(handle), 5000, { 'User-Agent': AGENT })).replace(/&amp;/g, '&');
+  if (!/"followerCount":\d+/.test(html)) return null;
+  const pak = (re) => { const m = re.exec(html); return m ? m[1] : null; };
+  return { handle, volgers: Number(pak(/"followerCount":(\d+)/)) || null, likes: Number(pak(/"heartCount":(\d+)/)) || null,
+    avatar: beeldVia(pak(/<img[^>]+src="([^"]*tplv-tiktokx-cropcenter[^"]*)"/) || ''), beelden: uniek([...html.matchAll(/poster="([^"]+)"/g)].map((m) => beeldVia(m[1])).filter(Boolean), 6) };
+}
+async function socials(doel, naam) {
+  const gevonden = {};
+  const zet = (l) => l.forEach((x) => { if (!gevonden[x.naam]) gevonden[x.naam] = x; });
+  const host = doel.url ? hostVan(doel.url) : null;
+  if (doel.url) {
+    const p = await haal(doel.url, 7000);
+    if (p && p.tekst) {
+      zet(socialsUit(p.tekst));
+      if (!gevonden.Instagram) {
+        const basis = new URL(p.url); let m; const re = /href=["']([^"'#?]{1,200})["']/gi; let extra = null;
+        while ((m = re.exec(p.tekst))) { if (/contact/i.test(m[1])) { try { const v = new URL(m[1], basis); if (v.hostname === basis.hostname && v.pathname !== basis.pathname) { extra = v.toString(); break; } } catch (e) { /* overslaan */ } } }
+        if (extra) { const q = await haal(extra, 4500); if (q && q.tekst) zet(socialsUit(q.tekst)); }
+      }
+    }
+  }
+  /* Alleen kanalen die de site zelf linkt: raden op naam leverde soms een verkeerd account op. */
+  const lijst = ['Instagram', 'TikTok', 'Facebook', 'LinkedIn', 'YouTube'].map((n) => gevonden[n]).filter(Boolean);
+  await Promise.all(lijst.map(async (k) => {
+    if (k.profiel) return;
+    const h = String(k.handle).replace(/^@/, '');
+    const p = k.naam === 'Instagram' ? await instagramProfiel(h).catch(() => null) : k.naam === 'TikTok' ? await tiktokProfiel(h).catch(() => null) : null;
+    if (p) k.profiel = p;
+  }));
+  return { social: lijst };
+}
+
+/* ---------- kaart in huisstijl ---------- */
+const KAART_STIJL = [
+  'feature:all|element:geometry|color:0xe9e1cf', 'feature:all|element:labels|visibility:off', 'feature:poi|visibility:off', 'feature:transit|visibility:off',
+  'feature:road|element:geometry|color:0xfbf7ec', 'feature:road.arterial|element:geometry|color:0xcfcabd', 'feature:road.highway|element:geometry|color:0x121113',
+  'feature:water|element:geometry|color:0xbdbbb4', 'feature:landscape.natural|element:geometry|color:0xe2d9c4', 'feature:administrative|element:geometry.stroke|color:0xbdbbb4',
+  'feature:administrative.locality|element:labels.text.fill|color:0x47433c', 'feature:administrative.locality|element:labels.text|visibility:on', 'feature:administrative.locality|element:labels.text.stroke|color:0xefe7d6',
+];
+const kaartUrl = (lat, lng, zoom) => 'https://maps.googleapis.com/maps/api/staticmap?' + [`center=${lat},${lng}`, `zoom=${zoom}`, 'size=640x400', 'scale=2', 'maptype=roadmap', ...KAART_STIJL.map((x) => 'style=' + x.replace(/\|/g, '%7C')), `key=${KEY()}`].join('&');
 /* Het adres komt uit Google (bij een bedrijf) of van de bezoeker (bij een getypt webadres). */
 async function doelVan(u) {
   const id = u.searchParams.get('id');
@@ -191,6 +337,17 @@ async function inhoud(doel) {
   const ld = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join(' ');
   const jaren = [...tekstVan(html.slice(-60000)).matchAll(/(?:©|&copy;|copyright)\s*(?:\d{4}\s*[-–]\s*)?(20\d{2})/gi)].map((m) => Number(m[1]));
   const kn = knoppen(html);
+  const siteBeelden = [];
+  const voegToe = (src) => {
+    if (!src || siteBeelden.length >= 6 || /^data:|\.svg(\?|$)|logo|icon|favicon|sprite|pixel|spacer|placeholder|blank|loader|avatar|flag|badge|payment|cookie/i.test(src)) return;
+    try { const v = new URL(ontHtml(src).trim().split(/\s+/)[0], p.url); if (v.protocol === 'https:' && !siteBeelden.includes(v.toString())) siteBeelden.push(v.toString()); } catch (e) { /* overslaan */ }
+  };
+  voegToe(meta(html, 'og:image'));
+  beelden.forEach((b) => {
+    const br = Number(attr(b, 'width')) || 0;
+    if (br && br < 200) return;
+    voegToe(attr(b, 'data-src') || attr(b, 'data-lazy-src') || ((attr(b, 'srcset') || '').split(',').pop() || '').trim() || attr(b, 'src'));
+  });
   const basis = eind.origin;
   const [robots, sitemap, llms] = await Promise.all([
     haal(basis + '/robots.txt', 4000, /text\/plain/, 60000),
@@ -228,6 +385,7 @@ async function inhoud(doel) {
     bouwer: bouwer(html, kop),
     jaar: jaren.length ? Math.max(...jaren) : null,
     gewichtKb: Math.round(Buffer.byteLength(html) / 1024),
+    siteBeelden,
   });
   return uit;
 }
@@ -245,6 +403,8 @@ async function meting(doel) {
   const getal = (k) => { const x = a[k]; return x && typeof x.numericValue === 'number' ? x.numericValue : null; };
   const ok = (k) => { const x = a[k]; return x && typeof x.score === 'number' ? x.score >= 0.9 : null; };
   const shot = ((a['final-screenshot'] || {}).details || {}).data || null;
+  const film = (((a['screenshot-thumbnails'] || {}).details || {}).items || []).filter((x) => /^data:image\/(jpeg|png|webp);base64,/.test(x.data || '') && x.data.length < 60000).map((x) => ({ ms: Math.round(x.timing), beeld: x.data }));
+  const vol = (((lr.fullPageScreenshot || (a['full-page-screenshot'] || {}).details || {}) || {}).screenshot) || null;
   return {
     gemeten: true,
     scores: { snelheid: pct(c.performance), toegankelijk: pct(c.accessibility), techniek: pct(c['best-practices']), seo: pct(c.seo) },
@@ -256,6 +416,8 @@ async function meting(doel) {
     tikdoelen: ok('target-size'), contrast: ok('color-contrast'), letter: ok('font-size'),
     beeldformaat: ok('modern-image-formats') === null ? ok('uses-optimized-images') : ok('modern-image-formats'),
     screenshot: shot && /^data:image\/(jpeg|png|webp);base64,/.test(shot) && shot.length <= 300000 ? shot : null,
+    film: film.length > 8 ? film.filter((x, i) => i % Math.ceil(film.length / 8) === 0 || i === film.length - 1).slice(0, 8) : film,
+    volledig: vol && /^data:image\/(jpeg|png|webp);base64,/.test(vol.data || '') && vol.data.length <= 1800000 ? { beeld: vol.data, b: vol.width, h: vol.height } : null,
   };
 }
 
@@ -289,6 +451,57 @@ module.exports = async function scan(req, res) {
       if (teVaak(req, 40, 'profiel')) return stuur(res, 429, { fout: 'te vaak' });
       const p = await profiel(id);
       return p ? stuur(res, 200, p, 'private, max-age=600') : stuur(res, 404, { fout: 'niet gevonden' });
+    }
+    if (actie === 'vindplaats') {
+      if (!KEY()) return stuur(res, 200, {});
+      if (teVaak(req, 20, 'vind')) return stuur(res, 429, { fout: 'te vaak' });
+      const url = nettoUrl(u.searchParams.get('url'));
+      return stuur(res, 200, url ? await vindplaats(url) : {}, 'private, max-age=600');
+    }
+    if (actie === 'buren') {
+      if (!KEY()) return stuur(res, 503, { fout: 'geen koppeling' });
+      const id = u.searchParams.get('id');
+      if (!geldigeId(id)) return stuur(res, 400, { fout: 'ongeldige id' });
+      if (teVaak(req, 20, 'buren')) return stuur(res, 429, { fout: 'te vaak' });
+      const b = await buren(id);
+      return b ? stuur(res, 200, b, 'private, max-age=600') : stuur(res, 404, { fout: 'niet gevonden' });
+    }
+    if (actie === 'social') {
+      if (teVaak(req, 20, 'social')) return stuur(res, 429, { fout: 'te vaak' });
+      let naam = '';
+      if (u.searchParams.get('id') && KEY() && geldigeId(u.searchParams.get('id'))) { const d = await detail(u.searchParams.get('id'), 'id,displayName'); naam = d && d.displayName ? d.displayName.text : ''; }
+      if (u.searchParams.get('id') && !KEY()) return stuur(res, 200, { social: [] });
+      const doel = await doelVan(u);
+      if (doel.fout) return stuur(res, 400, { fout: doel.fout });
+      return stuur(res, 200, await socials(doel.geenSite ? {} : doel, naam), 'private, max-age=600');
+    }
+    if (actie === 'kaart') {
+      if (!KEY()) return stuur(res, 503, { fout: 'geen koppeling' });
+      const lat = parseFloat(u.searchParams.get('lat')), lng = parseFloat(u.searchParams.get('lng')), zoom = parseInt(u.searchParams.get('zoom'), 10);
+      if (!(lat > 49 && lat < 54.5 && lng > 2 && lng < 8) || !(zoom >= 11 && zoom <= 16)) return stuur(res, 400, { fout: 'buiten bereik' });
+      if (teVaak(req, 60, 'kaart')) return stuur(res, 429, { fout: 'te vaak' });
+      const r = await fetch(kaartUrl(lat.toFixed(5), lng.toFixed(5), zoom)).catch(() => null);
+      if (!r || !r.ok) return stuur(res, 502, { fout: 'geen kaart' });
+      res.statusCode = 200;
+      res.setHeader('Content-Type', r.headers.get('content-type') || 'image/png');
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      return res.end(Buffer.from(await r.arrayBuffer()));
+    }
+    if (actie === 'beeld') {
+      let doel = null;
+      try { const v = new URL(String(u.searchParams.get('u') || '')); if (v.protocol === 'https:' && BEELD_HOST.test(v.hostname)) doel = v.toString(); } catch (e) { doel = null; }
+      if (!doel) return stuur(res, 400, { fout: 'geen beeld' });
+      if (teVaak(req, 300, 'beeld')) return stuur(res, 429, { fout: 'te vaak' });
+      const stop = new AbortController(); const t = setTimeout(() => stop.abort(), 6000);
+      try {
+        const r = await fetch(doel, { signal: stop.signal, headers: { 'User-Agent': AGENT, Accept: 'image/*' } });
+        const soort = r.headers.get('content-type') || '';
+        if (!r.ok || !/^image\//.test(soort)) return stuur(res, 502, { fout: 'geen beeld' });
+        const buf = Buffer.from(await r.arrayBuffer());
+        if (buf.length > 3 * 1024 * 1024) return stuur(res, 502, { fout: 'te groot' });
+        res.statusCode = 200; res.setHeader('Content-Type', soort); res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Cache-Control', 'public, max-age=3600');
+        return res.end(buf);
+      } catch (e) { return stuur(res, 502, { fout: 'geen beeld' }); } finally { clearTimeout(t); }
     }
     if (actie === 'inhoud' || actie === 'meting') {
       if (u.searchParams.get('id') && !KEY()) return stuur(res, 503, { fout: 'geen koppeling' });

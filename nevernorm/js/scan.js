@@ -72,46 +72,171 @@
     });
   });
 
-  /* ---------- de scan ---------- */
-  var STAPPEN = [['vind', 'Je website opzoeken'], ['lees', 'Homepage lezen'], ['zoek', 'Vindbaarheid in Google en AI'], ['klik', 'Knoppen, contact en vertrouwen'], ['snel', 'Snelheid meten op mobiel']];
-  function zetStap(naam, staat, tekst) {
-    var li = $('[data-stap="' + naam + '"]'); if (!li) return;
-    li.className = staat; if (tekst) $('span', li).textContent = tekst;
-  }
+  /* ---------- de scan: een laadshow die zich vult met wat we echt vinden ---------- */
+  var STAPPEN = [['google', 'Google-profiel en reviews'], ['buren', 'Concurrenten in de buurt'], ['lees', 'Je homepage lezen'], ['social', 'Social media'], ['snel', 'Snelheid en schermbeelden']];
   var wacht = function (ms) { return new Promise(function (r) { setTimeout(r, rustig ? 0 : ms); }); };
+  var GAP = 1700, rij = [], speelt = false, laatste = 0, timers = [], bord, nKaart = 0, klaarStappen = {};
+  var fmt = function (n) { return String(n).replace('.', ','); };
+  var sterren = function (n) { var v = Math.round(n || 0); return '<span class="pk-sterren" aria-label="' + fmt(n) + ' van 5 sterren">' + '★★★★★'.slice(0, v) + '<i>' + '★★★★★'.slice(v) + '</i></span>'; };
+  var duizend = function (n) { return n >= 10000 ? fmt((n / 1000).toFixed(n >= 100000 ? 0 : 1)) + 'K' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+
+  function plak(fn) { rij.push(fn); speel(); }
+  function speel() {
+    if (speelt || !rij.length) return;
+    speelt = true;
+    var fn = rij.shift();
+    setTimeout(function () { try { fn(); } catch (e) { /* een kaart mag de show niet stoppen */ } laatste = Date.now(); speelt = false; speel(); }, rustig ? 0 : Math.max(0, laatste + GAP - Date.now()));
+  }
+  function leeg() { return new Promise(function (r) { (function c() { if (!rij.length && !speelt) r(); else setTimeout(c, 150); })(); }); }
+  function kaart(slot, html) {
+    var k = document.createElement('article');
+    k.className = 'pk pk-' + slot; k.style.zIndex = String(++nKaart); k.style.setProperty('--r', ((nKaart * 37 % 7) - 3) * 0.6 + 'deg');
+    k.innerHTML = html; bord.appendChild(k);
+    return k;
+  }
+  function stap(naam, staat, tekst) {
+    var li = $('[data-stap="' + naam + '"]'); if (!li) return;
+    li.className = staat;
+    if (staat === 'loopt') status(tekst || li.textContent + '...');
+    if (staat === 'klaar' || staat === 'mis') { klaarStappen[naam] = 1; balk(); }
+  }
+  function status(t) { var s = $('#show-status'); if (s) s.textContent = t; }
+  var kruip = 0;
+  function balk() { var b = $('#show-balk'); if (b) b.style.setProperty('--p', Math.min(1, Object.keys(klaarStappen).length / STAPPEN.length + kruip).toFixed(3)); }
+
+  function bouwShow(doel) {
+    rij = []; speelt = false; laatste = 0; nKaart = 0; klaarStappen = {}; kruip = 0;
+    timers.forEach(clearInterval); timers = [];
+    bezig.innerHTML = '<div class="wrap show">' +
+      '<div class="show-kop"><span class="sticker roze">Scan loopt</span><h2 id="bezig-naam"></h2>' +
+      '<p class="show-status" id="show-status" aria-live="polite">We gaan de straat op...</p>' +
+      '<div class="show-balk" id="show-balk"><i></i></div>' +
+      '<ol class="show-stappen">' + STAPPEN.map(function (s) { return '<li data-stap="' + s[0] + '" class="wacht">' + s[1] + '</li>'; }).join('') + '</ol></div>' +
+      '<div class="show-podium"><div class="toestel show-toestel" aria-hidden="true"><div class="scherm" id="bezig-scherm"><span class="straal"></span><span class="scherm-tekst">Je site wordt geladen zoals een bezoeker hem ziet</span></div></div>' +
+      '<div class="prikbord" id="prikbord" aria-label="Wat we tot nu toe vonden"></div></div>' +
+      '<p class="bezig-noot">De snelheidsmeting van Google duurt het langst, meestal 15 tot 40 seconden. Ondertussen laten we zien wat we vinden.</p></div>';
+    $('#bezig-naam').textContent = doel.naam || doel.url;
+    bord = $('#prikbord');
+    timers.push(setInterval(function () { if (klaarStappen.snel) return; kruip = Math.min(0.17, kruip + 0.004); balk(); }, 400));
+  }
+
+  /* ---------- de kaarten ---------- */
+  function kaartGoogle(p) {
+    kaart('google', '<span class="pk-label">Google-profiel</span><p class="pk-score"><b>' + fmt(p.score) + '</b>' + sterren(p.score) + '</p><p class="pk-sub"><b>' + duizend(p.aantal) + ' reviews</b>' + (p.soort ? ' · ' + esc(p.soort) : '') + '</p><p class="pk-klein">' + esc(p.adres) + '</p>');
+  }
+  function kaartFotos(p) {
+    kaart('fotos', '<span class="pk-label">Foto\'s op Google</span><div class="polaroids">' + p.fotos.slice(0, 4).map(function (f, i) { return '<figure style="--i:' + i + '"><img src="' + esc(f) + '" alt="" loading="eager" referrerpolicy="no-referrer"></figure>'; }).join('') + '</div>');
+  }
+  function kaartReviews(p) {
+    var k = kaart('reviews', '<span class="pk-label">Wat klanten zeggen</span><div class="citaten">' + p.reviews.map(function (r, i) {
+      return '<blockquote class="' + (i ? '' : 'aan') + '">' + sterren(r.score) + '<p>' + esc(r.tekst) + '</p><footer>' + esc(r.auteur) + (r.wanneer ? ' · ' + esc(r.wanneer) : '') + '</footer></blockquote>';
+    }).join('') + '</div>');
+    var n = 0, q = k.querySelectorAll('blockquote');
+    if (q.length > 1) timers.push(setInterval(function () { q[n].classList.remove('aan'); n = (n + 1) % q.length; q[n].classList.add('aan'); }, 3400));
+  }
+  function mercator(lat, lng, z) {
+    var s = Math.sin(lat * Math.PI / 180), w = 256 * Math.pow(2, z);
+    return { x: (lng + 180) / 360 * w, y: (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * w };
+  }
+  function kaartBuren(b, naam) {
+    var m = mercator(b.lat, b.lng, b.zoom), verst = 0;
+    var pins = b.buren.map(function (c, i) {
+      var q = mercator(c.lat, c.lng, b.zoom), x = 50 + (q.x - m.x) / 640 * 100, y = 50 + (q.y - m.y) / 400 * 100;
+      if (x < 4 || x > 96 || y < 6 || y > 94) return '';
+      verst = Math.max(verst, c.afstand);
+      return '<span class="pin" style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%;--n:' + (i + 1) + '"><b>' + c.plek + '</b><i>' + esc(c.naam.length > 24 ? c.naam.slice(0, 23) + '...' : c.naam) + (c.score ? ' · ' + fmt(c.score) + '★' : '') + '</i></span>';
+    }).join('');
+    var plek = b.plek ? 'Jij staat op <b>plek ' + b.plek + '</b> in Google voor "' + esc(b.term) + '"' : 'Je staat <b>niet in de top ' + (b.totaal || 20) + '</b> in Google voor "' + esc(b.term) + '"';
+    kaart('kaart', '<span class="pk-label">Concurrenten in de buurt</span><div class="kaartvlak"><img src="' + API + '?actie=kaart&lat=' + b.lat.toFixed(5) + '&lng=' + b.lng.toFixed(5) + '&zoom=' + b.zoom + '" alt="" width="640" height="400">' + pins +
+      '<span class="pin eigen" style="left:50%;top:50%"><b>' + (b.plek || '?') + '</b><i>' + esc(naam || 'Jij') + '</i></span></div>' +
+      '<p class="pk-sub">' + plek + '. ' + (b.buren.length ? b.buren.length + ' concurrenten binnen ' + fmt((Math.max(verst, 400) / 1000).toFixed(1)) + ' km.' : 'Geen concurrenten gevonden in de buurt.') + '</p>');
+  }
+  function kaartSite(i) {
+    var beelden = (i.siteBeelden || []).slice(0, 4);
+    kaart('site', '<span class="pk-label">Je homepage</span><p class="pk-titel">' + esc(i.titel || i.host) + '</p>' +
+      (i.h1 && i.h1[0] ? '<p class="pk-klein">Hoofdkop: "' + esc(i.h1[0]) + '"</p>' : '<p class="pk-klein">Geen hoofdkop gevonden</p>') +
+      (beelden.length ? '<div class="site-beelden">' + beelden.map(function (b) { return '<img src="' + esc(b) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">'; }).join('') + '</div>' : '') +
+      '<ul class="pk-feiten"><li><b>' + i.knoppen + '</b> actieknoppen</li><li><b>' + (i.woorden || 0) + '</b> woorden</li><li><b>' + (i.beelden || 0) + '</b> beelden</li></ul>');
+  }
+  var SOC = { Instagram: 'IG', TikTok: 'TT', Facebook: 'FB', LinkedIn: 'IN', YouTube: 'YT' };
+  function kaartSocial(s) {
+    var lijst = (s && s.social) || [];
+    if (!lijst.length) { kaart('social', '<span class="pk-label">Social media</span><p class="pk-titel">Geen kanalen gelinkt</p><p class="pk-klein">Op je site staat geen link naar Instagram, TikTok of Facebook. Bezoekers vinden je daar dus niet vanaf je site.</p>'); return; }
+    var posts = [];
+    lijst.forEach(function (k) { if (k.profiel && k.profiel.beelden) posts = posts.concat(k.profiel.beelden); });
+    kaart('social', '<span class="pk-label">Social media</span><ul class="soc-lijst">' + lijst.map(function (k) {
+      var p = k.profiel || {};
+      return '<li><span class="soc-ico">' + (p.avatar ? '<img src="' + esc(p.avatar) + '" alt="" onerror="this.remove()">' : '') + SOC[k.naam] + '</span><span><b>' + esc(k.naam) + '</b>' + esc(String(k.handle).replace(/^@?/, '@')) + '</span>' + (p.volgers ? '<em>' + duizend(p.volgers) + ' volgers</em>' : '') + '</li>';
+    }).join('') + '</ul>' + (posts.length ? '<div class="soc-posts">' + posts.slice(0, 3).map(function (b) { return '<img src="' + esc(b) + '" alt="" onerror="this.remove()">'; }).join('') + '</div>' : ''));
+  }
+  function kaartFilm(m) {
+    if (!m.film || !m.film.length) return;
+    kaart('film', '<span class="pk-label">Zo bouwt je site zich op</span><ol class="film">' + m.film.map(function (f, i) { return '<li style="--i:' + i + '"><img src="' + f.beeld + '" alt=""><span>' + fmt((f.ms / 1000).toFixed(1)) + ' s</span></li>'; }).join('') + '</ol>' +
+      '<p class="pk-sub">Na <b>' + esc(m.lcp || '?') + '</b> staat het belangrijkste beeld er. Google rekent tot 2,5 s als goed.</p>');
+  }
+  function telefoon(m) {
+    var sch = $('#bezig-scherm'); if (!sch) return;
+    var v = m.volledig, beeld = v ? v.beeld : m.screenshot;
+    if (!beeld) return;
+    sch.innerHTML = '<img class="' + (v && v.h > v.b * 2.3 ? 'rol' : '') + '" src="' + beeld + '" alt="">';
+    var img = sch.firstChild;
+    if (v && img.className) { var verhouding = v.h / v.b; img.style.setProperty('--duur', Math.min(22, 4 + verhouding * 2.2).toFixed(1) + 's'); img.style.setProperty('--eind', 'calc(-100% + ' + (100 * 2.04 / verhouding).toFixed(2) + '%)'); }
+  }
 
   function scan(doel) {
     meld(''); start.hidden = true; rapport.hidden = true; aanvraag.hidden = true; bezig.hidden = false;
-    $('#bezig-naam').textContent = doel.naam || doel.url;
-    $('#bezig-scherm').innerHTML = '<span class="straal"></span>';
-    $('#bezig-lijst').innerHTML = STAPPEN.map(function (s) { return '<li data-stap="' + s[0] + '" class="wacht"><i aria-hidden="true">' + ico('vink') + '</i><span>' + s[1] + '</span></li>'; }).join('');
+    bouwShow(doel);
     window.scrollTo({ top: 0, behavior: rustig ? 'auto' : 'smooth' });
-    zetStap('vind', 'loopt');
     var par = doel.id ? 'id=' + encodeURIComponent(doel.id) : 'url=' + encodeURIComponent(doel.url);
-    var pProfiel = doel.id ? haal('actie=profiel&' + par, 12000).catch(function () { return null; }) : Promise.resolve(null);
+    var pId = doel.id ? Promise.resolve(doel.id) : haal('actie=vindplaats&url=' + encodeURIComponent(doel.url), 9000).then(function (d) { return d.id || null; }).catch(function () { return null; });
     var pInhoud = haal('actie=inhoud&' + par, 25000);
     var pMeting = haal('actie=meting&' + par, 62000).catch(function () { return { gemeten: false }; });
-    pMeting.then(function (m) { if (m && m.screenshot) $('#bezig-scherm').innerHTML = '<img src="' + m.screenshot + '" alt=""><span class="straal"></span>'; });
+    var pSocial = haal('actie=social&' + par, 16000).catch(function () { return null; });
+    var goed = function (d) { return d && d._status === 200 ? d : null; };
+    var pProfiel = pId.then(function (id) { return id ? haal('actie=profiel&id=' + encodeURIComponent(id), 15000).then(goed).catch(function () { return null; }) : null; });
+    var pBuren = pId.then(function (id) { return id ? haal('actie=buren&id=' + encodeURIComponent(id), 15000).then(goed).catch(function () { return null; }) : null; });
+    var naam = doel.naam || '';
 
-    Promise.all([pProfiel, pInhoud, wacht(900)]).then(function (r) {
-      var profiel = r[0] && r[0]._status === 200 ? r[0] : null, inhoud = r[1];
+    stap('google', 'loopt', 'Je Google-profiel opzoeken...');
+    pProfiel.then(function (p) {
+      if (!p) return plak(function () { stap('google', 'mis'); });
+      naam = p.naam; $('#bezig-naam').textContent = p.naam;
+      if (p.score) plak(function () { kaartGoogle(p); stap('buren', 'loopt', 'Concurrenten in de buurt zoeken...'); });
+      if (p.fotos && p.fotos.length) plak(function () { kaartFotos(p); });
+      if (p.reviews && p.reviews.length) plak(function () { kaartReviews(p); });
+      plak(function () { stap('google', 'klaar'); });
+    });
+    pBuren.then(function (b) {
+      plak(function () {
+        if (b && b.lat) { stap('buren', 'loopt', 'Concurrenten op de kaart zetten...'); kaartBuren(b, naam); }
+        stap('buren', b && b.lat ? 'klaar' : 'mis');
+        stap('lees', 'loopt', 'Je homepage lezen...');
+      });
+    });
+    pInhoud.then(function (i) {
+      if (i._status !== 200 || i.heeftSite === false) return;
+      if (i.bereikbaar) plak(function () { kaartSite(i); stap('lees', 'klaar'); stap('social', 'loopt', 'Social media zoeken...'); });
+      else plak(function () { stap('lees', 'mis'); });
+    }).catch(function () { /* afgehandeld hieronder */ });
+    pSocial.then(function (s) { plak(function () { kaartSocial(s); stap('social', s ? 'klaar' : 'mis'); if (!klaarStappen.snel) stap('snel', 'loopt', 'Snelheid meten op een telefoon...'); }); });
+    pMeting.then(function (m) {
+      if (m && m.gemeten) telefoon(m);
+      plak(function () { if (m && m.gemeten) kaartFilm(m); stap('snel', m && m.gemeten ? 'klaar' : 'mis'); });
+    });
+
+    Promise.all([pProfiel, pInhoud]).then(function (r) {
+      var profiel = r[0], inhoud = r[1];
       if (inhoud._status === 429) throw new Error('vaak');
       if (inhoud._status !== 200) throw new Error('api');
       if (inhoud.heeftSite === false) {
-        zetStap('vind', 'mis', 'Geen website gevonden');
-        return wacht(700).then(function () { toonGeenSite(doel, profiel); });
+        plak(function () { stap('lees', 'mis'); stap('social', 'mis'); stap('snel', 'mis'); status('Geen website gevonden bij je Google-profiel.'); });
+        return pBuren.then(leeg).then(function () { return wacht(1600); }).then(function () { timers.forEach(clearInterval); toonGeenSite(doel, profiel); });
       }
-      zetStap('vind', 'klaar', 'Website gevonden: ' + (inhoud.host || '')); zetStap('lees', 'loopt');
-      return wacht(700).then(function () {
-        zetStap('lees', inhoud.bereikbaar ? 'klaar' : 'mis', inhoud.bereikbaar ? 'Homepage gelezen' : 'Homepage niet te lezen'); zetStap('zoek', 'loopt');
-        return wacht(800);
-      }).then(function () { zetStap('zoek', 'klaar'); zetStap('klik', 'loopt'); return wacht(800); })
-        .then(function () { zetStap('klik', 'klaar'); zetStap('snel', 'loopt'); return pMeting; })
-        .then(function (meting) {
-          zetStap('snel', meting && meting.gemeten ? 'klaar' : 'mis', meting && meting.gemeten ? 'Snelheid gemeten' : 'Snelheid niet te meten');
-          return wacht(600).then(function () { toonRapport(doel, profiel, inhoud, meting || { gemeten: false }); });
-        });
+      return Promise.all([pBuren, pSocial, pMeting]).then(function (x) {
+        return leeg().then(function () { status('Klaar. Je rapport staat klaar.'); kruip = 1; balk(); return wacht(1500); }).then(function () { timers.forEach(clearInterval); toonRapport(doel, profiel, inhoud, x[2] || { gemeten: false }); });
+      });
     }).catch(function (e) {
+      timers.forEach(clearInterval); rij = [];
       bezig.hidden = true; start.hidden = false;
       meld(e && e.message === 'vaak' ? 'Je hebt net veel scans gedaan. Wacht een paar minuten en probeer het opnieuw.'
         : 'De scan is nu niet bereikbaar. Probeer het zo nog eens, of <a href="contact.html">vraag direct je gratis concept aan</a>.');
@@ -233,7 +358,7 @@
     h += '<p class="score ' + klasse(u.totaal) + '"><b data-score="' + (u.totaal == null ? '' : u.totaal) + '">' + (u.totaal == null ? '?' : u.totaal) + '</b><span>van de 100</span></p>';
     h += '<h1>' + esc(o[0]) + '</h1><p class="lead">' + esc(o[1]) + '</p>';
     if (profiel && profiel.score) h += '<p class="reputatie">' + ico('ster') + '<b>' + String(profiel.score).replace('.', ',') + '</b> op Google, uit ' + profiel.aantal + ' reviews' + (inhoud.bereikbaar && !inhoud.reviews ? '. <em>Op je site zie je daar niets van terug.</em>' : '.') + '</p>';
-    h += '<a class="knop groot" href="#scan-aanvraag">Vraag je gratis concept aan ' + ico('pijl') + '</a></div></div>';
+    h += '<div class="rapport-knoppen"><a class="knop groot" href="#scan-aanvraag">Vraag je gratis concept aan ' + ico('pijl') + '</a><button type="button" class="knop groot open" data-print>Bewaar als pdf</button></div></div></div>';
 
     h += '<ul class="pijlers">' + PIJLERS.map(function (p) {
       var n = u[p[0]];
@@ -290,14 +415,16 @@
     rapport.innerHTML = html; bezig.hidden = true; rapport.hidden = false; aanvraag.hidden = false;
     var f = $('form', aanvraag);
     if (f) { if (naam && !f.elements.bedrijf.value) f.elements.bedrijf.value = naam; if (host && !f.elements.site.value) f.elements.site.value = host; }
+    var pr = $('[data-print]', rapport); if (pr) pr.addEventListener('click', function () { window.print(); });
     $('#opnieuw', rapport).addEventListener('click', function () { rapport.hidden = true; aanvraag.hidden = true; start.hidden = false; invoer.value = ''; invoer.focus(); window.scrollTo(0, 0); });
     window.scrollTo({ top: 0, behavior: 'auto' });
     window.dispatchEvent(new Event('scroll'));
   }
 
   /* ---------- binnenkomst met ?q= vanaf de homepage ---------- */
-  var q = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 120);
-  if (q) {
+  var zp = new URLSearchParams(location.search), q = (zp.get('q') || '').trim().slice(0, 120);
+  if (/^[A-Za-z0-9_-]{10,200}$/.test(zp.get('id') || '')) { invoer.value = (zp.get('naam') || '').slice(0, 120); scan({ id: zp.get('id'), naam: invoer.value }); }
+  else if (q) {
     invoer.value = q;
     if (isAdres(q)) scan({ url: q.replace(/^https?:\/\//i, '').replace(/\/$/, '') });
     else zoek(q, function () { if (suggesties.length === 1) kies(suggesties[0]); else if (suggesties.length) { lijst.hidden = false; invoer.focus(); } else meld('We vinden dit bedrijf niet op Google. Typ je webadres, bijvoorbeeld jouwzaak.nl.'); });

@@ -70,9 +70,11 @@
 
   /* ---------- scroll: parallax in de hero, verfstreep in de werkwijze, actiebalk ---------- */
   var hero = $('.hero'), route = $('[data-route]'), balk = $('.actiebalk'), voet = $('.voet'), bezig = false;
+  var kopEl = $('.kop');
   function opScroll() {
     bezig = false;
     var y = window.scrollY, h = window.innerHeight;
+    if (kopEl) kopEl.style.setProperty('--lees', Math.min(1, y / Math.max(1, document.documentElement.scrollHeight - h)).toFixed(4));
     if (hero && !rustig && y < hero.offsetHeight * 1.2) hero.style.setProperty('--scroll', (y / hero.offsetHeight).toFixed(3));
     if (route) {
       var r = route.getBoundingClientRect();
@@ -90,6 +92,56 @@
   window.addEventListener('scroll', function () { if (!bezig) { bezig = true; requestAnimationFrame(opScroll); } }, { passive: true });
   window.addEventListener('resize', opScroll);
   opScroll();
+
+  /* diepte in de hero: de rebel volgt de muis een beetje, de massa beweegt tegengesteld */
+  if (hero && !rustig && window.matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', function () { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
+  }
+
+  /* zoeken op bedrijfsnaam vanaf de homepage: kies je zaak en de scan start direct */
+  $$('form[data-scan-zoek]').forEach(function (f) {
+    var inv = $('input', f), lijst = $('.suggesties', f), sug = [], t = null, nr = 0;
+    function toonLijst() {
+      lijst.innerHTML = '';
+      sug.forEach(function (x) {
+        var li = document.createElement('li'); li.setAttribute('role', 'option');
+        var b = document.createElement('b'); b.textContent = x.naam; var sp = document.createElement('span'); sp.textContent = x.adres;
+        li.appendChild(b); li.appendChild(sp);
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); location.href = 'scan.html?id=' + encodeURIComponent(x.id) + '&naam=' + encodeURIComponent(x.naam); });
+        lijst.appendChild(li);
+      });
+      lijst.hidden = !sug.length;
+    }
+    inv.addEventListener('input', function () {
+      clearTimeout(t); var q = inv.value.trim();
+      if (q.length < 3 || /\.[a-z]{2,}$/i.test(q)) { sug = []; return toonLijst(); }
+      t = setTimeout(function () {
+        var mijn = ++nr;
+        fetch('api/scan?actie=suggest&q=' + encodeURIComponent(q)).then(function (r) { return r.json(); })
+          .then(function (d) { if (mijn === nr) { sug = d.suggesties || []; toonLijst(); } }).catch(function () { sug = []; toonLijst(); });
+      }, 260);
+    });
+    inv.addEventListener('blur', function () { setTimeout(function () { lijst.hidden = true; }, 150); });
+    inv.addEventListener('focus', function () { if (sug.length) lijst.hidden = false; });
+  });
+
+  /* pakketkiezer: drie vragen, het passende pakket licht op */
+  var kiezer = $('form[data-kiezer]');
+  if (kiezer) kiezer.addEventListener('change', function () {
+    var w = function (n) { var x = kiezer.querySelector('input[name=' + n + ']:checked'); return x ? Number(x.value) : 0; };
+    var p = w('paginas'), b = w('beeld'), v = w('vind');
+    if (!p || !b || !v) return;
+    var keuze = Math.min(3, Math.max(p, b === 3 ? 3 : 1, v === 2 ? 2 : 1));
+    var naam = ['Debut', 'Statement', 'Icon'][keuze - 1];
+    var reden = keuze === 3 ? (p === 3 ? 'je tot 10 pagina\'s nodig hebt' : 'er een foto- en videodag op locatie bij zit') : keuze === 2 ? (p === 2 ? 'je tot 5 pagina\'s nodig hebt' : 'er geavanceerde SEO en vindbaarheid in AI bij zit') : 'je met 2 pagina\'s en de basis sterk de markt op gaat';
+    $$('[data-pakket]').forEach(function (k) { k.classList.toggle('past', k.getAttribute('data-pakket') === naam); });
+    $('.kiezer-uit', kiezer).innerHTML = 'Jouw pakket: <span class="markeer">' + naam + '</span>, omdat ' + reden + '.';
+  });
 
   /* lange lijsten klappen alleen op mobiel dicht; zonder script staat alles open */
   if (window.innerWidth <= 640) $$('[data-mobiel-dicht]').forEach(function (d) { d.removeAttribute('open'); });

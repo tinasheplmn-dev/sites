@@ -21,6 +21,11 @@ Lagen: papier (CSS), kop als echte tekst, massa, rebel. De kop wordt van links n
 - Niets is verzonnen: elke regel komt uit de meting. Een goede site krijgt ook gewoon een goede score.
 - Veiligheid: alleen openbare webadressen (interne adressen worden geweigerd, ook na een doorverwijzing), limiet per bezoeker, de sleutel blijft op de server.
 
+## De laadshow van de scan
+Terwijl Google de snelheid meet (15 tot 40 seconden) loopt een prikbord vol met wat de scan echt vindt, als geplakte posters: het Google-profiel met score, foto's van het profiel, wisselende reviews, een kaart in huisstijl met de concurrenten in de buurt en de plek in Google voor "[soort] [plaats]", de homepage met beelden van de site, de gelinkte social media, en tot slot een filmstrip van hoe de site laadt. De telefoon links scrolt door een volledige schermafbeelding van de site. Bij een getypt webadres zoekt de scan zelf het bijbehorende Google-profiel (alleen bij een exacte match op de website). Social media: alleen kanalen die de site zelf linkt; raden op naam is weggehaald omdat dat een verkeerd account kon opleveren. Instagram geeft volgers en posts niet meer altijd vrij; dan toont de kaart alleen het account.
+
+Kosten per scan: enkele centen extra aan Google (profiel met foto's en reviews, een zoekopdracht voor de buren, een kaartbeeld).
+
 ## De chat
 Eigen widget, geen externe dienst. Geeft vaste antwoorden uit de pakketten en garanties en zegt eerlijk dat het automatische antwoorden zijn. Een vraag waar geen antwoord op is, wordt met naam en e-mail doorgestuurd via `api/aanvraag` (of per mail als die niet is ingesteld).
 
@@ -32,6 +37,13 @@ Eigen widget, geen externe dienst. Geeft vaste antwoorden uit de pakketten en ga
 - **Kaarten met harde schaduw en tape** in plaats van een verloop-omlijning: dat past bij de riso- en posterstijl van het merk.
 - **Geen stockfoto's**: alleen de aangeleverde rebel en massa.
 - **Woordmerk** in brede Archivo-kapitalen als tijdelijk logo (logo volgt volgens het brand book). Het staat op een plek: `kop()` in `_bouw/bouw.mjs`.
+
+## Verbeterronde 1 december 2026
+- Kop "Never the norm." is nu gespoten: echte tekst met een SVG-verffilter (rafelige randen, overspray, spatjes), licht scheve letters en druipers. Roze kopwoorden elders krijgen een lichtere versie van hetzelfde filter.
+- Subtitel: "Wij geven lokale ondernemers de slagkracht van grote merken", met de kern gemarkeerd.
+- "Zo doet de massa het" herschreven; "Bij elke website inbegrepen" op een regel per punt.
+- Spuitwolk opnieuw uitgesneden zonder spuitbus (zat in de wolk onderaan elke pagina en in de nevel achter de kop).
+- Nieuw: leesvoortgang als roze spuitstreep onder het menu, diepte in de hero bij muisbeweging, zoeken op bedrijfsnaam vanaf de homepage (de scan start direct), pakketkiezer met drie vragen, en "Bewaar als pdf" bij het rapport.
 
 ## Open punten
 1. **E-mailadres en domein** zijn aannames: `info@nevernorm.nl` en `https://nevernorm.nl` (`MAIL` en `SITE` in `_bouw/bouw.mjs`, `MAIL` in `js/main.js`).
