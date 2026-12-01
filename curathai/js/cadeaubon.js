@@ -1,5 +1,5 @@
 /* cadeaubon.js: live voorbeeld van de bon en de bestelling naar /api/cadeaubon
-   (powered by Mettafel). Lukt versturen niet, dan een mailknop met alles erin. */
+   (powered by Next Intelligence). Lukt versturen niet, dan een mailknop met alles erin. */
 (function () {
   'use strict';
   var form = document.querySelector('[data-cadeaubon]');
