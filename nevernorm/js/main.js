@@ -279,4 +279,11 @@
     wij(['Daar heb ik geen kant-en-klaar antwoord op, en gokken doen we niet. Ik stuur je vraag door naar het team.', 'Hoe heet je?']);
   }
   bouwChat();
+
+  /* projectschermen: op touch schuift de site vanzelf door zolang hij in beeld is */
+  var pans = $$('[data-pan]');
+  if (pans.length && !rustig && 'IntersectionObserver' in window && window.matchMedia('(hover: none)').matches) {
+    var panKijker = new IntersectionObserver(function (items) { items.forEach(function (x) { x.target.classList.toggle('speelt', x.isIntersecting); }); }, { threshold: 0.35 });
+    pans.forEach(function (el) { panKijker.observe(el); });
+  }
 })();

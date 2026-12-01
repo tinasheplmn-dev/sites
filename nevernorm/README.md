@@ -46,6 +46,14 @@ Eigen widget, geen externe dienst. Geeft vaste antwoorden uit de pakketten en ga
 - Spuitwolk opnieuw uitgesneden zonder spuitbus (zat in de wolk onderaan elke pagina en in de nevel achter de kop).
 - Nieuw: leesvoortgang als roze spuitstreep onder het menu, diepte in de hero bij muisbeweging, zoeken op bedrijfsnaam vanaf de homepage (de scan start direct), pakketkiezer met drie vragen, en "Bewaar als pdf" bij het rapport.
 
+## Werk en merken (`werk.html`, `merken.html`)
+- Alle projecten en merken staan in één bestand: `_bouw/projecten.mjs`.
+- **Live sites** (Eliandi, Van Dinther, Cycle Service, TitleShot) blokkeren frames (`X-Frame-Options`), dus daarvan tonen we schermafbeeldingen van de hele pagina. Bij hover (of vanzelf op touch) schuift de site door het browser- en telefoonframe. Vernieuwen: `node _bouw/schermen.mjs [sleutel]`, daarna `node _bouw/bouw.mjs`.
+- **Sites in ontwikkeling** (Winners Circle, Rhythm Impact, Shankeys) draaien live in een frame (`js/werk.js`). Elke update op die sites staat hier dus vanzelf. Er staat geen link of adres op de pagina. Het frame laadt pas in beeld, is pas na een klik bedienbaar en heeft geen formulieren of pop-ups (sandbox). Op mobiel draait alleen het telefoonframe.
+- **Gaat een site live?** Zet in `projecten.mjs` het adres bij `live` (met `domein`), haal `voorbeeld` weg, en draai `schermen.mjs` en `bouw.mjs`. Dan wordt het label "Recent" en komt er een link bij. Blokkeert de nieuwe site frames niet, dan kan hij ook live in een frame blijven.
+- **Merken**: alleen TitleShot, in de eigen huisstijl van TitleShot (zwart en amber, eigen logo uit `titleshot-website`). Mettafel en Bookplate volgen.
+- Homepage: nieuwe sectie "Recent werk" met de drie live projecten. Menu: Werk en Merken erbij, Websites eruit (die sectie staat direct onder de hero).
+
 ## Open punten
 1. **E-mailadres en domein** zijn aannames: `info@nevernorm.nl` en `https://nevernorm.nl` (`MAIL` en `SITE` in `_bouw/bouw.mjs`, `MAIL` in `js/main.js`).
 2. **Telefoon en WhatsApp** ontbreken, dus geen bel- of WhatsApp-knop. Met een nummer komt die erbij.
@@ -55,6 +63,8 @@ Eigen widget, geen externe dienst. Geeft vaste antwoorden uit de pakketten en ga
 6. **Bedrijfsgegevens** (KvK, btw, adres) ontbreken in de footer en de privacyverklaring. De privacyverklaring is een concept.
 7. **Hosting na het eerste jaar** en bij Debut staat niet in de pakketten; de site zegt er daarom niets over.
 8. **Live met werkende scan en formulier** vraagt Vercel met de sleutels hierboven.
+9. **Werkzaamheden bij Winners Circle, Rhythm Impact en Shankeys** staan nu op "Webdesign". Klopt dat, of zat er meer bij?
+10. **Klantscore**: alle reviews zijn 5 sterren volgens de opdrachtgever; de site toont nog 4,8/5 uit de briefing.
 
 ## Gecontroleerd
 - Keuring (`keuring.mjs`): 0 fouten. Waarschuwingen: `massa-2172.webp` is 301 kB (alleen voor grote schermen), `og.jpg` is bewust jpg (deelbeeld).
