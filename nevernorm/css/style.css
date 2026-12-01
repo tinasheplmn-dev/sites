@@ -793,3 +793,17 @@ details[open] > summary .wissel { transform: rotate(45deg); background: var(--me
 .hero h1 .regel.roze { z-index: 2; }
 .hero h1 { line-height: 1; }
 @media (min-width: 861px) { .hero-inhoud { top: clamp(.9rem, 2.4vh, 2rem); } .hero-oog { margin-bottom: .9rem; } }
+
+/* logo: een component met een lichte en een donkere variant */
+.logo { display: inline-flex; }
+.logo img { height: 30px; width: auto; }
+.logo .op-donker { display: none; }
+.scanpagina .kop .logo .op-licht, .mobiel-menu .logo .op-licht, .voet .logo .op-licht { display: none; }
+.scanpagina .kop .logo .op-donker, .mobiel-menu .logo .op-donker, .voet .logo .op-donker { display: block; }
+.woordmerk { transition: transform .2s var(--vlot); }
+.woordmerk:hover { transform: rotate(-2deg) scale(1.03); }
+.voet-logo { margin-bottom: 1.2rem; }
+.voet-logo img { height: 38px; }
+.voet .merkregel { font-size: clamp(1.3rem, 2.2vw, 1.9rem); }
+@media (max-width: 520px) { .logo img { height: 24px; } }
+@media (min-width: 861px) { .kop .logo img { height: 34px; } }

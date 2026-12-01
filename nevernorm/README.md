@@ -36,7 +36,8 @@ Eigen widget, geen externe dienst. Geeft vaste antwoorden uit de pakketten en ga
 - **Marketingdiensten** staan alleen genoemd (lopende band, veelgestelde vraag); er was geen inhoud voor een eigen pagina.
 - **Kaarten met harde schaduw en tape** in plaats van een verloop-omlijning: dat past bij de riso- en posterstijl van het merk.
 - **Geen stockfoto's**: alleen de aangeleverde rebel en massa.
-- **Woordmerk** in brede Archivo-kapitalen als tijdelijk logo (logo volgt volgens het brand book). Het staat op een plek: `kop()` in `_bouw/bouw.mjs`.
+- **Logo**: het aangeleverde horizontale logo linksboven, in het mobiele menu en in de footer (lichte variant op donker, zelf afgeleid: asfalt wordt posterpapier). Favicon is het NN-monogram. Het logo staat als een component in `_bouw/bouw.mjs` (`LOGO` in de kop en footer).
+- **Zwevende spuitwolk bij het laden** is weggehaald op verzoek; de kop wordt nog wel van links naar rechts gespoten.
 
 ## Verbeterronde 1 december 2026
 - Kop "Never the norm." is nu gespoten: echte tekst met een SVG-verffilter (rafelige randen, overspray, spatjes), licht scheve letters en druipers. Roze kopwoorden elders krijgen een lichtere versie van hetzelfde filter.
