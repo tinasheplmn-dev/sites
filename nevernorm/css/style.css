@@ -914,3 +914,25 @@ details[open] > summary .wissel { transform: rotate(45deg); background: var(--me
 .merkblok .zin, .project-info h3, .meer-merken p, .mini-naam { text-wrap: balance; }
 .meer-merken .markeer { display: inline-block; }
 @media (max-width: 640px) { .slot .wolk { display: none; } }
+
+/* ronde 2 december: hiërarchie en maatvoering */
+@media (min-width: 861px) { .hero-inhoud { top: clamp(.9rem, calc(8vh - 3rem), 2.6rem); } .hero-oog { margin-bottom: 1.1rem; } .hero-lead { margin-top: clamp(1rem, 3.2vh, 2.2rem); } .hero-knoppen { margin-top: clamp(1.4rem, 4vh, 2.8rem); } .hero-bewijs { margin-top: clamp(1.2rem, 3.4vh, 2.4rem); } }
+.belofte .stempel { flex-wrap: wrap; row-gap: .3rem; }
+.belofte .stempel small { white-space: nowrap; }
+.cijfers li { container-type: inline-size; }
+.cijfers b { font-size: min(4rem, 17cqi); }
+.vragen .sectiekop h2 { font-size: clamp(1.9rem, 3.4vw, 3.2rem); overflow-wrap: anywhere; }
+.vragen .sectiekop { z-index: 1; }
+
+/* missie en visie: zelfde opbouw, label boven, stelling groot, uitleg onder een lijn */
+.tweeluik .vlak { min-height: clamp(320px, 30vw, 420px); gap: 1.4rem; box-shadow: 10px 10px 0 var(--merk); }
+.tweeluik .vlak.rozevlak { box-shadow: 10px 10px 0 var(--inkt); }
+.vlak .vlak-label { display: flex; align-items: center; gap: .8rem; font-family: var(--body); font-size: .8rem; font-weight: 800; font-stretch: 125%; letter-spacing: .16em; text-transform: uppercase; line-height: 1; color: inherit; }
+.vlak .vlak-label span { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 2px solid currentColor; font-size: .78rem; letter-spacing: .04em; }
+.vlak.zwart .vlak-label { color: var(--merk); }
+.vlak .zin { margin-top: 0; font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 2.9vw, 2.6rem); line-height: 1.05; letter-spacing: 0; text-wrap: balance; max-width: 16em; }
+.vlak .uitleg { margin-top: auto; padding-top: 1.1rem; border-top: 2px solid currentColor; font-size: 1.05rem; font-weight: 600; max-width: 34em; }
+.vlak.zwart .uitleg { border-top-color: var(--lijn-op-donker); }
+@media (max-width: 860px) { .tweeluik .vlak { min-height: 0; } .tweeluik .vlak .uitleg { margin-top: .6rem; } }
+/* de spuitbus blijft altijd links van de tekst: schuif de rebel zo nodig iets naar links */
+@media (min-width: 861px) { .hero-rebel { left: min(max(-8vw, calc(50% - 840px)), calc(100vw - max(var(--gutter), 50vw - 620px) - min(46.5vw, 690px) - 16px - 0.91 * clamp(660px, calc(100svh - 106px), 900px))); } }
