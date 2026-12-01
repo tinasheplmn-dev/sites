@@ -497,3 +497,9 @@ html:not(.voorbij-hero) .reserveer-zwever { opacity: 0; pointer-events: none; }
   .hero-beeld img { animation: none; }
   .loper { animation-duration: 140s; }
 }
+
+/* Safari: stijlen in een extern iconenbestand werken daar niet op <use>. Daarom staan
+   lijn en vulling ook hier (en als attribuut op elk symbool), en hebben de sterren een vaste maat. */
+.ikoon { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.ikoon.vijf { aspect-ratio: auto; height: 15px; width: 75px !important; }
+.topbalk .sterren .ikoon.vijf { height: 13px; width: 65px !important; }
