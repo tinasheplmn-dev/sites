@@ -306,7 +306,7 @@ html.js .boog-lijn path.teken { stroke-dasharray: 1; stroke-dashoffset: 1; anima
 .review.uitgelicht p { color: #f3f7f5; font-family: var(--display); font-size: 1.32rem; line-height: 1.38; }
 .review.uitgelicht .naam { color: #fffdf8; }
 .review.uitgelicht .soort { color: var(--bloem); }
-.review.uitgelicht::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 200px; height: 200px; background: url('../assets/img/lotus.webp') center / contain no-repeat; opacity: .16; }
+.review.uitgelicht::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 200px; height: 200px; background: url('../assets/img/lotus.svg') center / contain no-repeat; opacity: .16; }
 .review .aanhaling { font-family: var(--display); font-size: 4.5rem; line-height: .6; height: 2rem; color: var(--bloem); }
 .reviews-onder { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: 1.4rem; }
 html.js .review.verborgen { display: none; }
@@ -330,7 +330,7 @@ html.js .review.verborgen { display: none; }
   max-width: 520px; width: 100%; margin-inline: auto;
 }
 .bon::before { content: ""; position: absolute; inset: 12px; border-radius: 14px; border: 1px solid rgba(245, 231, 174, .45); z-index: -1; }
-.bon::after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; background: url('../assets/img/lotus.webp') center / contain no-repeat; opacity: .2; z-index: -1; }
+.bon::after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; background: url('../assets/img/lotus.svg') center / contain no-repeat; opacity: .2; z-index: -1; }
 .bon .lint { position: absolute; left: 0; right: 0; top: 46%; height: 26px; background: linear-gradient(90deg, rgba(245, 231, 174, .0), rgba(245, 231, 174, .55) 20%, rgba(245, 231, 174, .55) 80%, rgba(245, 231, 174, 0)); z-index: -1; }
 .bon .boven { display: flex; justify-content: space-between; align-items: flex-start; }
 .bon .boven img { height: 64px; width: auto; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .25)); }
@@ -761,3 +761,14 @@ a.feit:hover { border-color: var(--bloem); background: rgba(255, 253, 248, .12);
   .tijdlijn small { align-self: start; }
   .tijdlijn .tl-nr { left: 34px; top: -4px; }
 }
+
+/* retraites: vrije plekken, live bijgewerkt door js/plekken.js */
+.keuze-plekken { display: inline-flex; align-items: center; gap: .45rem; margin: .2rem 0 .3rem; padding: .4rem .85rem; border-radius: 999px; background: var(--wit); border: 1.5px solid var(--merk); color: var(--merk-diep); font-weight: 700; font-size: .95rem; width: fit-content; }
+.keuze-plekken svg { width: 18px; height: 18px; flex: none; }
+.keuze-plekken.weinig { border-color: #c2652a; background: #fbe3cf; color: #6b3410; }
+.keuze-plekken.vol { border-color: #a33; background: #f3dcdc; color: #6d1f1f; }
+.week-kop .keuze-plekken { margin: .2rem 0 1rem; }
+
+/* contactkaarten: knoppen netjes onderaan op één lijn */
+.infokaarten .kaart .binnen { display: flex; flex-direction: column; }
+.infokaarten .kaart .knop { align-self: flex-start; margin-top: auto; }

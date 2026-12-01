@@ -81,6 +81,20 @@
     if (kH) kH.textContent = lang === 'nl' ? 'Schrijf je in voor MIMYC\'27' : 'Register for MIMYC\'27';
     if (kP) kP.textContent = lang === 'nl' ? 'Voorbeeld van de open stand. Bezoekers zien dit pas als de inschrijving opengaat.' : 'Preview of the open state. Visitors only see this once registration opens.';
   }
+  /* Ticket Tailor-widget: het script wordt pas geladen als de shopkaart zichtbaar is (geen inline script, past in de CSP). */
+  var ttBox = document.querySelector('[data-tt-widget]');
+  if (ttBox && chiptaKaart && !chiptaKaart.hidden && ttBox.getAttribute('data-tt-widget')) {
+    var tt = document.createElement('script');
+    tt.src = 'https://app.tickettailorassets.com/js/widgets/min/widget.js';
+    tt.setAttribute('data-url', ttBox.getAttribute('data-tt-widget'));
+    tt.setAttribute('data-type', 'inline');
+    tt.setAttribute('data-inline-minimal', 'true');
+    tt.setAttribute('data-inline-show-logo', 'false');
+    tt.setAttribute('data-inline-bg-fill', 'false');
+    tt.setAttribute('data-inline-ref', 'website_widget');
+    if (ttBox.getAttribute('data-tt-lang') === 'nl') tt.setAttribute('data-inline-lang', 'nl');
+    ttBox.appendChild(tt);
+  }
   if (preview && regForm && (preview === 'open' || preview === 'waitlist')) {
     document.querySelectorAll('[data-reg-soon], [data-reg-closed]').forEach(function (el) { el.hidden = true; });
     regForm.hidden = false;
