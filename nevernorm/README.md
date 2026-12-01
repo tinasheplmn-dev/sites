@@ -31,7 +31,7 @@ Eigen widget, geen externe dienst. Geeft vaste antwoorden uit de pakketten en ga
 
 ## Keuzes (en het alternatief)
 - **Hoofdknop is de gratis scan**, niet "gesprek plannen": de scan is de ingang naar het gratis concept. Alternatief: "Plan een gesprek" als hoofdknop.
-- **Kop "Never the norm."** met "norm." in Tagroze, zoals in het brand book.
+- **Kop "Jouw bedrijf boven de massa."** (keuze eigenaar, 1 december 2026). "Jouw bedrijf" in Tagroze, "boven de massa." in Asfalt: zo valt de roze spuitwolk van de rebel op de zwarte regel en blijft alles leesbaar. De tweede regel is ruim 11em breed, dus de maat volgt de kolombreedte om op twee regels te blijven (ongeveer 60 px op desktop, 30 px op een telefoon). "Never the norm." blijft de slogan in de footer en op Over.
 - **Geen sectie met reviews of cases**: die volgen nog. De tweede knop gaat daarom naar de pakketten in plaats van naar "ons werk".
 - **Marketingdiensten** staan alleen genoemd (lopende band, veelgestelde vraag); er was geen inhoud voor een eigen pagina.
 - **Kaarten met harde schaduw en tape** in plaats van een verloop-omlijning: dat past bij de riso- en posterstijl van het merk.

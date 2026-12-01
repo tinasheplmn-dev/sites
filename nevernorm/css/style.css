@@ -786,3 +786,10 @@ details[open] > summary .wissel { transform: rotate(45deg); background: var(--me
 .sectie, .cijfers { overflow-x: clip; }
 @media (max-width: 520px) { .scan-start h1 { font-size: 1.7rem; } }
 @media (max-width: 640px) { .show-stappen { display: none; } .show-kop h2 { font-size: 1.5rem; } }
+
+/* kop "Jouw bedrijf boven de massa.": de tweede regel is ruim 11em breed, dus de maat volgt de kolom zodat het twee regels blijft */
+.hero h1 { font-size: min(4.2vw, 3.95rem); letter-spacing: -.01em; }
+@media (max-width: 860px) { .hero h1 { font-size: min(calc((100vw - 2.6rem) / 11.3), 3.95rem); } }
+.hero h1 .regel.roze { z-index: 2; }
+.hero h1 { line-height: 1; }
+@media (min-width: 861px) { .hero-inhoud { top: clamp(.9rem, 2.4vh, 2rem); } .hero-oog { margin-bottom: .9rem; } }
