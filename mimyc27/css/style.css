@@ -1199,8 +1199,6 @@ h1, h2, h3, h4 { color: var(--papier); }
 .tegel strong { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1; letter-spacing: -.03em; color: var(--creme); font-variant-numeric: tabular-nums; }
 .tegel span { font-size: .78rem; letter-spacing: .16em; color: var(--merk-donker); }
 .tegel:first-child strong { background: var(--spectrum); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.tegel:last-child strong { animation: tik 1s steps(1) infinite; }
-@keyframes tik { 0%, 100% { opacity: 1; } 50% { opacity: .82; } }
 
 /* kaarten: zachte crème rand, warme gloed */
 .ringkaart { background: linear-gradient(var(--inkt-3), var(--inkt-3)) padding-box, var(--spectrum) border-box; }
@@ -1277,11 +1275,11 @@ h1, h2, h3, h4 { color: var(--papier); }
 @media (max-width: 640px) {
   .bento-5 { display: none; }
   .hero-gloed { background: radial-gradient(60% 40% at 90% 5%, rgba(255, 106, 19, .16), transparent 70%), linear-gradient(0deg, rgba(22, 6, 5, .97) 0%, rgba(22, 6, 5, .82) 38%, rgba(22, 6, 5, .3) 68%, rgba(22, 6, 5, .08) 100%); }
-  .hero-kop { font-size: clamp(1.9rem, 10.4vw, 3.2rem); }
+  .hero-kop { font-size: clamp(2.2rem, 12.5vw, 3.4rem); }
   .countdown-tegels { width: 100%; }
   .tegel { flex: 1; min-width: 0; padding: .8rem .3rem .7rem; border-radius: 16px; }
   .tegel strong { font-size: clamp(1.6rem, 8vw, 2.2rem); }
   .tegel span { font-size: .7rem; letter-spacing: .1em; }
   .kop-foto::after { background: linear-gradient(180deg, rgba(22, 6, 5, .5) 0%, rgba(22, 6, 5, .95) 75%); }
 }
-@media (prefers-reduced-motion: reduce) { .patroon::after, .merk-groot, .kop-foto img, .tegel:last-child strong { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .patroon::after, .merk-groot, .kop-foto img { animation: none; } }
