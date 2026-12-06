@@ -1321,3 +1321,18 @@ html.preview-modus .actiebalk { bottom: 4.2rem; }
 
 /* testroute: de conceptpagina van Ticket Tailor is een hele pagina, geen compacte widget */
 .tt-embed.concept iframe { height: min(1200px, 88vh) !important; min-height: 640px; }
+
+/* ---- Ronde 8: rustige boekingspagina ---- */
+.chipta-kaart .stap { gap: .9rem; }
+.chipta-kaart .stap h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.chipta-kaart .stap > .dim { max-width: 52ch; }
+.chipta-kaart .tt-embed { margin: .6rem 0 0; }
+.shop-hulp { font-size: .95rem; color: var(--dim); display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; }
+.shop-hulp a { display: inline-flex; align-items: center; gap: .35rem; color: var(--merk-donker); font-weight: 700; min-height: 44px; }
+.shop-hulp a .icoon { width: 1.1em; height: 1.1em; }
+.goed-weten ul { display: grid; gap: .7rem; }
+.goed-weten li { display: block; position: relative; padding-left: 1.3rem; font-size: .98rem; color: var(--dim); line-height: 1.5; }
+.goed-weten li::before { content: ""; position: absolute; left: 0; top: .6em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--merk); }
+.goed-weten a { color: var(--merk-donker); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.reg-raster:has(.chipta-kaart:not([hidden])) { grid-template-columns: minmax(0, 1.45fr) minmax(280px, .75fr); }
+@media (max-width: 1020px) { .reg-raster:has(.chipta-kaart:not([hidden])) { grid-template-columns: 1fr; } }
