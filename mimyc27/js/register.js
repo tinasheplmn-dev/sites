@@ -72,7 +72,10 @@
 
   /* ---------- voorvertoning van de open stand: ?preview=open of ?preview=waitlist ---------- */
   var preview = q.get('preview');
-  try { if (!preview && sessionStorage.getItem('mim-preview') === '1') preview = 'open'; } catch (e) {}
+  try { if (!preview) preview = sessionStorage.getItem('mim-preview'); } catch (e) {}
+  /* een sleutel van 32 tekens is de testroute met het conceptevent; de sleutel staat niet in de site zelf */
+  var previewSleutel = /^[a-f0-9]{32}$/.test(preview || '') ? preview : '';
+  if (previewSleutel) preview = 'open';
   var regForm = document.querySelector('[data-reg-form]');
   var chiptaKaart = document.querySelector('[data-reg-chipta]');
   if (preview && !regForm && chiptaKaart && (preview === 'open' || preview === 'waitlist')) {
@@ -86,12 +89,19 @@
   var ttBox = document.querySelector('[data-tt-widget]');
   if (ttBox && chiptaKaart && !chiptaKaart.hidden && ttBox.getAttribute('data-tt-widget')) {
     var tt = document.createElement('script');
-    tt.src = 'https://app.tickettailorassets.com/js/widgets/min/widget.js';
-    tt.setAttribute('data-url', ttBox.getAttribute('data-tt-widget'));
+    tt.src = 'https://cdn.tickettailor.com/js/widgets/min/widget.js';
+    var ttUrl = ttBox.getAttribute('data-tt-widget');
+    if (previewSleutel && ttBox.getAttribute('data-tt-draft')) {
+      ttUrl = ttBox.getAttribute('data-tt-draft') + previewSleutel;
+      if (ttBox.parentElement) ttBox.parentElement.classList.add('concept');
+      document.querySelectorAll('[data-chipta-knop], .tt-widget-fallback a').forEach(function (a) { a.setAttribute('href', ttUrl); });
+    }
+    tt.setAttribute('data-url', ttUrl);
     tt.setAttribute('data-type', 'inline');
     tt.setAttribute('data-inline-minimal', 'true');
     tt.setAttribute('data-inline-show-logo', 'false');
-    tt.setAttribute('data-inline-bg-fill', 'false');
+    tt.setAttribute('data-inline-bg-fill', 'true');
+    tt.setAttribute('data-inline-inherit-ref-from-url-param', '');
     tt.setAttribute('data-inline-ref', 'website_widget');
     if (ttBox.getAttribute('data-tt-lang') === 'nl') tt.setAttribute('data-inline-lang', 'nl');
     ttBox.appendChild(tt);

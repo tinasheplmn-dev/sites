@@ -1115,7 +1115,9 @@ dl.pas dt { color: var(--dim-op-donker); } dl.pas dd { font-weight: 600; }
 .ticket-beeld img { object-position: 50% 30%; }
 @media (max-width: 1020px) { .ouders-foto { display: none; } }
 .chipta-embed { border-radius: var(--radius-groot); overflow: hidden; border: 1px solid var(--lijn); background: #fff; }
-.tt-embed { border-radius: var(--radius-groot); overflow: hidden; background: #fff; min-height: 320px; margin: 1rem 0; }
+.tt-embed { border-radius: var(--radius-groot); overflow: hidden; background: #fff; min-height: 320px; margin: 1rem 0; padding: .4rem; }
+.tt-embed .tt-widget-fallback { padding: 1.2rem; }
+.tt-embed iframe { width: 100%; border: 0; display: block; }
 .tt-embed .tt-widget-fallback a { color: #160605; }
 .chipta-embed iframe { width: 100%; height: 820px; border: 0; display: block; }
 .chipta-kaart .stap-knoppen { align-items: center; }
@@ -1316,3 +1318,6 @@ h1, h2, h3, h4 { color: var(--papier); }
 .preview-balk a { text-decoration: underline; color: inherit; }
 html.preview-modus .actiebalk { bottom: 4.2rem; }
 @media (max-width: 640px) { .preview-balk { border-radius: 16px; bottom: .6rem; } }
+
+/* testroute: de conceptpagina van Ticket Tailor is een hele pagina, geen compacte widget */
+.tt-embed.concept iframe { height: min(1200px, 88vh) !important; min-height: 640px; }

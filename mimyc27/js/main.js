@@ -393,17 +393,20 @@
      en tonen de tekst van de open stand. ?preview=off zet hem uit. Het publiek ziet dit niet. */
   (function () {
     var pv = new URLSearchParams(location.search).get('preview');
+    var geldig = function (v) { return v === 'open' || /^[a-f0-9]{32}$/.test(v || ''); };
+    var modus = geldig(pv) ? pv : '';
     try {
-      if (pv === 'open') sessionStorage.setItem('mim-preview', '1');
+      if (geldig(pv)) sessionStorage.setItem('mim-preview', pv);
       if (pv === 'off') sessionStorage.removeItem('mim-preview');
-      if (sessionStorage.getItem('mim-preview') !== '1') return;
-    } catch (e) { if (pv !== 'open') return; }
+      modus = sessionStorage.getItem('mim-preview') || '';
+    } catch (e) {}
+    if (!geldig(modus)) return;
     var meta = document.querySelector('meta[name="mim-labels"]');
     var L = meta ? meta.content.split('|') : [];
     html.classList.add('preview-modus');
     document.querySelectorAll('a[href*="register.html"]').forEach(function (a) {
       var href = a.getAttribute('href').split('#')[0].split('?')[0];
-      a.setAttribute('href', href + '?preview=open#booking');
+      a.setAttribute('href', href + '?preview=' + modus + '#booking');
     });
     if (L.length === 6) {
       var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
