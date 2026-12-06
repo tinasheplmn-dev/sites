@@ -9,4 +9,4 @@ Disallow: /nl/guardian.html
 Disallow: /nl/registered.html
 Disallow: /nl/404.html
 
-Sitemap: https://www.mimyc27.nl/sitemap.xml
+Sitemap: https://www.maximumimpactmakers.nl/sitemap.xml

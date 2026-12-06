@@ -388,6 +388,79 @@
     setInterval(tik, 1000);
   });
 
+  /* ---------- MIMYC'27: testroute voor de inschrijving ----------
+     ?preview=open zet de testmodus aan voor deze browsersessie: alle inschrijfknoppen gaan naar de boekingskaart
+     en tonen de tekst van de open stand. ?preview=off zet hem uit. Het publiek ziet dit niet. */
+  (function () {
+    var pv = new URLSearchParams(location.search).get('preview');
+    try {
+      if (pv === 'open') sessionStorage.setItem('mim-preview', '1');
+      if (pv === 'off') sessionStorage.removeItem('mim-preview');
+      if (sessionStorage.getItem('mim-preview') !== '1') return;
+    } catch (e) { if (pv !== 'open') return; }
+    var meta = document.querySelector('meta[name="mim-labels"]');
+    var L = meta ? meta.content.split('|') : [];
+    html.classList.add('preview-modus');
+    document.querySelectorAll('a[href*="register.html"]').forEach(function (a) {
+      var href = a.getAttribute('href').split('#')[0].split('?')[0];
+      a.setAttribute('href', href + '?preview=open#booking');
+    });
+    if (L.length === 6) {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      var n, lijst = [];
+      while ((n = w.nextNode())) lijst.push(n);
+      lijst.forEach(function (t) {
+        var v = t.nodeValue;
+        if (v.indexOf(L[4]) !== -1) t.nodeValue = v.replace(L[4], L[5]);
+        else if (v.indexOf(L[0]) !== -1) t.nodeValue = v.replace(L[0], L[2]);
+        else if (v.trim() === L[1]) t.nodeValue = v.replace(L[1], L[3]);
+      });
+    }
+    var balk = document.createElement('div');
+    balk.className = 'preview-balk';
+    balk.innerHTML = '<span>' + (html.lang === 'nl' ? 'Testmodus: zo ziet de site eruit als de inschrijving open is. Bezoekers zien dit niet.' : 'Test mode: this is how the site looks when registration is open. Visitors do not see this.') + '</span><a href="?preview=off">' + (html.lang === 'nl' ? 'Testmodus uit' : 'Leave test mode') + '</a>';
+    document.body.appendChild(balk);
+  })();
+
+  /* ---------- MIMYC'27: fotostroken horizontaal verschuiven ----------
+     Vinger: gewoon vegen (native scroll). Muis: slepen of de pijlknoppen. Toetsenbord: pijltjes links en rechts. */
+  document.querySelectorAll('[data-strook]').forEach(function (rij, nr) {
+    var wrap = rij.parentElement;
+    var knoppen = wrap ? wrap.querySelectorAll('[data-strook-knop]') : [];
+    function stap() { return Math.max(240, Math.round(rij.clientWidth * .8)); }
+    function werkBij() {
+      var max = rij.scrollWidth - rij.clientWidth - 2;
+      knoppen.forEach(function (k) { k.disabled = k.dataset.strookKnop === '-1' ? rij.scrollLeft <= 2 : rij.scrollLeft >= max; });
+    }
+    knoppen.forEach(function (k) { k.addEventListener('click', function () { rij.scrollBy({ left: stap() * Number(k.dataset.strookKnop), behavior: 'smooth' }); }); });
+    rij.addEventListener('scroll', werkBij, { passive: true });
+    rij.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { rij.scrollBy({ left: stap() / 2, behavior: 'smooth' }); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { rij.scrollBy({ left: -stap() / 2, behavior: 'smooth' }); e.preventDefault(); }
+    });
+    /* slepen met de muis; een sleep opent de lightbox niet */
+    var actief = false, startX = 0, startLinks = 0, bewogen = false;
+    rij.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      actief = true; bewogen = false; startX = e.clientX; startLinks = rij.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!actief) return;
+      var dx = e.clientX - startX;
+      if (!bewogen && Math.abs(dx) > 6) { bewogen = true; rij.classList.add('sleept'); }
+      if (bewogen) rij.scrollLeft = startLinks - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!actief) return; actief = false;
+      if (bewogen) setTimeout(function () { rij.classList.remove('sleept'); }, 0);
+    });
+    rij.addEventListener('click', function (e) { if (bewogen) { e.preventDefault(); e.stopPropagation(); bewogen = false; } }, true);
+    rij.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    /* de tweede rij begint een stukje verder, zodat de rijen niet gelijk lopen */
+    if (nr % 2 === 1) rij.scrollLeft = Math.round(rij.clientWidth * .18);
+    werkBij();
+  });
+
   /* ---------- MIMYC'27: jaartal in de voet ---------- */
   document.querySelectorAll('[data-jaar]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

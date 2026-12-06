@@ -72,6 +72,7 @@
 
   /* ---------- voorvertoning van de open stand: ?preview=open of ?preview=waitlist ---------- */
   var preview = q.get('preview');
+  try { if (!preview && sessionStorage.getItem('mim-preview') === '1') preview = 'open'; } catch (e) {}
   var regForm = document.querySelector('[data-reg-form]');
   var chiptaKaart = document.querySelector('[data-reg-chipta]');
   if (preview && !regForm && chiptaKaart && (preview === 'open' || preview === 'waitlist')) {
