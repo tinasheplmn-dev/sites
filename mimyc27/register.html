@@ -24,7 +24,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/hostgrotesk-wght.woff2" as="font" type="font/woff2" crossorigin>
   
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,7 +53,7 @@
       <p><span class="alleen-breed">The Church of Pentecost Netherlands · Youth Camp 2027</span><span class="alleen-smal"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg>14-17 July 2027</span></p>
       <div class="topbalk-rechts">
         <span class="alleen-breed"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg>14-17 July 2027 · De Hoof, Someren</span>
-        <a class="streep" href="register.html#interest"><span class="status-stip soon"></span>Opening soon</a>
+        <a class="streep" href="register.html"><span class="status-stip open"></span>Register</a>
       </div>
     </div>
   </div>
@@ -80,7 +80,7 @@
           <a href="#" lang="en" hreflang="en" data-taal="en" aria-current="true">EN</a>
           <a href="nl/register.html" lang="nl" hreflang="nl" data-taal="nl">NL</a>
         </div>
-        <a class="knop knop-vol knop-klein" href="register.html#interest" aria-current="page">Opening soon</a>
+        <a class="knop knop-vol knop-klein" href="register.html" aria-current="page">Register</a>
       </nav>
       <button class="menuknop" type="button" aria-expanded="false" aria-controls="mobiel-menu" aria-label="Open menu" data-menuknop>
         <svg class="icoon open" aria-hidden="true"><use href="assets/iconen.svg#i-menu"/></svg><svg class="icoon sluit" aria-hidden="true"><use href="assets/iconen.svg#i-sluit"/></svg>
@@ -97,7 +97,7 @@
       <a href="merch.html"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-ring"/></svg>Merch</a>
       <a href="faq.html"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-ring"/></svg>FAQ</a>
     </nav>
-    <a class="knop knop-vol knop-groot" href="register.html#interest">Registration opens soon <svg class="icoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+    <a class="knop knop-vol knop-groot" href="register.html">Register for MIMYC'27 <svg class="icoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
     <div class="menu-voet">
       <div class="taal" aria-label="Language">
           <a href="#" lang="en" hreflang="en" data-taal="en" aria-current="true">EN</a>
@@ -113,8 +113,8 @@
     <svg class="hero-ringen" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="grad-hero-ringen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A13"/><stop offset=".4" stop-color="#FF9308"/><stop offset=".75" stop-color="#FFC46B"/><stop offset="1" stop-color="#FFE8C5"/></linearGradient></defs><circle cx="300" cy="300" r="58"/><circle cx="300" cy="300" r="116"/><circle cx="300" cy="300" r="174"/><circle cx="300" cy="300" r="232"/><circle cx="300" cy="300" r="290"/></svg>
     <div class="wrap">
       <p class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-ticket"/></svg>Registration · MIMYC'27</p>
-      <h1>Registration opens soon</h1>
-      <p>Registration opens soon. Leave your details and we will let you know first.</p>
+      <h1>Register for MIMYC'27</h1>
+      <p>Registration is open.</p>
       <div class="chips">
         <span class="chip"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg>14-17 July 2027</span>
         <span class="chip"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg>De Hoof, Someren</span>
@@ -127,7 +127,7 @@
     <div class="wrap reg-raster">
       <div>
         <!-- Opening soon: interest list. Does not reserve a place. -->
-        <div class="reg-kaart" id="interest" data-reg-soon data-rev>
+        <div class="reg-kaart" id="interest" data-reg-soon data-rev hidden>
           <div class="stap">
             <p class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-ring"/></svg>Opening soon</p>
             <h2>Hear it first</h2>
@@ -164,7 +164,7 @@
 
         <!-- Open or waitlist: the three-step form -->
         <!-- Ticket shop (Ticket Tailor or Chipta). Shown once the shop link is set and registration is open (or with ?preview=open). -->
-        <div class="reg-kaart chipta-kaart" id="booking" data-reg-chipta data-rev hidden>
+        <div class="reg-kaart chipta-kaart" id="booking" data-reg-chipta data-rev>
           <div class="stap">
             <p class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-ticket"/></svg>Early Bird ticket · EUR 149.99</p>
             <h2>Book your ticket</h2>
@@ -177,11 +177,11 @@
               <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-schild"/></svg></span>Under 18: add the details of a parent or guardian</li>
               <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg></span>Registration closes 14 June 2027</li>
             </ul>
-            <div class="tt-embed"><div class="tt-widget" data-tt-widget="https://www.tickettailor.com/checkout/new-session/id/9579547/chk/d943a46da31e24dbab5aa1245e983301/?ref=website_widget" data-tt-draft="https://buytickets.at/mimyouthcamp2027/2563075/share/" data-tt-lang="en"><div class="tt-widget-fallback"><p><a href="https://www.tickettailor.com/events/mimyouthcamp2027/2563075" target="_blank" rel="noopener">Open the ticket shop</a></p></div></div></div>
+            <div class="tt-embed"><div class="tt-widget" data-tt-widget="https://www.tickettailor.com/checkout/new-session/id/9579547/chk/d943a46da31e24dbab5aa1245e983301/?ref=website_widget" data-tt-draft="https://buytickets.at/mimyouthcamp2027/2563075/share/" data-tt-lang="en"><div class="tt-widget-fallback"><p><a href="https://buytickets.at/mimyouthcamp2027/2563075" target="_blank" rel="noopener">Open the ticket shop</a></p></div></div></div>
             
             <div class="stap-knoppen">
               <span class="dim">Instalments are arranged through your Youth Leader, not through the online checkout.</span>
-              <a class="knop knop-vol knop-groot" href="https://www.tickettailor.com/events/mimyouthcamp2027/2563075" target="_blank" rel="noopener" data-chipta-knop data-event="shop-click">Continue to secure booking <svg class="icoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+              <a class="knop knop-vol knop-groot" href="https://buytickets.at/mimyouthcamp2027/2563075" target="_blank" rel="noopener" data-chipta-knop data-event="shop-click">Continue to secure booking <svg class="icoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
             </div>
             <p class="dim" style="font-size:1rem">Please read our <a href="cancellation.html">cancellation, refunds and ticket transfers policy</a> before you book: registrations are non-refundable, but you can request a ticket transfer. Parent/guardian details will be verified before the registration is confirmed.</p>
           </div>
@@ -276,11 +276,11 @@
   </footer>
 
   <div class="actiebalk" data-mobielcta>
-    <a class="knop knop-vol" href="register.html#interest"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-ticket"/></svg>Opening soon</a>
+    <a class="knop knop-vol" href="register.html"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-ticket"/></svg>Register</a>
     <a class="knop knop-lijn" href="faq.html"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-info"/></svg>Questions</a>
   </div>
 
-  <script src="js/main.js?v=12" defer></script>
-  <script src="js/register.js?v=12" defer></script>
+  <script src="js/main.js?v=13" defer></script>
+  <script src="js/register.js?v=13" defer></script>
 </body>
 </html>

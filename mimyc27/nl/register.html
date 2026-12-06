@@ -24,7 +24,7 @@
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="preload" href="../assets/fonts/hostgrotesk-wght.woff2" as="font" type="font/woff2" crossorigin>
   
-  <link rel="stylesheet" href="../css/style.css?v=12">
+  <link rel="stylesheet" href="../css/style.css?v=13">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,7 +53,7 @@
       <p><span class="alleen-breed">The Church of Pentecost Netherlands · Jongerenkamp 2027</span><span class="alleen-smal"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-kalender"/></svg>14-17 juli 2027</span></p>
       <div class="topbalk-rechts">
         <span class="alleen-breed"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-kalender"/></svg>14-17 juli 2027 · De Hoof, Someren</span>
-        <a class="streep" href="../register.html#interest"><span class="status-stip soon"></span>Opent binnenkort</a>
+        <a class="streep" href="../register.html"><span class="status-stip open"></span>Inschrijven</a>
       </div>
     </div>
   </div>
@@ -80,7 +80,7 @@
           <a href="../register.html" lang="en" hreflang="en" data-taal="en">EN</a>
           <a href="#" lang="nl" hreflang="nl" data-taal="nl" aria-current="true">NL</a>
         </div>
-        <a class="knop knop-vol knop-klein" href="../register.html#interest" aria-current="page">Opent binnenkort</a>
+        <a class="knop knop-vol knop-klein" href="../register.html" aria-current="page">Inschrijven</a>
       </nav>
       <button class="menuknop" type="button" aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen" data-menuknop>
         <svg class="icoon open" aria-hidden="true"><use href="../assets/iconen.svg#i-menu"/></svg><svg class="icoon sluit" aria-hidden="true"><use href="../assets/iconen.svg#i-sluit"/></svg>
@@ -97,7 +97,7 @@
       <a href="../merch.html"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-ring"/></svg>Merch</a>
       <a href="../faq.html"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-ring"/></svg>Vragen</a>
     </nav>
-    <a class="knop knop-vol knop-groot" href="../register.html#interest">Inschrijving opent binnenkort <svg class="icoon pijl" aria-hidden="true"><use href="../assets/iconen.svg#i-pijl"/></svg></a>
+    <a class="knop knop-vol knop-groot" href="../register.html">Schrijf je in voor MIMYC'27 <svg class="icoon pijl" aria-hidden="true"><use href="../assets/iconen.svg#i-pijl"/></svg></a>
     <div class="menu-voet">
       <div class="taal" aria-label="Taal">
           <a href="../register.html" lang="en" hreflang="en" data-taal="en">EN</a>
@@ -113,8 +113,8 @@
     <svg class="hero-ringen" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="grad-hero-ringen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A13"/><stop offset=".4" stop-color="#FF9308"/><stop offset=".75" stop-color="#FFC46B"/><stop offset="1" stop-color="#FFE8C5"/></linearGradient></defs><circle cx="300" cy="300" r="58"/><circle cx="300" cy="300" r="116"/><circle cx="300" cy="300" r="174"/><circle cx="300" cy="300" r="232"/><circle cx="300" cy="300" r="290"/></svg>
     <div class="wrap">
       <p class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-ticket"/></svg>Inschrijven · MIMYC'27</p>
-      <h1>Inschrijving opent binnenkort</h1>
-      <p>De inschrijving opent binnenkort. Laat je gegevens achter, dan hoor je het als eerste.</p>
+      <h1>Schrijf je in voor MIMYC'27</h1>
+      <p>De inschrijving is open.</p>
       <div class="chips">
         <span class="chip"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-kalender"/></svg>14-17 juli 2027</span>
         <span class="chip"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-pin"/></svg>De Hoof, Someren</span>
@@ -126,7 +126,7 @@
   <section class="sectie licht-2" aria-label="Inschrijfformulier">
     <div class="wrap reg-raster">
       <div>
-        <div class="reg-kaart" id="interest" data-reg-soon data-rev>
+        <div class="reg-kaart" id="interest" data-reg-soon data-rev hidden>
           <div class="stap">
             <p class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-ring"/></svg>Opent binnenkort</p>
             <h2>Hoor het als eerste</h2>
@@ -161,7 +161,7 @@
         </div>
 
         <!-- Ticketshop (Ticket Tailor of Chipta). Zichtbaar zodra de shoplink is ingevuld en de inschrijving open is (of met ?preview=open). -->
-        <div class="reg-kaart chipta-kaart" id="booking" data-reg-chipta data-rev hidden>
+        <div class="reg-kaart chipta-kaart" id="booking" data-reg-chipta data-rev>
           <div class="stap">
             <p class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-ticket"/></svg>Early Bird-ticket · EUR 149,99</p>
             <h2>Boek je ticket</h2>
@@ -174,11 +174,11 @@
               <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-schild"/></svg></span>Onder de 18: vul de gegevens van een ouder of voogd in</li>
               <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-kalender"/></svg></span>Inschrijving sluit 14 juni 2027</li>
             </ul>
-            <div class="tt-embed"><div class="tt-widget" data-tt-widget="https://www.tickettailor.com/checkout/new-session/id/9579547/chk/d943a46da31e24dbab5aa1245e983301/?ref=website_widget" data-tt-draft="https://buytickets.at/mimyouthcamp2027/2563075/share/" data-tt-lang="nl"><div class="tt-widget-fallback"><p><a href="https://www.tickettailor.com/events/mimyouthcamp2027/2563075" target="_blank" rel="noopener">Open de ticketshop</a></p></div></div></div>
+            <div class="tt-embed"><div class="tt-widget" data-tt-widget="https://www.tickettailor.com/checkout/new-session/id/9579547/chk/d943a46da31e24dbab5aa1245e983301/?ref=website_widget" data-tt-draft="https://buytickets.at/mimyouthcamp2027/2563075/share/" data-tt-lang="nl"><div class="tt-widget-fallback"><p><a href="https://buytickets.at/mimyouthcamp2027/2563075" target="_blank" rel="noopener">Open de ticketshop</a></p></div></div></div>
             
             <div class="stap-knoppen">
               <span class="dim">Betalen in termijnen regel je via je jeugdleider, niet via de online kassa.</span>
-              <a class="knop knop-vol knop-groot" href="https://www.tickettailor.com/events/mimyouthcamp2027/2563075" target="_blank" rel="noopener" data-chipta-knop data-event="shop-click">Verder naar veilig boeken <svg class="icoon pijl" aria-hidden="true"><use href="../assets/iconen.svg#i-pijl"/></svg></a>
+              <a class="knop knop-vol knop-groot" href="https://buytickets.at/mimyouthcamp2027/2563075" target="_blank" rel="noopener" data-chipta-knop data-event="shop-click">Verder naar veilig boeken <svg class="icoon pijl" aria-hidden="true"><use href="../assets/iconen.svg#i-pijl"/></svg></a>
             </div>
             <p class="dim" style="font-size:1rem">Lees voor je boekt ons <a href="../cancellation.html">beleid over annulering, terugbetaling en overdracht</a>: het inschrijfgeld wordt niet terugbetaald, maar je kunt wel een overdracht van je ticket aanvragen. De gegevens van je ouder of voogd worden gecontroleerd voordat de inschrijving wordt bevestigd.</p>
           </div>
@@ -273,11 +273,11 @@
   </footer>
 
   <div class="actiebalk" data-mobielcta>
-    <a class="knop knop-vol" href="../register.html#interest"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-ticket"/></svg>Opent binnenkort</a>
+    <a class="knop knop-vol" href="../register.html"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-ticket"/></svg>Inschrijven</a>
     <a class="knop knop-lijn" href="../faq.html"><svg class="icoon" aria-hidden="true"><use href="../assets/iconen.svg#i-info"/></svg>Vragen</a>
   </div>
 
-  <script src="../js/main.js?v=12" defer></script>
-  <script src="../js/register.js?v=12" defer></script>
+  <script src="../js/main.js?v=13" defer></script>
+  <script src="../js/register.js?v=13" defer></script>
 </body>
 </html>
