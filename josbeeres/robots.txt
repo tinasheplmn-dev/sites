@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /beheer
+Disallow: /_data/
+Disallow: /winkelmand.html
+Disallow: /afrekenen.html
+Disallow: /bedankt.html
+
+Sitemap: https://www.josbeeres.nl/sitemap.xml
