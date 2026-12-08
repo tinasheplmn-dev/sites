@@ -29,10 +29,10 @@ Live: https://tinasheplmn-dev.github.io/sites/tegeldepot/
 | Radius 10 px op tegels, pil op knoppen | Precies de hoekradius van de logo-tegels. | Scherpe hoeken. |
 | Hero: full-bleed foto met mozaïek-opening, vier bullets, twee knoppen, Trustpilot-chip en live openstatus van showroom Zeewolde | De regels uit de skill: echte foto, kop in twee regels, bullets met merkicoon, bewijs. | Carrousel met aanbiedingen (de huidige site). |
 | Snelkeuze-tegels rechts in de hero (Douche, Toilet, Kranen, Tegels, Bad, Meubels) | Een webshopbezoeker wil meteen een categorie in. | Weglaten en alleen de knop "Shop het assortiment". |
-| Drie USP-tegels met foto: levering, prijs, showroom | De drie redenen waarom mensen hier kopen volgens de reviews. 60 dagen bedenktijd en gratis bezorging staan in de hero-bullets. | Vier tegels. |
-| Populair: echte producten en prijzen van de homepage (1 dec 2026) met lijntekeningen als beeld | De productfoto's van tegeldepot.nl zijn niet te downloaden (Cloudflare). Lijntekeningen ogen rustig en eerlijk; de echte foto's komen uit hun catalogusfeed. | Stockfoto's van sanitair bij de producten. Niet gedaan: misleidend. |
+| Drie USP-tegels met foto: levering, prijs, showroom | De drie redenen waarom mensen hier kopen volgens de reviews. 30 dagen bedenktijd en gratis bezorging staan in de hero-bullets. | Vier tegels. |
+| Populair: acht echte producten met hun eigen productfoto's, actuele prijzen en adviesprijzen (8 dec 2026), elke kaart linkt naar de listing op tegeldepot.nl | De foto's zijn via de browser van de productpagina's gehaald (690 x 480, in `assets/img/producten/`), met waar beschikbaar een sfeerfoto die bij hover verschijnt. In de definitieve site komen deze kaarten uit de catalogusfeed. | Lijntekeningen als placeholder (de eerste versie). |
 | Shop de look: vier stijlen met stockbeeld | Topsites in de branche (Fired Earth, Mandarin Stone, Bert & May) leiden met inspiratie per look. | De Instagram-collage (#mijndroombadkamer) nabouwen. Niet mogelijk zonder hun Flowbox-feed; daarom een uitnodiging met link naar Instagram. |
-| Showrooms: donkere sectie zonder foto, met cijfers, faciliteiten, openingstijden en live openstatus | Een stockfoto zou zich voordoen als hun showroom. Echte showroomfoto's zijn een open punt. | Hun 360-graden Google Tour insluiten. |
+| Showrooms: donkere sectie zonder foto, met drie cijfers, vier druppel-punten, openingstijden en live openstatus | Een stockfoto zou zich voordoen als hun showroom. Echte showroomfoto's zijn een open punt. | Hun 360-graden Google Tour insluiten. |
 | Merken als typografische loper | De merklogo's staan achter Cloudflare. | Logo's na aanlevering (zie open punten). |
 | Reviews: Trustpilot, één uitgelicht plus zeven in een raster, carrousel op mobiel | Trustpilot 4,1 uit 5.814 reviews, 69% vijf sterren. Teksten licht gepolijst op spelling en zinsbouw, inhoud ongewijzigd. | Alleen de score tonen. |
 | Chatwidget "Tessa" (youshouldask.ai) en Robin overgenomen | Staan op de huidige site. De scripts laden asynchroon; de widget verschijnt rechtsonder. Werkt alleen op domeinen die bij youshouldask.ai zijn toegestaan. | Eigen WhatsApp-widget. WhatsApp staat wel in de topbalk, de hulpsectie en de actiebalk. |
@@ -65,12 +65,16 @@ Uitrollen naar GitHub Pages:
 
 Vercel: `vercel.json` staat klaar (cleanUrls).
 
+## Inhoudelijke voorstellen
+
+Acht voorstellen die tijd of geld opleveren (combinatiecheck, serviceportaal met onderdelenvinder, eerlijke levercheck, badkamersamensteller, tegelcalculator met stalen, showroomkoppeling, Tessa 2.0, zakelijk portaal) staan uitgewerkt in `_bouw/voorstellen.md`, met per voorstel het probleem uit hun eigen reviews, wat we bouwen en wat het oplevert.
+
 ## Open punten (vóór livegang bevestigen of aanleveren)
 
-1. **Productfoto's** voor "Populair deze week": nu lijntekeningen. Komen uit de Magento-catalogus.
+1. **Productkaarten** koppelen aan de Magento-catalogus, zodat prijzen en voorraad live zijn (nu vastgezet op 8 dec 2026).
 2. **Merklogo's** (Geberit, Grohe, Hansgrohe, Hotbath, Duravit, Villeroy & Boch, Brauer, Wiesbaden, BWS, Piet Boon, Douglas & Jones, Plieger, Ink, Lagoo, Gliss, HIPP, Boss & Wessing, Easydrain, VT Wonen, Bliss): nu als tekstloper.
 3. **Showroomfoto's** van Zeewolde en Meppel, en de Instagram-foto's van #mijndroombadkamer (Flowbox-embed).
-4. **60 dagen bedenktijd**: de USP-balk op tegeldepot.nl noemt 60 dagen, een banner zegt "tijdelijk tijdens Black Friday". Bevestigen wat de vaste termijn is.
+4. **Bedenktijd**: tijdens Black Friday noemde de site 60 dagen; op 8 december staat er weer 30 dagen. De site volgt nu 30 dagen.
 5. **Laagste prijsgarantie**: staat als banner op de huidige homepage; de voorwaarden zijn niet gevonden. Bevestigen.
 6. **Prijzen** in "Populair" zijn van 1 december 2026 (Black Friday-periode). Vervangen door de actuele feed.
 7. **Openingstijden zondag**: de footer van tegeldepot.nl zegt 10.00-16.00, de showroompagina zegt gesloten. De site volgt de showroompagina.
