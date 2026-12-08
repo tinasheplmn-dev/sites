@@ -1336,3 +1336,139 @@ html.preview-modus .actiebalk { bottom: 4.2rem; }
 .goed-weten a { color: var(--merk-donker); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .reg-raster:has(.chipta-kaart:not([hidden])) { grid-template-columns: minmax(0, 1.45fr) minmax(280px, .75fr); }
 @media (max-width: 1020px) { .reg-raster:has(.chipta-kaart:not([hidden])) { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   Ronde 9: eigen karakter voor kaarten en secties (8 december 2026)
+   Minder standaardkaarten: genummerde vraaglijst, crèmekleurige oudersectie,
+   ticketbon met perforatie, secties als gestapelde vellen.
+   ========================================================================== */
+
+/* --- secties als gestapelde vellen met ronde bovenhoeken --- */
+:where(main > .sectie) { background-color: var(--inkt); }
+main > .sectie { padding-bottom: calc(var(--sectie) + 2.5rem); }
+main > .sectie ~ .sectie { border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0; margin-top: -2.5rem; position: relative; z-index: 1; box-shadow: 0 -24px 50px -30px rgba(0, 0, 0, .65); }
+main > .sectie.kampleven { padding-bottom: 2.5rem; }
+main > .sectie.slot { padding-bottom: var(--sectie); }
+
+/* --- wenkbrauw met een korte verlooplijn --- */
+.sectie-kop .eyebrow::after, .hero .eyebrow::after { content: ""; width: 2.6rem; height: 2px; border-radius: 2px; background: var(--spectrum); margin-left: .35rem; }
+
+/* --- merktekens: zachte vierkantjes in plaats van volle oranje bollen --- */
+.merkteken { border-radius: 12px; background: rgba(255, 232, 197, .08); color: var(--merk); border: 1px solid rgba(255, 232, 197, .2); }
+.donker .merkteken { background: rgba(255, 232, 197, .08); }
+.merkteken.stil { border-radius: 12px; }
+.lijst li { gap: 1rem; }
+
+/* --- waarom-kaarten: foto bovenaan, groot cijfer, geen regenboograndje --- */
+.ringkaart { border: 0; background: linear-gradient(180deg, #2E0C04, #1B0603); box-shadow: 0 30px 60px -40px rgba(0, 0, 0, .8); border-radius: 28px; }
+.ringkaart figure { border-radius: 22px; margin: .6rem .6rem 0; aspect-ratio: 5 / 4; }
+.ringkaart .nummer {
+  left: auto; right: .9rem; top: auto; bottom: .7rem; width: auto; height: auto; border: 0; background: none; border-radius: 0;
+  font-size: clamp(2.6rem, 4vw, 3.6rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px var(--creme); text-shadow: 0 6px 24px rgba(0, 0, 0, .5);
+}
+.ringkaart-tekst { padding: 1.3rem 1.5rem 1.6rem; }
+.ringkaart h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); }
+.ringkaart h3::after { content: ""; display: block; width: 2.2rem; height: 3px; border-radius: 3px; background: var(--spectrum); margin-top: .6rem; }
+
+/* --- ticketbon: prijs als echt kaartje met perforatie --- */
+.ticketbon {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; margin: .9rem 0 1.6rem; max-width: 560px;
+  background: linear-gradient(135deg, rgba(255, 232, 197, .1), rgba(255, 232, 197, .03)); border: 1px solid rgba(255, 232, 197, .22); border-radius: 22px;
+  -webkit-mask: radial-gradient(circle 13px at calc(100% - 132px) 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at calc(100% - 132px) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle 13px at calc(100% - 132px) 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 13px at calc(100% - 132px) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+.ticketbon-hoofd { padding: 1.2rem 1.4rem 1.3rem; }
+.ticketbon .prijs { margin: 0 0 .35rem; }
+.ticketbon .prijs-sub { margin: 0; font-size: 1rem; }
+.ticketbon-stub { width: 132px; padding: 1.1rem .9rem; border-left: 2px dashed rgba(255, 232, 197, .3); display: grid; align-content: center; gap: .3rem; text-align: center; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.ticketbon-stub .stub-datum { color: var(--creme); font-size: .86rem; }
+.ticketbon-stub .stub-code { height: 26px; margin-top: .4rem; border-radius: 3px; opacity: .75; background: repeating-linear-gradient(90deg, var(--creme) 0 2px, transparent 2px 5px, var(--creme) 5px 6px, transparent 6px 10px, var(--creme) 10px 13px, transparent 13px 15px); }
+.type { border-radius: 18px; background: rgba(255, 232, 197, .05); border: 1px solid rgba(255, 232, 197, .16); }
+
+/* --- ouders: een warm, licht vel midden in de donkere site --- */
+main > .sectie.ouders { background: linear-gradient(180deg, #FFE8C5 0%, #FFF4E2 100%); color: var(--wijn); overflow: hidden; }
+.sectie.ouders::before { content: ""; position: absolute; right: -8rem; top: -8rem; width: 28rem; height: 28rem; border-radius: 50%; background: radial-gradient(circle, rgba(255, 147, 8, .28), rgba(255, 147, 8, 0) 68%); pointer-events: none; }
+.sectie.ouders h2, .sectie.ouders h3, .sectie.ouders strong { color: var(--wijn); }
+.sectie.ouders .eyebrow { color: #A84300; }
+.sectie.ouders .dim, .sectie.ouders p { color: #5E2A17; }
+.ouders-raster { grid-template-columns: 1fr; gap: clamp(1.8rem, 4vw, 3rem); position: relative; z-index: 1; }
+.ouders .sectie-kop { max-width: none; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); column-gap: clamp(1.5rem, 5vw, 4.5rem); align-items: center; margin-bottom: 0; }
+.ouders .sectie-kop > * { grid-column: 1; }
+.ouders .sectie-kop .ouders-foto {
+  display: block; grid-column: 2; grid-row: 1 / span 4; margin: 0; aspect-ratio: 4 / 3; border-radius: 26px; border: 8px solid #FFF9EF; transform: rotate(2.2deg);
+  box-shadow: 0 30px 60px -28px rgba(59, 11, 0, .55);
+}
+.ouders-lijst { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; counter-reset: ouder; }
+.ouders-lijst li {
+  position: relative; flex-direction: column; gap: .9rem; padding: 1.5rem 1.4rem 1.6rem; background: #FFFAF1; border: 0; border-radius: 24px; counter-increment: ouder;
+  box-shadow: 0 1px 0 rgba(59, 11, 0, .06), 0 24px 44px -30px rgba(59, 11, 0, .45);
+}
+.ouders-lijst li::after { content: counter(ouder, decimal-leading-zero); position: absolute; right: 1.2rem; top: 1.1rem; font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.2px rgba(59, 11, 0, .28); }
+.ouders-lijst li:nth-child(2) { background: var(--wijn); }
+.ouders-lijst li:nth-child(2) strong { color: var(--creme); } .ouders-lijst li:nth-child(2) p { color: #F1CFAA; }
+.ouders-lijst li:nth-child(2)::after { -webkit-text-stroke-color: rgba(255, 232, 197, .4); }
+.ouders-lijst .merkteken, .ouders-lijst .merkteken.stil { width: 52px; height: 52px; border-radius: 16px; background: var(--wijn); color: var(--merk); border: 0; }
+.ouders-lijst li:nth-child(2) .merkteken { background: var(--merk); color: var(--wijn); }
+.ouders-lijst .merkteken .icoon { width: 1.5rem; height: 1.5rem; }
+.ouders-lijst strong { font-family: var(--display); font-size: 1.15rem; letter-spacing: -.02em; line-height: 1.2; margin-bottom: .4rem; }
+.ouders-lijst p { font-size: .98rem; line-height: 1.55; }
+
+/* --- vragen: een genummerde lijst met lijnen in plaats van losse vakjes --- */
+.faq-lijst { gap: 0; counter-reset: vraag; border-top: 1px solid rgba(255, 232, 197, .2); }
+.faq-lijst details { background: none; border: 0; border-bottom: 1px solid rgba(255, 232, 197, .2); border-radius: 0; counter-increment: vraag; position: relative; transition: background .3s ease; }
+.faq-lijst details::before { content: ""; position: absolute; left: 0; top: -1px; bottom: -1px; width: 3px; border-radius: 3px; background: var(--spectrum); transform: scaleY(0); transform-origin: top; transition: transform .35s var(--vlot); }
+.faq-lijst details[open] { background: linear-gradient(90deg, rgba(255, 147, 8, .1), rgba(255, 147, 8, 0) 70%); border-color: rgba(255, 232, 197, .2); }
+.faq-lijst details[open]::before { transform: scaleY(1); }
+.faq-lijst summary { gap: 1.1rem; padding: 1.35rem .4rem 1.35rem 1.1rem; font-family: var(--display); font-weight: 700; font-size: clamp(1.08rem, 1.5vw, 1.3rem); letter-spacing: -.02em; line-height: 1.25; min-height: 72px; }
+.faq-lijst summary::before { content: counter(vraag, decimal-leading-zero); flex: 0 0 2.4rem; font-size: .95rem; font-weight: 800; letter-spacing: .02em; color: var(--merk-donker); font-variant-numeric: tabular-nums; }
+.faq-lijst summary .merkteken { order: 3; margin-left: auto; width: 40px; height: 40px; border-radius: 50%; background: none; border: 1.5px solid rgba(255, 232, 197, .35); color: var(--creme); }
+.faq-lijst summary:hover .merkteken { border-color: var(--merk); color: var(--merk); }
+.faq-lijst details[open] summary .merkteken { background: var(--merk); border-color: var(--merk); color: var(--wijn); transform: rotate(180deg); }
+.faq-lijst details[open] summary { color: var(--creme); }
+.faq-lijst .antwoord { padding: 0 3.6rem 1.5rem calc(1.1rem + 2.4rem + 1.1rem); color: var(--dim); font-size: 1.02rem; line-height: 1.65; }
+.faq-raster { grid-template-columns: .75fr 1.25fr; }
+.faq-raster .sectie-kop { position: sticky; top: calc(var(--kop-hoogte) + 2rem); }
+
+/* --- contactblok: een uitnodiging in plaats van een vakje --- */
+.contactblok { position: relative; overflow: hidden; border: 0; border-radius: 26px; padding: 1.8rem 1.7rem; background: linear-gradient(150deg, #3B0B00, #1E0703); box-shadow: inset 0 0 0 1px rgba(255, 232, 197, .14); }
+.contactblok::after { content: ""; position: absolute; right: -3.5rem; bottom: -3.5rem; width: 11rem; aspect-ratio: 100 / 84; -webkit-mask: url('../assets/mim-mark.svg') center / contain no-repeat; mask: url('../assets/mim-mark.svg') center / contain no-repeat; background: var(--spectrum); opacity: .16; pointer-events: none; }
+.contactblok > * { position: relative; z-index: 1; }
+.contactblok a:not(.knop)[href^="mailto"] { font-family: var(--display); font-size: 1.08rem; padding: .55rem 1rem; border-radius: 999px; background: var(--creme); color: var(--wijn); word-break: break-word; }
+.contactblok a[href^="mailto"] .icoon { color: var(--wijn); }
+
+/* --- locatie: kaart in een rustig kader --- */
+.kaart-kader { border: 0; border-radius: 28px; background: var(--inkt-3); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .85), inset 0 0 0 1px rgba(255, 232, 197, .16); }
+.kaart-link { background: var(--creme); color: var(--wijn); border: 0; } .kaart-link .icoon { color: var(--wijn); }
+
+/* --- registratie: pas en goed-om-te-weten met meer eigenheid --- */
+.goed-weten { border: 0; box-shadow: inset 0 0 0 1px rgba(255, 232, 197, .14); border-radius: 24px; }
+.goed-weten h3 { font-size: 1.15rem; text-transform: none; letter-spacing: -.02em; }
+.pas { border-radius: 24px; }
+.reg-kaart { border-radius: 28px; border: 0; box-shadow: inset 0 0 0 1px rgba(255, 232, 197, .14); }
+
+/* --- juridische pagina's: leesbaarder --- */
+.prose h2 { padding-top: 1.1rem; border-top: 1px solid rgba(255, 232, 197, .16); }
+.prose h2:first-child { border-top: 0; padding-top: 0; }
+
+@media (max-width: 1020px) {
+  .ouders-lijst { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ouders .sectie-kop .ouders-foto { display: block; }
+  .faq-raster { grid-template-columns: 1fr; }
+  .faq-raster .sectie-kop { position: static; }
+}
+@media (max-width: 860px) {
+  .ouders .sectie-kop { grid-template-columns: 1fr; row-gap: 1.2rem; }
+  .ouders .sectie-kop .ouders-foto { grid-column: 1; grid-row: auto; transform: rotate(-1.2deg); margin-top: .6rem; }
+}
+@media (max-width: 640px) {
+  main > .sectie ~ .sectie { margin-top: -1.8rem; }
+  .ouders-lijst { grid-template-columns: 1fr; }
+  .ouders-lijst li { flex-direction: row; align-items: flex-start; padding: 1.2rem 1.2rem 1.3rem; }
+  .ouders-lijst li::after { display: none; }
+  .faq-lijst summary { padding-left: .7rem; gap: .8rem; }
+  .faq-lijst summary::before { flex-basis: 1.9rem; }
+  .faq-lijst .antwoord { padding: 0 .7rem 1.3rem calc(.7rem + 1.9rem + .8rem); }
+  .ticketbon { grid-template-columns: 1fr; -webkit-mask: none; mask: none; }
+  .ticketbon-stub { width: auto; border-left: 0; border-top: 2px dashed rgba(255, 232, 197, .3); grid-auto-flow: column; justify-content: space-between; align-items: center; text-align: left; padding: .8rem 1.2rem; }
+  .ticketbon-stub .stub-code { display: none; }
+}
