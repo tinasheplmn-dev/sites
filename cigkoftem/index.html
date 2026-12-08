@@ -65,17 +65,20 @@
 
 <main>
 
-  <!-- ========== HERO ========== -->
-  <section class="hero" aria-label="Welkom bij Çiğköftem Den Bosch" data-hero>
+  <!-- ========== HERO (full-bleed, 8-12-2026) ========== -->
+  <section class="hero-vol" aria-label="Welkom bij Çiğköftem Den Bosch" data-hero>
+    <picture class="hero-vol-foto">
+      <source media="(max-width: 860px)" srcset="assets/img/hero-breed-m.webp" width="1200" height="800">
+      <img src="assets/img/hero-breed.webp" alt="Vers gekneed çiğ köfte met partjes citroen op een bedje van sla" width="2400" height="1600" fetchpriority="high" data-hero-beeld>
+    </picture>
     <div class="wrap">
-      <div class="hero-tekst">
-        <p class="eyebrow" data-hero-item>Turkse streetfood · bij Sonay Supermarkt</p>
-        <h1 data-hero-item class="kop-vast" style="--em:6.8" aria-label="Dé çiğ köfte van Den Bosch"><span class="kopregel" aria-hidden="true">Dé <span class="accent swoosh">çiğ köfte<svg class="swoosh-lijn" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10 C 55 14, 145 12, 196 4"/></svg></span></span><span class="kopregel" aria-hidden="true">van Den Bosch</span></h1>
-        <ul class="bullets" data-hero-item>
-          <li>Klaar op de tijd die jij kiest</li>
-          <li>Elke wrap vers voor je gedraaid</li>
-          <li>100% plantaardig en halal</li>
-          <li>4,2 uit 115 Google-reviews</li>
+      <div class="hero-vol-tekst">
+        <h1 data-hero-item class="kop-vast" style="--em:6.8" aria-label="Dé çiğ köfte van Den Bosch"><span class="kopregel accent" aria-hidden="true">Dé çiğ köfte</span><span class="kopregel" aria-hidden="true">van Den Bosch</span></h1>
+        <ul class="usp-pitten" data-hero-item>
+          <li><span class="usp-pit" aria-hidden="true"><svg><use href="assets/iconen.svg#i-usp-tijd"/></svg></span><span>Klaar op de tijd die jij kiest</span></li>
+          <li><span class="usp-pit" aria-hidden="true"><svg><use href="assets/iconen.svg#i-usp-wrap"/></svg></span><span>Elke wrap vers voor je gedraaid</span></li>
+          <li><span class="usp-pit" aria-hidden="true"><svg><use href="assets/iconen.svg#i-usp-plant"/></svg></span><span>100% plantaardig en halal</span></li>
+          <li><span class="usp-pit" aria-hidden="true"><svg><use href="assets/iconen.svg#i-usp-ster"/></svg></span><span>4,2 uit 115 Google-reviews</span></li>
         </ul>
         <div class="hero-knoppen" data-hero-item>
           <a class="knop knop-vol" href="bestellen.html"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
@@ -84,27 +87,6 @@
         <div class="hero-feiten" data-hero-item>
           <span class="chip" data-open-status><span class="stip" aria-hidden="true"></span> Ma t/m za open van 12.00 tot 22.00 uur</span>
         </div>
-      </div>
-
-      <div class="hero-collage" data-ingredienten data-hero-item>
-        <figure class="collage-hoofd lijst">
-          <img src="assets/img/hero-hoofd.webp" alt="Turkse wrap met çiğ köfte, verse groenten en granaatappelsaus" width="1200" height="1800" fetchpriority="high">
-        </figure>
-        <div class="collage-kaart k1" data-laag="14">
-          <figure class="lijst lijst-klein">
-            <img src="assets/img/hero-kaart-granaat.webp" alt="Opengebroken granaatappel met verse pitten" width="1200" height="1200" loading="lazy">
-          </figure>
-        </div>
-        <div class="collage-kaart k2" data-laag="-10">
-          <figure class="lijst lijst-klein">
-            <img src="assets/img/hero-kaart-groenten.webp" alt="Verse peterselie, tomaat en citroen" width="1200" height="1800" loading="lazy">
-          </figure>
-        </div>
-        <a class="score-sticker" href="https://www.google.com/maps/search/Cigkoftem+Christiaan+Huygensweg+133+%27s-Hertogenbosch" rel="noopener" target="_blank" aria-label="4,2 uit 115 reviews op Google, open het profiel">
-          <span class="cijfer">4,2</span>
-          <span class="ster-rij" aria-hidden="true">★★★★★</span>
-          <span class="bron">115 reviews</span>
-        </a>
       </div>
     </div>
   </section>
@@ -356,25 +338,46 @@
         </div>
       </div>
 
-      <div class="score-rij" data-rev data-stagger>
-        <div class="score-kaart">
-          <span class="waar">Google</span>
-          <span class="cijfer">4,2</span>
-          <span class="sterren" role="img" aria-label="4,2 van de 5">★★★★☆</span>
-          <span class="dim" style="font-size:.84rem">uit 115 reviews</span>
-        </div>
-        <div class="score-kaart">
-          <span class="waar">Thuisbezorgd</span>
-          <span class="cijfer">4,4</span>
-          <span class="sterren" role="img" aria-label="4,4 van de 5">★★★★☆</span>
-          <span class="dim" style="font-size:.84rem">uit 250+ beoordelingen</span>
-        </div>
-        <div class="score-kaart">
-          <span class="waar">HappyCow</span>
-          <span class="cijfer">4,0</span>
-          <span class="sterren" role="img" aria-label="4,0 van de 5">★★★★☆</span>
-          <span class="dim" style="font-size:.84rem">de vegan-gids</span>
-        </div>
+      <div class="bron-rij" data-rev data-stagger>
+        <article class="bron-kaart bron-google" style="--deel:84%">
+          <span class="bron-pitten" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <div class="bron-cijfer">
+            <svg class="vrucht" viewBox="0 0 96 104" aria-hidden="true"><defs><radialGradient id="vrucht-rood" cx="34%" cy="30%" r="80%"><stop offset="0" stop-color="#E4555C"/><stop offset=".45" stop-color="#C3252E"/><stop offset="1" stop-color="#8A1620"/></radialGradient></defs><path class="vrucht-kroon" d="M36 20c-1-7-4-11-8-15 6 0 9 3 12 7 1-5 4-9 8-12 4 3 7 7 8 12 3-4 6-7 12-7-4 4-7 8-8 15Z"/><path class="vrucht-lijf" d="M48 17c26 0 44 17 44 42 0 26-19 43-44 43S4 85 4 59c0-25 18-42 44-42Z"/><ellipse class="vrucht-glans" cx="29" cy="40" rx="11" ry="6.500" transform="rotate(-32 29 40)"/></svg>
+            <span class="cijfer">4,2</span>
+          </div>
+          <div class="bron-tekst">
+            <h3 class="bron-naam"><span class="bron-merk" aria-hidden="true"><svg><use href="assets/iconen.svg#i-bron-kaart"/></svg></span>Google</h3>
+            <span class="sterren" role="img" aria-label="4,2 van de 5">★★★★☆</span>
+            <span class="bron-noot">uit 115 reviews</span>
+          </div>
+          <span class="bron-meter" aria-hidden="true"><span></span></span>
+        </article>
+        <article class="bron-kaart bron-bezorgd" style="--deel:88%">
+          <span class="bron-pitten" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <div class="bron-cijfer">
+            <svg class="vrucht" viewBox="0 0 96 104" aria-hidden="true"><path class="vrucht-kroon" d="M36 20c-1-7-4-11-8-15 6 0 9 3 12 7 1-5 4-9 8-12 4 3 7 7 8 12 3-4 6-7 12-7-4 4-7 8-8 15Z"/><path class="vrucht-lijf" d="M48 17c26 0 44 17 44 42 0 26-19 43-44 43S4 85 4 59c0-25 18-42 44-42Z"/><ellipse class="vrucht-glans" cx="29" cy="40" rx="11" ry="6.500" transform="rotate(-32 29 40)"/></svg>
+            <span class="cijfer">4,4</span>
+          </div>
+          <div class="bron-tekst">
+            <h3 class="bron-naam"><span class="bron-merk" aria-hidden="true"><svg><use href="assets/iconen.svg#i-bron-fiets"/></svg></span>Thuisbezorgd</h3>
+            <span class="sterren" role="img" aria-label="4,4 van de 5">★★★★☆</span>
+            <span class="bron-noot">uit 250+ beoordelingen</span>
+          </div>
+          <span class="bron-meter" aria-hidden="true"><span></span></span>
+        </article>
+        <article class="bron-kaart bron-vegan" style="--deel:80%">
+          <span class="bron-pitten" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <div class="bron-cijfer">
+            <svg class="vrucht" viewBox="0 0 96 104" aria-hidden="true"><path class="vrucht-kroon" d="M36 20c-1-7-4-11-8-15 6 0 9 3 12 7 1-5 4-9 8-12 4 3 7 7 8 12 3-4 6-7 12-7-4 4-7 8-8 15Z"/><path class="vrucht-lijf" d="M48 17c26 0 44 17 44 42 0 26-19 43-44 43S4 85 4 59c0-25 18-42 44-42Z"/><ellipse class="vrucht-glans" cx="29" cy="40" rx="11" ry="6.500" transform="rotate(-32 29 40)"/></svg>
+            <span class="cijfer">4,0</span>
+          </div>
+          <div class="bron-tekst">
+            <h3 class="bron-naam"><span class="bron-merk" aria-hidden="true"><svg><use href="assets/iconen.svg#i-bron-blad"/></svg></span>HappyCow</h3>
+            <span class="sterren" role="img" aria-label="4,0 van de 5">★★★★☆</span>
+            <span class="bron-noot">in de vegan-gids</span>
+          </div>
+          <span class="bron-meter" aria-hidden="true"><span></span></span>
+        </article>
       </div>
 
       <div class="review-voet" data-rev>
