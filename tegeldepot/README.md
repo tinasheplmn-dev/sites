@@ -65,13 +65,25 @@ Uitrollen naar GitHub Pages:
 
 Vercel: `vercel.json` staat klaar (cleanUrls).
 
-## Inhoudelijke voorstellen
+## Inhoudelijke voorstellen en de demo-functies
 
-Acht voorstellen die tijd of geld opleveren (combinatiecheck, serviceportaal met onderdelenvinder, eerlijke levercheck, badkamersamensteller, tegelcalculator met stalen, showroomkoppeling, Tessa 2.0, zakelijk portaal) staan uitgewerkt in `_bouw/voorstellen.md`, met per voorstel het probleem uit hun eigen reviews, wat we bouwen en wat het oplevert.
+Acht voorstellen staan uitgewerkt in `_bouw/voorstellen.md`. Vijf daarvan zijn op 8 december 2026 als werkende demo gebouwd, volledig in de browser (geen backend, geen echte bestellingen):
+
+| Voorstel | Waar | Wat het doet |
+|---|---|---|
+| 4 Badkamersamensteller | `badkamer-samenstellen.html` (ook via "Shop de look" en de hulpmiddelen-sectie) | Vier stijlpakketten uit het echte assortiment, negen stappen, per stap wisselen, totaalprijs, "alles in de winkelwagen" met bevestiging, link naar de afspraakplanner. Data in `js/catalogus.js` (34 producten met foto, prijs, adviesprijs en link naar de listing). |
+| 1 Combinatiecheck | stap Toilet in de samensteller | Reservoir en bedieningsplaat dragen een systeem (Sigma of Delta); past het niet, dan verschijnt een waarschuwing met de passende plaat als knop. |
+| 5 Tegelcalculator en gratis stalen | stappen Vloertegels en Wandtegels | Lengte en breedte geven dozen (10% snijverlies, m² per doos uit de catalogus) en prijs; maximaal 3 gratis stalen, zichtbaar in het overzicht. |
+| 2 Serviceportaal met onderdelenvinder | `service.html` (ook via de hulpsectie en de footer) | Ordernummer en postcode, product kiezen, soort melding, onderdeel aanklikken of foto's toevoegen, bevestiging. Demo-order met vier producten; onderdelenlijsten zijn voorbeelddata. |
+| 6 Showroomkoppeling | labels "Te zien in Zeewolde/Meppel" op productkaarten, afspraakplanner als dialoog op de homepage en in de samensteller | Vestiging, dag (alleen open dagen, uit de echte openingstijden), tijdslot, foto's of plattegrond, naam en telefoon, bevestiging. Welke producten in welke showroom staan is voorbeelddata. |
+
+De hulpmiddelen staan op de homepage in de sectie "Slimmer kiezen". Voorstellen 3 (levercheck), 7 (Tessa 2.0) en 8 (zakelijk portaal) zijn beschreven, niet gebouwd.
 
 ## Open punten (vóór livegang bevestigen of aanleveren)
 
-1. **Productkaarten** koppelen aan de Magento-catalogus, zodat prijzen en voorraad live zijn (nu vastgezet op 8 dec 2026).
+1. **Productkaarten en samensteller** koppelen aan de Magento-catalogus, zodat prijzen, voorraad en levertijden live zijn (nu vastgezet op 8 dec 2026 in `js/catalogus.js`).
+1b. **Voorbeelddata in de demo's**: welke producten in welke showroom staan, de onderdelenlijsten in het serviceportaal en de demo-order zijn aannames om de flow te tonen. Bevestigen of vullen vanuit hun systemen.
+1c. **Compatibiliteitstabel** voor de combinatiecheck: nu alleen Sigma/Delta bij Geberit; uitbreiden met de leveranciersdata van Grohe, Hansgrohe, Hotbath, Brauer en BWS.
 2. **Merklogo's** (Geberit, Grohe, Hansgrohe, Hotbath, Duravit, Villeroy & Boch, Brauer, Wiesbaden, BWS, Piet Boon, Douglas & Jones, Plieger, Ink, Lagoo, Gliss, HIPP, Boss & Wessing, Easydrain, VT Wonen, Bliss): nu als tekstloper.
 3. **Showroomfoto's** van Zeewolde en Meppel, en de Instagram-foto's van #mijndroombadkamer (Flowbox-embed).
 4. **Bedenktijd**: tijdens Black Friday noemde de site 60 dagen; op 8 december staat er weer 30 dagen. De site volgt nu 30 dagen.
