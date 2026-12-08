@@ -1,9 +1,9 @@
 /* Service worker van de Cura Thai app.
    Shell in de cache, navigaties network-first, API nooit cachen.
    Eigen code (css, js, manifest) network-first zodat een update meteen aankomt; fonts en beeld stale-while-revalidate. */
-const VERSIE = 'curathai-app-v9';
+const VERSIE = 'curathai-app-v10';
 const SHELL = [
-  './', './index.html', './app.css?v=9', './app.js?v=9', './manifest.webmanifest',
+  './', './index.html', './app.css?v=10', './app.js?v=10', './installeer.css?v=10', './installeer.js?v=10', './manifest.webmanifest',
   '../assets/iconen.svg', '../assets/img/logo-embleem.webp', '../favicon.svg',
   '../assets/fonts/gloock-regular.woff2', '../assets/fonts/figtree-regular.woff2', '../assets/fonts/figtree-500.woff2', '../assets/fonts/figtree-600.woff2', '../assets/fonts/figtree-700.woff2',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png',

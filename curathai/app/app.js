@@ -768,7 +768,7 @@
           return '<div class="factuur' + (f.status === 'vervallen' ? ' vervallen' : '') + '"><b>' + esc(f.omschrijving) + '</b><div class="acties">' + (f.status === 'open' && info.online ? '<a class="knop knop-merk knop-klein" href="../api/app/betaal/' + esc(f.id) + '">Betaal</a>' : '') + '<a class="knop knop-rand knop-klein" href="../api/app/factuur/' + esc(f.id) + '.pdf?k=' + encodeURIComponent(token) + '" target="_blank" rel="noopener">PDF</a></div><small>' + esc(f.id + ' · ' + (/^\d{4}-\d\d-\d\d$/.test(f.datum) ? datumLang(f.datum) : f.datum) + ' · ' + euro(f.totaal) + ' · ' + st) + '</small></div>';
         }).join('') : '<p class="leeg">Nog geen facturen.</p>') +
         (eerder.length ? '<h2>Eerder</h2>' + eerder.map(afspraakHtml).join('') : '') +
-        '<div class="rij midden"><a class="knop knop-rand" href="https://wa.me/31629129753">' + ic('whatsapp') + 'App Juniska</a><button class="knop knop-tekst" type="button" data-uitloggen>Uitloggen</button></div>' + voet() + '</section>';
+        '<div class="rij midden"><a class="knop knop-rand" href="https://wa.me/31629129753">' + ic('whatsapp') + 'App Juniska</a><button class="knop knop-tekst" type="button" data-uitloggen>Uitloggen</button></div>' + '<button class="installeer-link" type="button" data-installeer="Cura Thai">' + ic('plus') + 'Zet de app op je beginscherm</button>' + voet() + '</section>';
       if (open.length && !info.online && melding && melding.betaald) melding = null;
       toon(html);
     });
@@ -1009,11 +1009,12 @@
   }
 
   function iosTip() {
-    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
-    var standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+    /* uitnodiging om de app op het beginscherm te zetten: op elk apparaat, tot de klant hem wegklikt of de app al geïnstalleerd is */
+    var inst = window.CTInstalleer;
+    var standalone = inst ? inst.geinstalleerd : (window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches);
     var gezien = false; try { gezien = !!localStorage.getItem('ct_tip'); } catch (e) {}
-    if (!ios || standalone || gezien) return;
-    document.querySelector('[data-tip]').innerHTML = '<div class="tip" role="status"><span class="knopje klein">' + ic('plus') + '</span><span><b>Zet de app op je beginscherm:</b> tik op Delen en kies "Zet op beginscherm".</span><button type="button" data-tip-sluit aria-label="Tip sluiten">' + ic('sluit') + '</button></div>';
+    if (!inst || standalone || gezien) return;
+    document.querySelector('[data-tip]').innerHTML = '<div class="tip" role="status" data-installeer-blok><span class="knopje klein">' + ic('plus') + '</span><span><b>Zet de app op je beginscherm.</b> Dan boek je met één tik.</span><button type="button" class="tip-hoe" data-installeer="Cura Thai">Hoe?</button><button type="button" data-tip-sluit aria-label="Tip sluiten">' + ic('sluit') + '</button></div>';
   }
   if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
 })();

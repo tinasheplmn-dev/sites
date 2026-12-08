@@ -218,6 +218,9 @@ main { max-width: 760px; margin: 0 auto; padding: 1.2rem 1rem 2rem; }
 .tip .knopje { background: var(--bloem); }
 .tip b { color: var(--bloem); }
 .tip button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fffdf8; }
+.tip { grid-template-columns: auto 1fr auto auto; }
+.tip .tip-hoe { width: auto; height: 40px; padding: 0 1rem; border-radius: 999px; background: var(--bloem); color: var(--inkt); font-weight: 700; }
+.installeer-link .ic { width: 18px; height: 18px; }
 .tip button svg { width: 18px; height: 18px; }
 
 .voet { text-align: center; color: var(--dim); font-size: .82rem; padding: 1.5rem 0 .5rem; }
