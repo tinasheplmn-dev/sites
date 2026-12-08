@@ -17,7 +17,8 @@
   <link rel="apple-touch-icon" href="assets/img/favicon-192.png">
   <link rel="preload" href="assets/fonts/youngserif.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/worksans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/emma-breed.webp" imagesrcset="assets/img/emma-breed-800.webp 800w, assets/img/emma-breed.webp 1600w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero-emma.webp" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero-emma-smal.webp" media="(max-width: 700px)" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Broodje Beekveld","servesCuisine":"Broodjes en lunch","description":"Verse, rijkelijk belegde broodjes om af te halen in het centrum van ’s-Hertogenbosch.","image":"https://www.broodjebeekveld.nl/assets/img/gevel.webp","url":"https://www.broodjebeekveld.nl/","telephone":"+31627167705","email":"info@broodjebeekveld.nl","priceRange":"€","address":{"@type":"PostalAddress","streetAddress":"Stoofstraat 6","postalCode":"5211 ER","addressLocality":"’s-Hertogenbosch","addressCountry":"NL"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"15:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"33"},"potentialAction":{"@type":"OrderAction","target":"https://www.broodjebeekveld.nl/menu.html#bestellen","deliveryMethod":"http://purl.org/goodrelations/v1#DeliveryModePickUp"},"sameAs":["https://www.instagram.com/broodjebeekveld/"]}</script>
 </head>
@@ -40,8 +41,8 @@
     </a>
     <nav class="nav" aria-label="Hoofdmenu">
       <a href="menu.html">Menu</a>
-      <a href="catering.html">Voor kantoor & events</a>
-      <a href="verhaal.html">Mijn verhaal</a>
+      <a href="catering.html">Catering</a>
+      <a href="verhaal.html">Verhaal</a>
       <a href="contact.html">Contact</a>
       <a class="knop knop-vol" href="menu.html#bestellen">Bestellen</a>
     </nav>
@@ -61,8 +62,8 @@
   </div>
   <nav aria-label="Mobiel menu">
     <a href="menu.html">Menu</a>
-      <a href="catering.html">Voor kantoor & events</a>
-      <a href="verhaal.html">Mijn verhaal</a>
+      <a href="catering.html">Catering</a>
+      <a href="verhaal.html">Verhaal</a>
       <a href="contact.html">Contact</a>
   </nav>
   <div class="voet">
@@ -72,21 +73,27 @@
 </div>
 
 <main id="inhoud">
-<section class="herofoto" data-hero aria-label="Introductie">
-  <img src="assets/img/emma-breed.webp" srcset="assets/img/emma-breed-800.webp 800w, assets/img/emma-breed.webp 1600w" sizes="100vw" alt="Emma achter de balie van Broodje Beekveld, tussen het verse brood, de appelkoek van de plaat en de ingepakte broodjes" width="1600" height="889" fetchpriority="high" data-hero-beeld>
+<section class="hero" data-hero aria-label="Broodje Beekveld">
+  <picture class="hero-beeld">
+    <source media="(max-width: 700px)" srcset="assets/img/hero-emma-smal.webp" width="860" height="1067">
+    <img src="assets/img/hero-emma.webp" alt="Emma achter de balie van Broodje Beekveld, met vers brood en appelkoek voor zich" width="1500" height="1067" fetchpriority="high" data-hero-beeld>
+  </picture>
   <div class="wrap">
-    <div class="inhoud">
-      <span class="eyebrow" data-hero-item>Broodjeszaak &middot; Stoofstraat &middot; hartje Den Bosch</span>
-      <h1 data-hero-item>Het beste broodje <span class="accent">van Den Bosch</span></h1>
-      <ul class="herofeiten" data-hero-item>
-        <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Rijkelijk belegd op verse schiacciata</li>
-        <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Klaar op de tijd die jij kiest</li>
-        <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Elke twee maanden een nieuwe kaart</li>
+    <div class="hero-inhoud">
+      <span class="eyebrow" data-hero-item>Broodjeszaak in hartje Den Bosch</span>
+      <h1 data-hero-item><span class="regel">Het beste broodje</span> <span class="regel">van Den Bosch</span></h1>
+      <ul class="herobullets" data-hero-item>
+        <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-schiacciata"/></svg></span>Rijkelijk belegd op verse schiacciata</li>
+        <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span>Klaar op de tijd die jij kiest</li>
+        <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-blad"/></svg></span>Elke twee maanden een nieuwe kaart</li>
       </ul>
-      <p class="herobewijs" data-hero-item>Broodje Dorus: beste allround broodje van Den Bosch volgens Bossche Buik. En 5,0 uit 33 Google-reviews.</p>
       <div class="knoppenrij" data-hero-item>
-        <a class="knop knop-wit" href="menu.html#bestellen">Bestel voor afhalen</a>
-        <a class="knop knop-lijn" href="menu.html">Bekijk de kaart</a>
+        <a class="knop knop-wit knop-groot" href="menu.html#bestellen">Bestel voor afhalen<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+        <a class="knop knop-lijn-licht knop-groot" href="#kaart">Bekijk de kaart</a>
+      </div>
+      <div class="herochips" data-hero-item>
+        <a class="chip" href="#reviews"><svg aria-hidden="true"><use href="assets/iconen.svg#i-google"/></svg><span><b>5,0</b> uit 33 Google-reviews</span></a>
+        <span class="chip"><svg aria-hidden="true"><use href="assets/iconen.svg#i-medaille"/></svg><span>Beste allround broodje, Bossche Buik</span></span>
       </div>
     </div>
   </div>
@@ -94,165 +101,272 @@
 
 <div class="tegelrand" aria-hidden="true"></div>
 
-<section class="sectie" aria-label="De kaart van dit moment">
+<div class="wrap feitenwrap">
+  <div class="feitenbalk" data-rev>
+    <div class="feit">
+      <span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span>
+      <p><small>Openingstijden</small><strong data-open-status>Di t/m za 10.00 tot 15.00</strong></p>
+    </div>
+    <div class="feit">
+      <span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-zak"/></svg></span>
+      <p><small>Online bestellen</small><strong data-eerste-slot>Afhalen op jouw tijd</strong></p>
+    </div>
+    <div class="feit">
+      <span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg></span>
+      <p><small>Adres</small><strong>Stoofstraat 6, Den Bosch</strong></p>
+    </div>
+    <a class="knop knop-vol" href="menu.html#bestellen">Bestel nu<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+  </div>
+</div>
+
+<section class="sectie" id="waarom" aria-label="Waarom Broodje Beekveld">
   <div class="wrap">
-    <div class="tweeluik">
-      <div class="tekst" data-rev data-stagger>
-        <div class="sectiekop">
-          <span class="eyebrow">De kaart van augustus 2026</span>
-          <h2>Zes broodjes, zes namen uit de familie</h2>
+    <div class="sectiekop" data-rev>
+      <span class="eyebrow">Waarom Broodje Beekveld</span>
+      <h2>Daarom kies je Beekveld</h2>
+    </div>
+    <div class="uspkaarten" data-rev data-stagger>
+      <article class="usp">
+        <figure><img src="assets/img/usp-schiacciata.webp" alt="Emma met een verse plaat schiacciata in haar handen" width="900" height="900" loading="lazy"></figure>
+        <div class="usp-tekst">
+          <span class="tegel groot"><svg aria-hidden="true"><use href="assets/iconen.svg#i-schiacciata"/></svg></span>
+          <h3>Rijkelijk belegd</h3>
+          <p>Elk broodje wordt vers voor je belegd op schiacciata: plat Toscaans brood met een knapperige korst.</p>
+          <a class="pijllink" href="#kaart">Bekijk de broodjes<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
         </div>
-        <p>Lies, Hendrik, Boedie, Leen, Trees en Dorus: elk broodje draagt de naam van iemand die belangrijk is voor Emma. Haar dappere opa. Haar broertje. De straat waar ze is geboren.</p>
-        <p>De kaart wisselt elke twee maanden met het seizoen mee, dus er is altijd iets nieuws te proberen. Alles op schiacciata, rijkelijk belegd en ingepakt in eigen papier.</p>
-        <div class="knoppenrij">
-          <a class="knop knop-vol" href="menu.html">Bekijk de hele kaart<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+      </article>
+      <article class="usp">
+        <figure><img src="assets/img/usp-ingepakt.webp" alt="Een broodje in het Beekveld-pakpapier wordt doormidden gesneden" width="900" height="900" loading="lazy"></figure>
+        <div class="usp-tekst">
+          <span class="tegel groot"><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span>
+          <h3>Klaar op jouw tijd</h3>
+          <p>Bestel online, kies je afhaaltijd en je broodje ligt ingepakt klaar. Betalen doe je in de zaak.</p>
+          <a class="pijllink" href="menu.html#bestellen">Bestel voor afhalen<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
         </div>
-      </div>
-      <div class="beeld" data-rev>
-        <figure class="beeldkader" data-zweef="8">
-          <img src="assets/img/inpakpapier-43.webp" alt="Een broodje wordt ingepakt in het Beekveld-pakpapier" width="1136" height="852" loading="lazy">
-          <div class="stempelbadge" data-rev="schaal" style="--d:.35s">
-            <span class="stempel" aria-hidden="true">B</span>
-            <strong>Broodje Dorus</strong>
-            <span>Beste allround broodje van Den Bosch volgens Bossche Buik</span>
-          </div>
+      </article>
+      <article class="usp">
+        <figure class="kaartbord">
+          <figcaption><svg aria-hidden="true"><use href="assets/iconen.svg#i-kaartwissel"/></svg>Nu op de kaart</figcaption>
+          <ul>
+            <li><span class="n">Lies</span><span class="k">melanzane</span><span class="stip" aria-hidden="true"></span><span class="p">€ 10,50</span></li>
+            <li><span class="n">Hendrik</span><span class="k">BLT</span><span class="stip" aria-hidden="true"></span><span class="p">€ 11,50</span></li>
+            <li><span class="n">Boedie</span><span class="k">huisgemaakte rendang</span><span class="stip" aria-hidden="true"></span><span class="p">€ 12,50</span></li>
+            <li><span class="n">Leen</span><span class="k">gepofte tomaat</span><span class="stip" aria-hidden="true"></span><span class="p">€ 9,50</span></li>
+            <li><span class="n">Trees</span><span class="k">ansjovis</span><span class="stip" aria-hidden="true"></span><span class="p">€ 11,50</span></li>
+            <li><span class="n">Dorus</span><span class="k">mortadella</span><span class="stip" aria-hidden="true"></span><span class="p">€ 12,50</span></li>
+          </ul>
         </figure>
-      </div>
+        <div class="usp-tekst">
+          <span class="tegel groot"><svg aria-hidden="true"><use href="assets/iconen.svg#i-blad"/></svg></span>
+          <h3>Steeds een nieuwe kaart</h3>
+          <p>Elke twee maanden wisselt de kaart met het seizoen mee. Zo valt er steeds iets nieuws te proeven.</p>
+          <a class="pijllink" href="menu.html">Bekijk de kaart van nu<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="sectie zacht" aria-label="Appelkoek en koffie">
-  <div class="wrap tweeluik">
-    <div class="beeld" data-rev>
-      <figure class="beeldkader" data-zweef="7">
-        <img src="assets/img/koffie-appelkoek-43.webp" alt="Espresso in een Beekveld-bekertje naast een stuk appelkoek van de plaat, op de marmeren balie met blauwe tegels" width="1280" height="960" loading="lazy">
-      </figure>
+<section class="sectie zacht" id="kaart" aria-label="De broodjes van dit moment">
+  <div class="wrap">
+    <div class="sectiekop naast" data-rev>
+      <div>
+        <span class="eyebrow">De kaart van augustus 2026</span>
+        <h2>Zes broodjes, zes namen</h2>
+      </div>
+      <p class="kopnoot"><svg aria-hidden="true"><use href="assets/iconen.svg#i-hart"/></svg>Elk broodje draagt een naam uit Emma's familie</p>
     </div>
+    <div class="naamkaarten" data-rev data-stagger>
+      <a class="naamkaart" href="menu.html?voeg=lies#bestellen" aria-label="Broodje Lies bestellen, € 10,50">
+        <span class="kop"><span class="naamtegel" aria-hidden="true">L</span><span class="naam"><small>Broodje</small>Lies</span></span>
+        <span class="beleg">Melanzane: aubergine, mozzarella, geroosterde tomatensaus, parmezaan en rucola</span>
+        <span class="onder"><span class="prijs">€ 10,50</span><span class="voegtoe"><svg aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>Bestel</span></span>
+      </a>
+      <a class="naamkaart" href="menu.html?voeg=hendrik#bestellen" aria-label="Broodje Hendrik bestellen, € 11,50">
+        <span class="kop"><span class="naamtegel" aria-hidden="true">H</span><span class="naam"><small>Broodje</small>Hendrik</span></span>
+        <span class="beleg">BLT: pancetta, kropsla, gezouten tomaat, parmezaan en basilicummayo</span>
+        <span class="onder"><span class="prijs">€ 11,50</span><span class="voegtoe"><svg aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>Bestel</span></span>
+      </a>
+      <a class="naamkaart" href="menu.html?voeg=boedie#bestellen" aria-label="Broodje Boedie bestellen, € 12,50">
+        <span class="kop"><span class="naamtegel" aria-hidden="true">B</span><span class="naam"><small>Broodje</small>Boedie</span></span>
+        <span class="beleg">Huisgemaakte rendang, ingelegde komkommer, gefrituurde uitjes en srirachamayo</span>
+        <span class="onder"><span class="prijs">€ 12,50</span><span class="voegtoe"><svg aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>Bestel</span></span>
+      </a>
+      <a class="naamkaart" href="menu.html?voeg=leen#bestellen" aria-label="Broodje Leen bestellen, € 9,50">
+        <span class="kop"><span class="naamtegel" aria-hidden="true">L</span><span class="naam"><small>Broodje</small>Leen</span></span>
+        <span class="beleg">Gepofte tomaat, stracciatella, pistachepesto en rucola</span>
+        <span class="onder"><span class="prijs">€ 9,50</span><span class="voegtoe"><svg aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>Bestel</span></span>
+      </a>
+      <a class="naamkaart" href="menu.html?voeg=trees#bestellen" aria-label="Broodje Trees bestellen, € 11,50">
+        <span class="kop"><span class="naamtegel" aria-hidden="true">T</span><span class="naam"><small>Broodje</small>Trees</span></span>
+        <span class="beleg">Ansjovis, stracciatella, courgette, huisgemaakte citroenolie en rucola</span>
+        <span class="onder"><span class="prijs">€ 11,50</span><span class="voegtoe"><svg aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>Bestel</span></span>
+      </a>
+      <a class="naamkaart" href="menu.html?voeg=dorus#bestellen" aria-label="Broodje Dorus bestellen, € 12,50">
+        <span class="kop"><span class="naamtegel" aria-hidden="true">D</span><span class="naam"><small>Broodje</small>Dorus</span></span>
+        <span class="label eer"><svg aria-hidden="true"><use href="assets/iconen.svg#i-medaille"/></svg>Beste allround, Bossche Buik</span>
+        <span class="beleg">Mortadella, stracciatella, pistachepesto en rucola</span>
+        <span class="onder"><span class="prijs">€ 12,50</span><span class="voegtoe"><svg aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg>Bestel</span></span>
+      </a>
+    </div>
+    <div class="kaartvoet" data-rev>
+      <a class="knop knop-vol knop-groot" href="menu.html#bestellen">Bestel voor afhalen<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+      <a class="knop knop-lijn knop-groot" href="menu.html">Bekijk de hele kaart</a>
+    </div>
+  </div>
+</section>
+
+<section class="sectie" id="erbij" aria-label="Appelkoek en koffie">
+  <div class="wrap erbij">
     <div class="tekst" data-rev data-stagger>
       <span class="eyebrow">Voor erbij</span>
-      <h2>Appelkoek van de plaat, koffie zoals 'ie bedoeld is</h2>
-      <p>De huisgemaakte appelkoek is een van de bestsellers van de zaak; kom op tijd, want hij verdwijnt voordat je het weet. En de koffie? Precies zoals 'ie bedoeld is.</p>
+      <h2>Appelkoek en koffie</h2>
+      <ul class="ikoonlijst">
+        <li><span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-koek"/></svg></span>Appelkoek, vers van de plaat</li>
+        <li><span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-koffie"/></svg></span>Goede koffie om mee te nemen</li>
+        <li><span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-zak"/></svg></span>Bestel ze er meteen bij</li>
+      </ul>
       <div class="knoppenrij">
-        <a class="knop knop-lijn" href="menu.html#erbij">Bekijk erbij en dranken<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+        <a class="knop knop-vol" href="menu.html#erbij">Bekijk erbij en dranken<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
       </div>
+    </div>
+    <div class="duo" data-rev data-stagger>
+      <a class="duokaart" href="menu.html?voeg=appelkoek#bestellen">
+        <img src="assets/img/appelkoek-45.webp" alt="Een stuk appelkoek wordt van de plaat geschept" width="800" height="1000" loading="lazy">
+        <span class="prijskaartje"><b>Appelkoek van de plaat</b><span>€ 3,50</span></span>
+      </a>
+      <a class="duokaart" href="menu.html#warm">
+        <img src="assets/img/koffie-45.webp" alt="Espresso loopt in een beker met het B-logo van Broodje Beekveld" width="800" height="1000" loading="lazy">
+        <span class="prijskaartje"><b>Verse koffie</b><span>vanaf € 3,-</span></span>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="sectie donker" aria-label="Online bestellen voor afhalen">
-  <div class="wrap tweeluik bestelwijzer">
-    <div class="tekst" data-rev data-stagger>
+<section class="sectie donker bestelwijzer" id="zo-werkt-het" aria-label="Zo werkt online bestellen">
+  <div class="wrap tweeluik">
+    <div class="tekst" data-rev>
       <span class="eyebrow">Zo werkt het</span>
       <h2>Online bestellen doe je zo</h2>
-      <ol class="bestelstappen">
+      <ol class="bestelstappen" data-rev data-stagger>
         <li>
-          <span class="stapmerk" aria-hidden="true"><svg><use href="assets/iconen.svg#i-broodje"/></svg><b>1</b></span>
+          <span class="tegel licht groot"><svg aria-hidden="true"><use href="assets/iconen.svg#i-schiacciata"/></svg><b>1</b></span>
           <div>
             <h3>Kies je broodjes</h3>
-            <p>Van Lies tot Dorus: de hele kaart staat online, met alle prijzen erbij.</p>
+            <p>De hele kaart staat online, met alle prijzen erbij.</p>
           </div>
         </li>
         <li>
-          <span class="stapmerk" aria-hidden="true"><svg><use href="assets/iconen.svg#i-klok"/></svg><b>2</b></span>
+          <span class="tegel licht groot"><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg><b>2</b></span>
           <div>
             <h3>Kies je afhaaltijd</h3>
-            <p>Vanaf twintig minuten na nu, in kwartierstappen, op het moment dat jou uitkomt.</p>
+            <p>Per kwartier, al vanaf twintig minuten na je bestelling.</p>
           </div>
         </li>
         <li>
-          <span class="stapmerk" aria-hidden="true"><svg><use href="assets/iconen.svg#i-pin"/></svg><b>3</b></span>
+          <span class="tegel licht groot"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pinpas"/></svg><b>3</b></span>
           <div>
             <h3>Haal af en betaal</h3>
-            <p>Je bestelling staat klaar in de Stoofstraat 6. Betalen doe je in de zaak, met pin of contant.</p>
+            <p>Je bestelling staat klaar. Betalen doe je in de zaak.</p>
           </div>
         </li>
       </ol>
       <div class="knoppenrij">
-        <a class="knop knop-wit" href="menu.html#bestellen">Bestel online<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
-        <a class="knop knop-lijn-licht" href="contact.html"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg>Bestellen in de zaak</a>
+        <a class="knop knop-wit knop-groot" href="menu.html#bestellen">Bestel online<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+        <a class="knop knop-lijn-licht knop-groot" href="contact.html"><svg aria-hidden="true"><use href="assets/iconen.svg#i-winkel"/></svg>Liever aan de balie</a>
       </div>
       <p class="mettafel">Bestellen powered by Mettafel</p>
     </div>
     <div class="beeld" data-rev>
       <figure class="beeldkader" data-zweef="7">
         <img src="assets/img/raamlogo-43.webp" alt="Het raamlogo van Broodje Beekveld met de tekst take away" width="1280" height="960" loading="lazy">
-        <div class="baliekaart" data-rev="schaal" style="--d:.35s">
-          <span class="baliemerk" aria-hidden="true"><svg><use href="assets/iconen.svg#i-pin"/></svg></span>
-          <div>
-            <strong>Liever aan de balie?</strong>
-            <span>Loop gewoon binnen, bestellen hoeft niet vooraf. Di t/m za open van 10.00 tot 15.00 uur.</span>
-          </div>
-        </div>
       </figure>
+      <div class="bonkaart" data-rev="schaal" style="--d:.35s" aria-label="Voorbeeld van je bestelbon">
+        <span class="bon-kop"><svg aria-hidden="true"><use href="assets/iconen.svg#i-bon"/></svg>Zo ziet je bon eruit</span>
+        <span class="bon-rij"><span>1 &times; Broodje Dorus</span><span>€ 12,50</span></span>
+        <span class="bon-rij"><span>1 &times; Cappuccino</span><span>€ 3,50</span></span>
+        <span class="bon-tijd"><span>Afhalen</span><strong data-bon-tijd>12.30</strong></span>
+        <span class="bon-noot">Stoofstraat 6 &middot; betalen in de zaak</span>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sectie" data-rail aria-label="Reviews van gasten">
-  <div class="wrap">
-    <div class="sectiekop" data-rev>
-      <span class="eyebrow">5,0 op Google, 33 reviews</span>
-      <h2>Onze gasten vertellen het je zelf</h2>
-    </div>
-    <div class="reviewrail" data-rev data-stagger aria-roledescription="carrousel">
-      <article class="review">
-        <div class="sterren" aria-label="5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></div>
-        <h3>Precies zoals die Pinterest-broodjes</h3>
-        <p>Ken je die Pinterestfoto's van heerlijk gevulde broodjes die in tweeën zijn gedeeld? Nou, dit is het! Wij hadden de tonijn en een broodje met aubergine. Heerlijk knapperig en vers.</p>
-        <footer>Cherry Blossom</footer>
-      </article>
-      <article class="review">
-        <div class="sterren" aria-label="5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></div>
-        <h3>Heerlijke broodjes en supervriendelijk personeel</h3>
-        <p>Tussen het winkelen door hier broodjes gehaald. We werden snel en vriendelijk geholpen. De broodjes zijn rijkelijk belegd en smaken heerlijk. Dikke tip!</p>
-        <footer>Frederike Peek</footer>
-      </article>
-      <article class="review">
-        <div class="sterren" aria-label="5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></div>
-        <h3>Heerlijk broodje Trees</h3>
-        <p>Hoewel de rij misschien lang lijkt, worden de broodjes ontzettend snel en met veel liefde en aandacht gemaakt. Laat je dus zeker niet afschrikken! Wij zijn blij dat jullie er zijn.</p>
-        <footer>Lynn Holsheimer</footer>
-      </article>
-      <article class="review">
-        <div class="sterren" aria-label="5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></div>
-        <h3>Geweldig meegedacht met allergieën</h3>
-        <p>Er werd goed meegedacht met intoleranties en het personeel is superleuk en vriendelijk. Het brood is enorm vers en knapperig en de toppings zijn smaakvol en rijkelijk belegd.</p>
-        <footer>Loïs</footer>
-      </article>
-      <article class="review">
-        <div class="sterren" aria-label="5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></div>
-        <h3>Een nieuw favoriet lunchplekje</h3>
-        <p>Heerlijke en verse broodjes, bereid met een glimlach. Een mooie nieuwe toevoeging aan Den Bosch voor iedereen die op zoek is naar een lekkere take-away lunch.</p>
-        <footer>Iris Graumans</footer>
-      </article>
-      <article class="review">
-        <div class="sterren" aria-label="5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></div>
-        <h3>Superenergie ondanks de drukte</h3>
-        <p>Fantastisch broodje gegeten. Eindelijk een fijne broodjeszaak in Den Bosch! Ondanks de drukte bleef het personeel enthousiast en vriendelijk.</p>
-        <footer>Luuk Vriens</footer>
-      </article>
-      <article class="review">
-        <div class="sterren" aria-label="5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></div>
-        <h3>Broodjes met liefde gemaakt</h3>
-        <p>Het brood is heerlijk vers en goed belegd. De eigenaresse staat de broodjes zelf te maken en dat merk je aan de aandacht en kwaliteit. Ik kijk nu al uit naar het nieuwe menu!</p>
-        <footer>B.</footer>
-      </article>
-      <article class="review">
-        <div class="sterren" aria-label="5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></div>
-        <h3>Zeker voor herhaling vatbaar</h3>
-        <p>In tijden niet meer zo'n lekker broodje afgehaald! Alles smaakte vers en goed verzorgd. Een absolute aanrader en ik kom hier zeker terug.</p>
-        <footer>Vyenna</footer>
-      </article>
-    </div>
-    <div class="reviewpijlen">
-      <button data-vorige aria-label="Vorige reviews"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="assets/iconen.svg#i-pijl"/></svg></button>
-      <button data-volgende aria-label="Volgende reviews"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></button>
+<section class="sectie" id="reviews" data-rail aria-label="Reviews van gasten">
+  <div class="wrap reviewraster">
+    <aside class="scorebord" data-rev>
+      <span class="bron"><svg aria-hidden="true"><use href="assets/iconen.svg#i-google"/></svg>Google-reviews</span>
+      <strong class="cijfer">5,0</strong>
+      <span class="sterren" role="img" aria-label="5 van de 5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></span>
+      <p>Gemiddelde van 33 reviews</p>
+      <a class="knop knop-lijn-licht" href="https://www.google.com/maps/search/?api=1&amp;query=Broodje+Beekveld+Stoofstraat+6+%27s-Hertogenbosch" target="_blank" rel="noopener">Bekijk op Google<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+    </aside>
+    <div class="reviewkolom">
+      <div class="sectiekop naast" data-rev>
+        <div>
+          <span class="eyebrow">Reviews</span>
+          <h2>Dit zeggen onze gasten</h2>
+        </div>
+        <div class="reviewpijlen">
+          <button data-vorige aria-label="Vorige reviews"><svg aria-hidden="true" style="transform:rotate(180deg)"><use href="assets/iconen.svg#i-pijl"/></svg></button>
+          <button data-volgende aria-label="Volgende reviews"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></button>
+        </div>
+      </div>
+      <div class="reviewrail" data-rev data-stagger>
+        <article class="review">
+          <div class="review-kop"><svg aria-hidden="true"><use href="assets/iconen.svg#i-google"/></svg><span class="sterren" role="img" aria-label="5 van de 5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></span></div>
+          <h3>Precies zoals die Pinterest-broodjes</h3>
+          <p>Ken je die Pinterestfoto's van heerlijk gevulde broodjes die in tweeën zijn gedeeld? Nou, dit is het! Wij hadden de tonijn en een broodje met aubergine. Heerlijk knapperig en vers.</p>
+          <footer>Cherry Blossom</footer>
+        </article>
+        <article class="review">
+          <div class="review-kop"><svg aria-hidden="true"><use href="assets/iconen.svg#i-google"/></svg><span class="sterren" role="img" aria-label="5 van de 5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></span></div>
+          <h3>Heerlijke broodjes en supervriendelijk personeel</h3>
+          <p>Tussen het winkelen door hier broodjes gehaald. We werden snel en vriendelijk geholpen. De broodjes zijn rijkelijk belegd en smaken heerlijk. Dikke tip!</p>
+          <footer>Frederike Peek</footer>
+        </article>
+        <article class="review">
+          <div class="review-kop"><svg aria-hidden="true"><use href="assets/iconen.svg#i-google"/></svg><span class="sterren" role="img" aria-label="5 van de 5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></span></div>
+          <h3>Heerlijk broodje Trees</h3>
+          <p>Hoewel de rij misschien lang lijkt, worden de broodjes ontzettend snel en met veel liefde en aandacht gemaakt. Laat je dus zeker niet afschrikken! Wij zijn blij dat jullie er zijn.</p>
+          <footer>Lynn Holsheimer</footer>
+        </article>
+        <article class="review">
+          <div class="review-kop"><svg aria-hidden="true"><use href="assets/iconen.svg#i-google"/></svg><span class="sterren" role="img" aria-label="5 van de 5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></span></div>
+          <h3>Geweldig meegedacht met allergieën</h3>
+          <p>Er werd goed meegedacht met intoleranties en het personeel is superleuk en vriendelijk. Het brood is enorm vers en knapperig en de toppings zijn smaakvol en rijkelijk belegd.</p>
+          <footer>Loïs</footer>
+        </article>
+        <article class="review">
+          <div class="review-kop"><svg aria-hidden="true"><use href="assets/iconen.svg#i-google"/></svg><span class="sterren" role="img" aria-label="5 van de 5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></span></div>
+          <h3>Een nieuw favoriet lunchplekje</h3>
+          <p>Heerlijke en verse broodjes, bereid met een glimlach. Een mooie nieuwe toevoeging aan Den Bosch voor iedereen die op zoek is naar een lekkere take-away lunch.</p>
+          <footer>Iris Graumans</footer>
+        </article>
+        <article class="review">
+          <div class="review-kop"><svg aria-hidden="true"><use href="assets/iconen.svg#i-google"/></svg><span class="sterren" role="img" aria-label="5 van de 5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></span></div>
+          <h3>Superenergie ondanks de drukte</h3>
+          <p>Fantastisch broodje gegeten. Eindelijk een fijne broodjeszaak in Den Bosch! Ondanks de drukte bleef het personeel enthousiast en vriendelijk.</p>
+          <footer>Luuk Vriens</footer>
+        </article>
+        <article class="review">
+          <div class="review-kop"><svg aria-hidden="true"><use href="assets/iconen.svg#i-google"/></svg><span class="sterren" role="img" aria-label="5 van de 5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></span></div>
+          <h3>Broodjes met liefde gemaakt</h3>
+          <p>Het brood is heerlijk vers en goed belegd. De eigenaresse staat de broodjes zelf te maken en dat merk je aan de aandacht en kwaliteit. Ik kijk nu al uit naar het nieuwe menu!</p>
+          <footer>B.</footer>
+        </article>
+        <article class="review">
+          <div class="review-kop"><svg aria-hidden="true"><use href="assets/iconen.svg#i-google"/></svg><span class="sterren" role="img" aria-label="5 van de 5 sterren"><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg><svg aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></span></div>
+          <h3>Zeker voor herhaling vatbaar</h3>
+          <p>In tijden niet meer zo'n lekker broodje afgehaald! Alles smaakte vers en goed verzorgd. Een absolute aanrader en ik kom hier zeker terug.</p>
+          <footer>Vyenna</footer>
+        </article>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sectie zacht" aria-label="Over Emma">
+<section class="sectie zacht" id="emma" aria-label="Over Emma">
   <div class="wrap tweeluik">
     <div class="beeld" data-rev>
       <figure class="beeldkader" data-zweef="8">
@@ -260,13 +374,13 @@
       </figure>
     </div>
     <div class="tekst" data-rev data-stagger>
-      <span class="eyebrow">Mijn verhaal</span>
-      <h2>Opgegroeid met een broodmandje in de hand</h2>
-      <p>Emma's ouders hadden jarenlang eetcafé Beekveld in de Kruisstraat. Als klein meisje liep ze er al rond met een broodmandje, en via een vijfsterrenhotel in Portugal kwam ze terug naar Den Bosch. Sinds mei 2026 maakt ze in de Stoofstraat de cirkel rond, met broodjes vernoemd naar haar familie.</p>
-      <ul class="checklijst">
-        <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Horeca-vakmanschap dat je proeft</li>
-        <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Vers belegd waar je bij staat</li>
-        <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Meedenken bij allergie of intolerantie</li>
+      <span class="eyebrow">Het verhaal van Emma</span>
+      <h2>Opgegroeid in de horeca</h2>
+      <p>Emma's ouders hadden jarenlang eetcafé Beekveld in de Kruisstraat. Via een vijfsterrenhotel in Portugal kwam ze terug naar Den Bosch. Sinds mei 2026 staat ze in de Stoofstraat, met broodjes vernoemd naar haar familie.</p>
+      <ul class="ikoonlijst">
+        <li><span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-koksmuts"/></svg></span>Horeca-vakmanschap dat je proeft</li>
+        <li><span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-schiacciata"/></svg></span>Vers belegd waar je bij staat</li>
+        <li><span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-meedenken"/></svg></span>Meedenken bij een allergie</li>
       </ul>
       <div class="knoppenrij">
         <a class="knop knop-lijn" href="verhaal.html">Lees het hele verhaal<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
@@ -279,19 +393,18 @@
 <section class="sectie donker slot" aria-label="Kom langs of bestel">
   <div class="wrap">
     <div data-rev>
-      <span class="eyebrow">Stoofstraat 6, hartje Den Bosch</span>
-      <h2>Sla de rij over: <span class="accent">bestel online</span></h2>
-      <p class="dim">Kies je broodjes op de kaart, kies een afhaaltijd en je bestelling staat klaar als jij binnenkomt. Betalen doe je in de zaak. Of kom gewoon langs; de rij gaat sneller dan je denkt.</p>
+      <span class="eyebrow">Online bestellen voor afhalen</span>
+      <h2>Sla de rij over</h2>
       <div class="knoppenrij">
-        <a class="knop knop-wit" href="menu.html#bestellen">Bestel voor afhalen</a>
-        <a class="knop knop-lijn" href="tel:+31627167705"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg>Bel 06 27 16 77 05</a>
+        <a class="knop knop-wit knop-groot" href="menu.html#bestellen">Bestel voor afhalen<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+        <a class="knop knop-lijn-licht knop-groot" href="tel:+31627167705"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg>Bel 06 27 16 77 05</a>
       </div>
     </div>
     <ul class="gegevens" data-rev data-stagger>
-      <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg><span>Stoofstraat 6, 5211 ER 's-Hertogenbosch</span></li>
-      <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg><span>Di t/m za 10.00-15.00 &middot; zo en ma gesloten</span></li>
-      <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-kaartwissel"/></svg><span>Elke twee maanden een nieuwe kaart</span></li>
-      <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-broodje"/></svg><span>Online bestellen, betalen in de zaak</span></li>
+      <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg></span><span>Stoofstraat 6, hartje Den Bosch</span></li>
+      <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span><span data-open-status data-lang>Di t/m za 10.00 tot 15.00 uur</span></li>
+      <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-zak"/></svg></span><span>Online bestellen, afhalen op jouw tijd</span></li>
+      <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pinpas"/></svg></span><span>Betalen in de zaak, met pin of contant</span></li>
     </ul>
   </div>
 </section>
@@ -306,8 +419,8 @@
       <h3>Menu</h3>
       <ul>
         <li><a href="menu.html">Menu &amp; bestellen</a></li>
-        <li><a href="catering.html">Voor kantoor &amp; events</a></li>
-        <li><a href="verhaal.html">Mijn verhaal</a></li>
+        <li><a href="catering.html">Catering voor kantoor &amp; events</a></li>
+        <li><a href="verhaal.html">Het verhaal van Emma</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -348,12 +461,12 @@
 
 <nav class="mobielcta" data-mobielcta aria-label="Snelle acties">
   <a href="tel:+31627167705"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg>Bellen</a>
-  <a href="menu.html#bestellen"><svg aria-hidden="true"><use href="assets/iconen.svg#i-broodje"/></svg>Bestellen</a>
+  <a href="menu.html#bestellen"><svg aria-hidden="true"><use href="assets/iconen.svg#i-zak"/></svg>Bestellen</a>
   <a href="https://wa.me/31627167705?text=Hoi%20Broodje%20Beekveld!%20Ik%20heb%20een%20vraag." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/iconen.svg#i-app"/></svg>Vraag stellen</a>
 </nav>
 
+<script type="application/json" id="zaakdata">{"open":[2,3,4,5,6],"van":"10:00","tot":"15:00","eersteSlot":"10:15","laatsteSlot":"14:45","stap":15,"marge":20}</script>
 <script src="js/main.js"></script>
 
-<script src="js/demo-api.js" defer></script>
 </body>
 </html>

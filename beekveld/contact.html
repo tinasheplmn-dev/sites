@@ -39,8 +39,8 @@
     </a>
     <nav class="nav" aria-label="Hoofdmenu">
       <a href="menu.html">Menu</a>
-      <a href="catering.html">Voor kantoor & events</a>
-      <a href="verhaal.html">Mijn verhaal</a>
+      <a href="catering.html">Catering</a>
+      <a href="verhaal.html">Verhaal</a>
       <a href="contact.html" aria-current="page">Contact</a>
       <a class="knop knop-vol" href="menu.html#bestellen">Bestellen</a>
     </nav>
@@ -60,8 +60,8 @@
   </div>
   <nav aria-label="Mobiel menu">
     <a href="menu.html">Menu</a>
-      <a href="catering.html">Voor kantoor & events</a>
-      <a href="verhaal.html">Mijn verhaal</a>
+      <a href="catering.html">Catering</a>
+      <a href="verhaal.html">Verhaal</a>
       <a href="contact.html" aria-current="page">Contact</a>
   </nav>
   <div class="voet">
@@ -72,13 +72,17 @@
 
 <main id="inhoud">
 <section class="paginakop" data-hero>
+  <figure class="paginakop-beeld"><img src="assets/img/gevel.webp" alt="" width="1200" height="800" fetchpriority="high"></figure>
   <div class="wrap">
     <span class="eyebrow" data-hero-item>Stoofstraat 6, hartje Den Bosch</span>
-    <h1 data-hero-item>Kom langs, bel of <span class="accent">app</span></h1>
-    <p class="lead" data-hero-item>Een afspraak is nergens voor nodig: loop gewoon binnen. Vooraf bestellen doe je online op de menupagina; voor vragen kun je ons bellen of appen.</p>
+    <h1 data-hero-item>Kom langs, bel of app</h1>
+    <ul class="herobullets" data-hero-item>
+      <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-winkel"/></svg></span>Binnenlopen kan zonder afspraak</li>
+      <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-zak"/></svg></span>Vooraf bestellen doe je online</li>
+    </ul>
     <div class="knoppenrij" data-hero-item>
-      <a class="knop knop-vol" href="menu.html#bestellen">Bestel voor afhalen</a>
-      <a class="knop knop-lijn" href="https://wa.me/31627167705?text=Hoi%20Broodje%20Beekveld!%20Ik%20heb%20een%20vraag." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/iconen.svg#i-app"/></svg>App 06 27 16 77 05</a>
+      <a class="knop knop-wit knop-groot" href="menu.html#bestellen">Bestel voor afhalen<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+      <a class="knop knop-lijn-licht knop-groot" href="https://wa.me/31627167705?text=Hoi%20Broodje%20Beekveld!%20Ik%20heb%20een%20vraag." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/iconen.svg#i-app"/></svg>App 06 27 16 77 05</a>
     </div>
   </div>
 </section>
@@ -90,12 +94,13 @@
     <div class="contactkaarten" data-rev data-stagger>
       <div class="contactkaart">
         <h3>Bezoek ons</h3>
-        <div class="rij"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg><p>Stoofstraat 6<br>5211 ER 's-Hertogenbosch<br><span class="dim klein">Midden in het centrum, om de hoek bij de Markt.</span></p></div>
-        <div class="rij"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg><p><a href="tel:+31627167705">06 27 16 77 05</a></p></div>
-        <div class="rij"><svg aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg><p><a href="mailto:info@broodjebeekveld.nl">info@broodjebeekveld.nl</a><br><span class="dim klein">Grote bestellingen: bestellen@broodjebeekveld.nl</span></p></div>
+        <div class="rij"><span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg></span><p>Stoofstraat 6<br>5211 ER 's-Hertogenbosch<br><span class="dim klein">Midden in het centrum, om de hoek bij de Markt.</span></p></div>
+        <div class="rij"><span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg></span><p><a href="tel:+31627167705">06 27 16 77 05</a></p></div>
+        <div class="rij"><span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg></span><p><a href="mailto:info@broodjebeekveld.nl">info@broodjebeekveld.nl</a><br><span class="dim klein">Grote bestellingen: bestellen@broodjebeekveld.nl</span></p></div>
       </div>
       <div class="contactkaart">
         <h3>Openingstijden</h3>
+        <p class="openregel"><span class="tegel"><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span><strong data-open-status>Di t/m za 10.00 tot 15.00</strong></p>
         <ul>
           <li><b>Maandag</b><span>gesloten</span></li>
           <li><b>Dinsdag</b><span>10.00-15.00</span></li>
@@ -118,7 +123,7 @@
           <p class="kop">Stoofstraat 6, Den Bosch</p>
           <p class="dim toel">Vooral afhalen; buiten staat een klein bankje voor de snelle hap.</p>
         </div>
-        <a class="knop knop-vol" href="https://www.google.com/maps/dir/?api=1&amp;destination=Broodje+Beekveld,+Stoofstraat+6,+5211+ER+%27s-Hertogenbosch" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg>Plan je route</a>
+        <a class="knop knop-vol" href="https://www.google.com/maps/dir/?api=1&amp;destination=Broodje+Beekveld,+Stoofstraat+6,+5211+ER+%27s-Hertogenbosch" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/iconen.svg#i-route"/></svg>Plan je route</a>
       </div>
     </div>
   </div>
@@ -128,19 +133,18 @@
 <section class="sectie donker slot" aria-label="Kom langs of bestel">
   <div class="wrap">
     <div data-rev>
-      <span class="eyebrow">Stoofstraat 6, hartje Den Bosch</span>
-      <h2>Sla de rij over: <span class="accent">bestel online</span></h2>
-      <p class="dim">Kies je broodjes op de kaart, kies een afhaaltijd en je bestelling staat klaar als jij binnenkomt. Betalen doe je in de zaak. Of kom gewoon langs; de rij gaat sneller dan je denkt.</p>
+      <span class="eyebrow">Online bestellen voor afhalen</span>
+      <h2>Sla de rij over</h2>
       <div class="knoppenrij">
-        <a class="knop knop-wit" href="menu.html#bestellen">Bestel voor afhalen</a>
-        <a class="knop knop-lijn" href="tel:+31627167705"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg>Bel 06 27 16 77 05</a>
+        <a class="knop knop-wit knop-groot" href="menu.html#bestellen">Bestel voor afhalen<svg aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+        <a class="knop knop-lijn-licht knop-groot" href="tel:+31627167705"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg>Bel 06 27 16 77 05</a>
       </div>
     </div>
     <ul class="gegevens" data-rev data-stagger>
-      <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg><span>Stoofstraat 6, 5211 ER 's-Hertogenbosch</span></li>
-      <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg><span>Di t/m za 10.00-15.00 &middot; zo en ma gesloten</span></li>
-      <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-kaartwissel"/></svg><span>Elke twee maanden een nieuwe kaart</span></li>
-      <li><svg aria-hidden="true"><use href="assets/iconen.svg#i-broodje"/></svg><span>Online bestellen, betalen in de zaak</span></li>
+      <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg></span><span>Stoofstraat 6, hartje Den Bosch</span></li>
+      <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span><span data-open-status data-lang>Di t/m za 10.00 tot 15.00 uur</span></li>
+      <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-zak"/></svg></span><span>Online bestellen, afhalen op jouw tijd</span></li>
+      <li><span class="tegel licht"><svg aria-hidden="true"><use href="assets/iconen.svg#i-pinpas"/></svg></span><span>Betalen in de zaak, met pin of contant</span></li>
     </ul>
   </div>
 </section>
@@ -155,8 +159,8 @@
       <h3>Menu</h3>
       <ul>
         <li><a href="menu.html">Menu &amp; bestellen</a></li>
-        <li><a href="catering.html">Voor kantoor &amp; events</a></li>
-        <li><a href="verhaal.html">Mijn verhaal</a></li>
+        <li><a href="catering.html">Catering voor kantoor &amp; events</a></li>
+        <li><a href="verhaal.html">Het verhaal van Emma</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -197,12 +201,12 @@
 
 <nav class="mobielcta" data-mobielcta aria-label="Snelle acties">
   <a href="tel:+31627167705"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg>Bellen</a>
-  <a href="menu.html#bestellen"><svg aria-hidden="true"><use href="assets/iconen.svg#i-broodje"/></svg>Bestellen</a>
+  <a href="menu.html#bestellen"><svg aria-hidden="true"><use href="assets/iconen.svg#i-zak"/></svg>Bestellen</a>
   <a href="https://wa.me/31627167705?text=Hoi%20Broodje%20Beekveld!%20Ik%20heb%20een%20vraag." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="assets/iconen.svg#i-app"/></svg>Vraag stellen</a>
 </nav>
 
+<script type="application/json" id="zaakdata">{"open":[2,3,4,5,6],"van":"10:00","tot":"15:00","eersteSlot":"10:15","laatsteSlot":"14:45","stap":15,"marge":20}</script>
 <script src="js/main.js"></script>
 
-<script src="js/demo-api.js" defer></script>
 </body>
 </html>

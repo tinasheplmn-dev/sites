@@ -35,6 +35,86 @@
     };
   }
 
+  /* ---------- Zaakgegevens: openingstijden en afhaaltijden ----------
+     Eén bron (het JSON-blok #zaakdata uit de generator). bestellen.js gebruikt
+     dezelfde functies via window.Beekveld, zodat de tijden nergens uiteenlopen. */
+  var zaak = { open: [2, 3, 4, 5, 6], van: '10:00', tot: '15:00', eersteSlot: '10:15', laatsteSlot: '14:45', stap: 15, marge: 20 };
+  try {
+    var zaakBron = document.getElementById('zaakdata');
+    if (zaakBron) zaak = JSON.parse(zaakBron.textContent);
+  } catch (e) {}
+  var DAGEN_LANG = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+  var DAGEN_KORT = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
+  var MAANDEN = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  function minuten(t) { var d = String(t).split(':'); return parseInt(d[0], 10) * 60 + parseInt(d[1], 10); }
+  function twee(n) { return (n < 10 ? '0' : '') + n; }
+  function klok(m) { return twee(Math.floor(m / 60)) + ':' + twee(m % 60); }
+  function punt(t) { return String(t).replace(':', '.'); }
+  function hoofd(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function datumIso(d) { return d.getFullYear() + '-' + twee(d.getMonth() + 1) + '-' + twee(d.getDate()); }
+
+  /* De eerstvolgende open dagen met hun vrije kwartieren (minimaal `marge` minuten vanaf nu). */
+  function afhaaldagen(aantal) {
+    var nu = new Date();
+    var vroegst = new Date(nu.getTime() + zaak.marge * 60000);
+    var uit = [];
+    for (var i = 0; i < 10 && uit.length < (aantal || 3); i++) {
+      var d = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() + i);
+      if (zaak.open.indexOf(d.getDay()) === -1) continue;
+      var slots = [];
+      for (var m = minuten(zaak.eersteSlot); m <= minuten(zaak.laatsteSlot); m += zaak.stap) {
+        if (new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(m / 60), m % 60) < vroegst) continue;
+        slots.push(klok(m));
+      }
+      if (!slots.length) continue;
+      var kort = DAGEN_KORT[d.getDay()] + ' ' + d.getDate() + ' ' + MAANDEN[d.getMonth()];
+      uit.push({
+        iso: datumIso(d),
+        kort: kort,
+        dagnaam: DAGEN_LANG[d.getDay()],
+        woord: i === 0 ? 'vandaag' : (i === 1 ? 'morgen' : DAGEN_LANG[d.getDay()]),
+        label: i === 0 ? 'Vandaag' : (i === 1 ? 'Morgen' : hoofd(kort)),
+        slots: slots
+      });
+    }
+    return uit;
+  }
+
+  function openStand() {
+    var nu = new Date();
+    var m = nu.getHours() * 60 + nu.getMinutes();
+    if (zaak.open.indexOf(nu.getDay()) !== -1 && m >= minuten(zaak.van) && m < minuten(zaak.tot)) {
+      return { open: true, tekst: 'Nu open tot ' + punt(zaak.tot) };
+    }
+    for (var i = 0; i < 8; i++) {
+      var d = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() + i);
+      if (zaak.open.indexOf(d.getDay()) === -1) continue;
+      if (i === 0 && m >= minuten(zaak.tot)) continue;
+      var wanneer = i === 0 ? 'Vandaag' : (i === 1 ? 'Morgen' : hoofd(DAGEN_LANG[d.getDay()]));
+      return { open: false, tekst: wanneer + ' open om ' + punt(zaak.van) };
+    }
+    return { open: false, tekst: 'Di t/m za ' + punt(zaak.van) + ' tot ' + punt(zaak.tot) };
+  }
+
+  window.Beekveld = { zaak: zaak, afhaaldagen: afhaaldagen, punt: punt };
+
+  try {
+    var stand = openStand();
+    document.querySelectorAll('[data-open-status]').forEach(function (el) {
+      el.textContent = stand.tekst;
+      el.classList.add(stand.open ? 'open' : 'dicht');
+    });
+    var eerste = afhaaldagen(1)[0];
+    if (eerste) {
+      document.querySelectorAll('[data-eerste-slot]').forEach(function (el) {
+        el.textContent = 'Afhalen ' + eerste.woord + ' vanaf ' + punt(eerste.slots[0]);
+      });
+      document.querySelectorAll('[data-bon-tijd]').forEach(function (el) {
+        el.textContent = punt(eerste.slots[0]);
+      });
+    }
+  } catch (e) {}
+
   /* ---------- Header: schaduw zodra je scrolt ---------- */
   var balk = document.querySelector('[data-balk]');
   function balkStand() {
@@ -241,6 +321,29 @@
     };
     window.addEventListener('hashchange', openDoel);
     openDoel();
+
+    /* Tabs boven de kaart: een tik klapt de categorie open en brengt je erheen;
+       de actieve tab volgt welke categorie je opent. */
+    var tabs = [].slice.call(document.querySelectorAll('[data-tab]'));
+    var kiesTab = function (id) {
+      tabs.forEach(function (t) {
+        if (t.getAttribute('data-tab') === id) t.setAttribute('aria-current', 'true');
+        else t.removeAttribute('aria-current');
+      });
+    };
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function (e) {
+        var groep = document.getElementById(t.getAttribute('data-tab'));
+        if (!groep) return;
+        e.preventDefault();
+        groep.setAttribute('open', '');
+        kiesTab(groep.id);
+        groep.scrollIntoView({ behavior: kalm ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+    kaartgroepen.forEach(function (d) {
+      d.addEventListener('toggle', function () { if (d.open) kiesTab(d.id); });
+    });
   }
 
   /* ---------- WhatsApp-widget: uitnodiging voor vragen, geen chatbot ---------- */
