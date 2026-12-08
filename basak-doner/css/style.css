@@ -3,8 +3,8 @@
    Licht en clean in de kleuren van de eigen gevel: warm wit, gevelrood en
    houtskool, met saffraan (de korenaar op het raam) als klein accent.
    Display: Young Serif (warm, volledige Turkse tekens); body: Hanken Grotesk.
-   Signatuur: de korenaar (voortgangsaar onder de header, branded bullets,
-   de draaiende stempel in de hero).
+   Signatuur: de korenaar (voortgangsaar onder de header) en de gekartelde
+   keurmerk-bullets in de hero, elk met een eigen icoon en saffraan-accent.
    ========================================================================== */
 
 @font-face {
@@ -92,7 +92,7 @@
 
 /* ---------- reset ---------- */
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   font-family: var(--body);
   font-size: var(--fs-body);
@@ -177,14 +177,19 @@ h3 { font-size: var(--fs-h3); line-height: 1.2; }
 .sectie.donker .knop-lijn { background: transparent; border-color: var(--lijn-op-donker); color: var(--wit); }
 .knoppen { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
 
-/* ---------- branded bullets ---------- */
-.usp-lijst { display: grid; gap: .75rem; }
-.usp-lijst li { display: flex; align-items: center; gap: .85rem; font-weight: 600; color: var(--inkt); white-space: nowrap; font-size: clamp(.98rem, 1.15vw, 1.08rem); }
+/* ---------- branded bullets: gekarteld keurmerk ----------
+   Elke usp krijgt een eigen icoon (assets/iconen.svg#i-usp-*) op een
+   gekartelde zegel in de zachte gevelrode tint: een knipoog naar de
+   stempel/het keurmerk, zonder de generieke ronde bullet. */
+.usp-lijst { display: grid; gap: .8rem; }
+.usp-lijst li { display: flex; align-items: center; gap: .9rem; font-weight: 600; color: var(--inkt); white-space: nowrap; font-size: clamp(.98rem, 1.15vw, 1.08rem); }
 .usp-bullet {
-  width: 34px; height: 34px; flex: none; border-radius: 50%;
+  width: 40px; height: 40px; flex: none;
   display: grid; place-items: center; background: var(--merk-zacht); color: var(--merk-diep);
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-1.5 -1.5 27 27'><path d='M12 1.4Q14.67-1.44 16.06 2.21Q19.61.61 19.5 4.5Q23.39 4.39 21.79 7.94Q25.44 9.33 22.6 12Q25.44 14.67 21.79 16.06Q23.39 19.61 19.5 19.5Q19.61 23.39 16.06 21.79Q14.67 25.44 12 22.6Q9.33 25.44 7.94 21.79Q4.39 23.39 4.5 19.5Q.61 19.61 2.21 16.06Q-1.44 14.67 1.4 12Q-1.44 9.33 2.21 7.94Q.61 4.39 4.5 4.5Q4.39.61 7.94 2.21Q9.33-1.44 12 1.4Z'/></svg>") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-1.5 -1.5 27 27'><path d='M12 1.4Q14.67-1.44 16.06 2.21Q19.61.61 19.5 4.5Q23.39 4.39 21.79 7.94Q25.44 9.33 22.6 12Q25.44 14.67 21.79 16.06Q23.39 19.61 19.5 19.5Q19.61 23.39 16.06 21.79Q14.67 25.44 12 22.6Q9.33 25.44 7.94 21.79Q4.39 23.39 4.5 19.5Q.61 19.61 2.21 16.06Q-1.44 14.67 1.4 12Q-1.44 9.33 2.21 7.94Q.61 4.39 4.5 4.5Q4.39.61 7.94 2.21Q9.33-1.44 12 1.4Z'/></svg>") center / 100% 100% no-repeat;
 }
-.usp-bullet svg { width: 19px; height: 19px; }
+.usp-bullet svg { width: 22px; height: 22px; }
 
 /* ---------- topbalk ---------- */
 .topbalk { background: var(--inkt); color: var(--dim-op-donker); font-size: .88rem; }
@@ -273,16 +278,6 @@ a.chip:hover { border-color: var(--inkt); }
 }
 .hero-foto { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius-groot); overflow: clip; box-shadow: var(--schaduw-zweef); }
 .hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; }
-.stempel {
-  position: absolute; z-index: 3; top: -2.2rem; left: -2.2rem;
-  width: 128px; aspect-ratio: 1; border-radius: 50%;
-  background: var(--inkt); color: var(--wit); display: grid; place-items: center;
-  box-shadow: var(--schaduw-zweef);
-}
-.stempel .ring { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); animation: draai 22s linear infinite; }
-.stempel .ring text { font: 700 11.5px/1 var(--body); letter-spacing: .2em; fill: var(--wit); text-transform: uppercase; }
-.stempel .kern { width: 40px; height: 40px; color: var(--tweede); }
-@keyframes draai { to { transform: rotate(360deg); } }
 .hero-review {
   position: absolute; z-index: 3; left: -3rem; bottom: 2.2rem; width: min(290px, 78%);
   background: var(--wit); border-radius: var(--radius); padding: 1rem 1.1rem;
@@ -316,9 +311,6 @@ a.chip:hover { border-color: var(--inkt); }
   .hero-beeld::before { inset: .9rem -.9rem -.9rem .9rem; }
   .hero-foto { aspect-ratio: 5 / 6; }
   .hero-foto img { object-position: 42% 26%; }
-  .stempel { width: 84px; top: -1.2rem; left: -1rem; right: auto; }
-  .stempel .ring text { font-size: 8.5px; }
-  .stempel .kern { width: 26px; height: 26px; }
   .hero-review {
     position: relative; inset: auto; z-index: 3;
     width: min(320px, 96%); margin: -1.8rem auto 0;
@@ -694,7 +686,4 @@ footer .tijden li span:last-child { color: var(--wit); white-space: nowrap; }
   .bestel-regel .telwerk { grid-column: 3; grid-row: 1 / span 2; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .stempel .ring { animation: none; }
-}
 @media print { .actiebalk, .mandje-zwever, .topbalk { display: none !important; } }

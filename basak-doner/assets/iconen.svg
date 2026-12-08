@@ -96,4 +96,29 @@
   <symbol id="i-hart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/>
   </symbol>
+  <!-- Hero-usp's: elk icoon in de huislijn (1.8, ronde uiteinden), met één
+       saffraan-accent (de kleur van de korenaar) als signatuur, net als de korenaar. -->
+  <symbol id="i-usp-spit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.5v19M9.6 21.5h4.8"/>
+    <path d="M8.1 6.2h7.8l-.8 9.6c-.1 1-.9 1.7-1.9 1.7h-2.4c-1 0-1.8-.7-1.9-1.7L8.1 6.2Z"/>
+    <path d="M8.5 10.2h7M9 14h6"/>
+    <path style="stroke:var(--tweede,#F2A71B)" d="M4.6 9.3c.9.9.9 1.8 0 2.7s-.9 1.8 0 2.7M19.4 9.3c-.9.9-.9 1.8 0 2.7s.9 1.8 0 2.7"/>
+  </symbol>
+  <symbol id="i-usp-brood" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.8 14.2c0-4.6 4.1-8 9.2-8s9.2 3.4 9.2 8c0 1.7-.8 2.8-2.2 3.3-2.1.8-4.5 1.2-7 1.2s-4.9-.4-7-1.2C3.6 17 2.8 15.9 2.8 14.2Z"/>
+    <path d="m7.4 11.4 4.6 4.8M12 11.4l4.6 4.8M16.6 11.4 12 16.2M12 11.4l-4.6 4.8"/>
+    <path style="fill:var(--tweede,#F2A71B);stroke:none" d="M9.2 8.5a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm5.6 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z"/>
+  </symbol>
+  <symbol id="i-usp-klaar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path style="fill:var(--tweede,#F2A71B);stroke:none" d="M12 12.6V5.1a7.5 7.5 0 0 1 7.5 7.5Z"/>
+    <circle cx="12" cy="12.6" r="8.3"/>
+    <path d="M12 8.4v4.2l3.3-2.1"/>
+    <path d="M9.8 2.5h4.4M12 2.5v1.8"/>
+  </symbol>
+  <symbol id="i-usp-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 10.8v9.7h16v-9.7"/>
+    <path d="M9.8 20.5v-5.2h4.4v5.2"/>
+    <path d="M4.3 7.2 6 3.5h12l1.7 3.7"/>
+    <path style="stroke:var(--tweede,#F2A71B)" d="M2.5 7.2h19v1a2.375 2.375 0 0 1-4.75 0 2.375 2.375 0 0 1-4.75 0 2.375 2.375 0 0 1-4.75 0 2.375 2.375 0 0 1-4.75 0V7.2Z"/>
+  </symbol>
 </svg>
