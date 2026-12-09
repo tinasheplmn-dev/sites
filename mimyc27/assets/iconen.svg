@@ -86,4 +86,10 @@
   <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M12 4v11M7 10l5 5 5-5M4 19h16"/>
   </symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 3a3 3 0 0 0 6 0l5 2.5-1.8 4.3-2.2-.9V21H8V8.9l-2.2.9L4 5.5z"/>
+  </symbol>
+  <symbol id="i-boek" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 3v18M11.5 8h4M11.5 12h4"/>
+  </symbol>
 </svg>

@@ -1472,106 +1472,124 @@ main > .sectie.ouders { background: radial-gradient(55% 65% at 100% 0%, rgba(255
   .ouders .sectie-kop .ouders-foto { aspect-ratio: 3 / 2; }
 }
 @media (hover: none) { .ouders-lijst li:hover { transform: none; } }
-
 /* ==========================================================================
-   Ronde 11: drie ticketfases als kamppassen (9 december 2026)
-   Elk pas: gekleurde kop met prijs, perforatie, extra's als sticker,
-   volledige lijst van wat je krijgt, streepjescode onderaan.
+   Ronde 12: ticketfases als kamppassen, gelijk naast elkaar (9 december 2026)
+   Drie even hoge, even brede passen. Kop met prijs, perforatie, bonusvak met
+   waardezegel, één lijst die voor elk ticket geldt, actie onderaan op één lijn.
    ========================================================================== */
 .prijzen { overflow: hidden; }
 .prijzen.patroon::after { opacity: .03; }
-.prijzen::before { content: ""; position: absolute; left: 50%; top: 42%; width: min(1200px, 130vw); aspect-ratio: 2 / 1; translate: -50% -50%; background: radial-gradient(closest-side, rgba(255, 106, 19, .26), rgba(255, 106, 19, 0)); pointer-events: none; }
+.prijzen::before { content: ""; position: absolute; left: 50%; top: 42%; width: min(1200px, 130vw); aspect-ratio: 2 / 1; translate: -50% -50%; background: radial-gradient(closest-side, rgba(255, 106, 19, .24), rgba(255, 106, 19, 0)); pointer-events: none; }
 .prijzen .wrap { position: relative; z-index: 1; }
-.pas3-rij { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 1.8rem); align-items: start; margin-top: clamp(1.8rem, 3.5vw, 3rem); perspective: 1200px; }
+.pas3-rij { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); align-items: stretch; margin-top: clamp(1.8rem, 3.5vw, 3rem); }
 
 .pas3 {
-  --top: #3B0B00; --top-tekst: var(--creme); --rand: rgba(255, 232, 197, .16); --notch: 14px;
-  position: relative; min-width: 0; display: grid; border-radius: 26px; background: #1B0603; color: var(--tekst);
+  --notch: 13px; --accent: var(--merk); --rand: rgba(255, 232, 197, .14);
+  position: relative; min-width: 0; display: flex; flex-direction: column; border-radius: 24px; background: #1B0603; color: var(--tekst);
   box-shadow: 0 40px 70px -45px rgba(0, 0, 0, .95), inset 0 0 0 1px var(--rand);
-  transition: transform .5s var(--vlot), box-shadow .5s var(--vlot);
+  transition: transform .45s var(--vlot), box-shadow .45s var(--vlot);
 }
-.pas3:hover { transform: translateY(-6px) rotate(0deg); }
-.pas3-regular { --top: linear-gradient(160deg, #5A1404, #3B0B00); transform: rotate(1.1deg); }
-.pas3-late { --top: linear-gradient(160deg, #2C2C2C, #1B1B1B); transform: rotate(-1.1deg); margin-top: 1.4rem; }
-.pas3-regular { margin-top: .7rem; }
+.pas3:hover { transform: translateY(-6px); }
 
 /* kop */
-.pas3-top { position: relative; overflow: hidden; padding: 1.4rem 1.5rem 1.5rem; border-radius: 26px 26px 0 0; background: var(--top); color: var(--top-tekst); display: grid; gap: .35rem; }
-.pas3-top::after { content: ""; position: absolute; inset: 0; background: url('../assets/mim-patroon.svg') 0 0 / 46px auto repeat; opacity: .07; pointer-events: none; }
-.pas3-top > * { position: relative; z-index: 1; }
-.pas3-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
-.pas3-status { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: .35rem .7rem; border-radius: 999px; background: rgba(255, 232, 197, .12); color: inherit; }
-.pas3-nr { font-family: var(--display); font-weight: 800; font-size: 1.2rem; letter-spacing: -.03em; }
+.pas3-top { position: relative; overflow: hidden; padding: 1.3rem 1.5rem 1.45rem; border-radius: 24px 24px 0 0; color: var(--creme); display: grid; gap: .3rem; }
+.pas3-regular .pas3-top { background: linear-gradient(160deg, #5A1404, #3B0B00); }
+.pas3-late .pas3-top { background: linear-gradient(160deg, #2E2E2E, #1B1B1B); }
+.pas3-top::after { content: ""; position: absolute; inset: 0; background: url('../assets/mim-patroon.svg') 0 0 / 46px auto repeat; opacity: .045; pointer-events: none; }
+.pas3-top > * { position: relative; z-index: 2; }
+.pas3-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: .45rem; }
+.pas3-status { display: inline-flex; align-items: center; gap: .4rem; font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: .35rem .7rem; border-radius: 999px; background: rgba(255, 232, 197, .12); }
+.pas3-nr { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: -.03em; }
 .pas3-nr i { font-style: normal; opacity: .45; font-size: .8em; }
-.pas3-admit { font-size: .7rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; opacity: .7; }
-.pas3 h3 { font-size: clamp(2.3rem, 3.6vw, 3.2rem); line-height: .9; letter-spacing: -.05em; color: inherit; text-transform: uppercase; }
-.pas3-prijs { display: flex; align-items: baseline; gap: .5rem; margin-top: .5rem; }
-.pas3-prijs span { font-family: var(--display); font-weight: 800; font-size: clamp(2.4rem, 3.8vw, 3.2rem); line-height: 1; letter-spacing: -.05em; }
+.pas3-admit { font-size: .68rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; opacity: .7; }
+.pas3 h3 { font-size: clamp(1.9rem, 2.7vw, 2.7rem); line-height: 1; letter-spacing: -.045em; color: inherit; text-transform: uppercase; white-space: nowrap; }
+.pas3-prijs { display: flex; align-items: baseline; gap: .5rem; margin-top: .35rem; }
+.pas3-prijs span { font-family: var(--display); font-weight: 800; font-size: clamp(2.4rem, 3.6vw, 3.1rem); line-height: 1; letter-spacing: -.05em; }
 .pas3-prijs small { font-weight: 700; opacity: .7; }
 
-/* Early Bird: holografische folie met bewegende glans */
-.pas3-early { --top-tekst: #2A0700; --rand: rgba(255, 196, 107, .6); box-shadow: 0 50px 90px -40px rgba(255, 106, 19, .55), inset 0 0 0 1.5px var(--rand); z-index: 2; }
-.pas3-early .pas3-top { background: linear-gradient(115deg, #FF6A13 0%, #FF9308 28%, #FFC46B 48%, #FFE8C5 58%, #FFB23F 72%, #FF7A1A 100%); background-size: 220% 100%; animation: folie 7s ease-in-out infinite alternate; }
+/* Early Bird: holografische folie, gloed en een gouden rand */
+.pas3-early { --rand: rgba(255, 196, 107, .6); box-shadow: 0 50px 90px -40px rgba(255, 106, 19, .55), inset 0 0 0 1.5px var(--rand); z-index: 2; }
+.pas3-early .pas3-top { color: #2A0700; background: linear-gradient(115deg, #FF6A13 0%, #FF9308 28%, #FFC46B 48%, #FFE8C5 58%, #FFB23F 72%, #FF7A1A 100%); background-size: 220% 100%; animation: folie 7s ease-in-out infinite alternate; }
 .pas3-early .pas3-top::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .55) 45%, transparent 60%); transform: translateX(-120%); animation: folie-glans 4.5s ease-in-out 1s infinite; z-index: 1; pointer-events: none; }
-.pas3-early .pas3-top::after { opacity: .12; filter: invert(1) sepia(1) saturate(4) hue-rotate(-20deg); }
-.pas3-early .pas3-status { background: #2A0700; color: var(--creme); display: inline-flex; align-items: center; gap: .4rem; }
+.pas3-early .pas3-top::after { opacity: .1; filter: invert(1) sepia(1) saturate(4) hue-rotate(-20deg); }
+.pas3-early .pas3-status { background: #2A0700; color: var(--creme); }
 .pas3-early .pas3-status::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: #FFC46B; box-shadow: 0 0 0 3px rgba(255, 196, 107, .3); animation: stip 2.4s ease-in-out infinite; }
 @keyframes folie { to { background-position: 100% 0; } }
 @keyframes folie-glans { 0% { transform: translateX(-120%); } 60%, 100% { transform: translateX(120%); } }
 
-/* perforatie tussen kop en lijf, met uitsnedes aan beide kanten */
-.pas3-perf { position: relative; height: 0; margin: 0 var(--notch); border-top: 2px dashed rgba(255, 232, 197, .28); }
+/* perforatie met uitsnedes */
+.pas3-perf { position: relative; height: 0; margin: 0 var(--notch); border-top: 2px dashed rgba(255, 232, 197, .26); }
 .pas3-perf::before, .pas3-perf::after { content: ""; position: absolute; top: calc(-1 * var(--notch) - 1px); width: calc(var(--notch) * 2); height: calc(var(--notch) * 2); border-radius: 50%; background: #2A0802; }
 .pas3-perf::before { left: calc(-2 * var(--notch)); } .pas3-perf::after { right: calc(-2 * var(--notch)); }
 
-/* lijf */
-.pas3-body { padding: 1.4rem 1.5rem 1.2rem; display: grid; gap: 1rem; }
-.pas3-extra { position: relative; padding: 1rem 1.1rem 1.05rem; border-radius: 16px; background: var(--creme); color: var(--wijn); transform: rotate(-1.2deg); box-shadow: 0 14px 28px -16px rgba(0, 0, 0, .8); }
-.pas3-extra::before { content: ""; position: absolute; top: -7px; left: 50%; translate: -50% 0; width: 46px; height: 14px; border-radius: 3px; background: rgba(255, 196, 107, .75); transform: rotate(2deg); }
-.pas3-extra-kop { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #A84300; margin-bottom: .55rem; }
-.pas3-extra-kop .icoon { width: .95rem; height: .95rem; }
-.pas3-extra-kop em { font-style: normal; letter-spacing: .02em; text-transform: none; font-size: .82rem; padding: .15rem .5rem; border-radius: 999px; background: var(--wijn); color: var(--creme); }
-.pas3-extra ul { display: grid; gap: .35rem; }
-.pas3-extra li { display: flex; align-items: center; gap: .5rem; font-family: var(--display); font-weight: 700; font-size: 1.06rem; letter-spacing: -.02em; }
-.pas3-extra li .icoon { width: 1.05rem; height: 1.05rem; color: #C2570A; flex: 0 0 auto; }
-.pas3-kop { font-size: .72rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--merk-donker); }
-.pas3-lijst { display: grid; gap: .6rem; }
-.pas3-lijst li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: .65rem; align-items: start; font-size: .98rem; line-height: 1.4; color: var(--dim); }
-.pas3-lijst li strong { color: var(--creme); font-weight: 700; }
-.pas3-lijst .icoon { width: 1.15rem; height: 1.15rem; color: var(--merk); margin-top: .1rem; }
-.pas3-lijst li:first-child { padding-bottom: .6rem; border-bottom: 1px dashed rgba(255, 232, 197, .18); }
-.pas3-noot { display: flex; align-items: center; gap: .5rem; font-size: .92rem; font-weight: 700; color: var(--creme); padding: .7rem .9rem; border-radius: 12px; background: rgba(255, 232, 197, .06); }
-.pas3-noot .icoon { width: 1.05rem; height: 1.05rem; color: var(--merk); }
-.pas3-wanneer { display: flex; align-items: center; gap: .5rem; margin-top: .2rem; padding: .75rem .9rem; border-radius: 12px; background: rgba(255, 232, 197, .06); font-size: .9rem; font-weight: 700; letter-spacing: .03em; color: var(--dim); }
-.pas3-wanneer .icoon { width: 1rem; height: 1rem; }
-.pas3-schaars { display: flex; align-items: center; gap: .55rem; justify-content: center; font-size: .92rem; font-weight: 800; letter-spacing: .04em; color: #FFC46B; }
+/* lijf: drie vaste lagen, zodat alles op gelijke hoogte staat */
+.pas3-body { flex: 1; container-type: inline-size; padding: 1.35rem 1.5rem 1.4rem; display: flex; flex-direction: column; gap: 1.3rem; }
+
+/* bonusvak met waardezegel */
+.pas3-perk { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; min-height: 104px; padding: .9rem 1rem; border-radius: 18px; background: rgba(255, 232, 197, .05); box-shadow: inset 0 0 0 1px rgba(255, 232, 197, .12); }
+.pas3-early .pas3-perk { background: linear-gradient(135deg, rgba(255, 147, 8, .2), rgba(255, 106, 19, .06)); box-shadow: inset 0 0 0 1px rgba(255, 196, 107, .45); }
+.pas3-medaille { position: relative; width: 72px; height: 72px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: var(--creme); color: var(--wijn); }
+.pas3-medaille::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 1.5px dashed currentColor; opacity: .35; }
+.pas3-medaille small { font-size: .62rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+.pas3-medaille b { font-family: var(--display); font-weight: 800; font-size: 1.02rem; letter-spacing: -.03em; line-height: 1.05; }
+.pas3-early .pas3-medaille { background: conic-gradient(from 200deg, #FFB23F, #FFE8C5, #FF9308, #FFC46B, #FFB23F); color: #2A0700; box-shadow: 0 10px 24px -10px rgba(255, 147, 8, .8); }
+.pas3-medaille-icoon { background: rgba(255, 232, 197, .08); color: var(--creme); }
+.pas3-medaille-icoon .icoon { width: 1.6rem; height: 1.6rem; }
+.pas3-perk-kop { font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: .4rem; }
+.pas3-early .pas3-perk-kop { color: #FFC46B; }
+.pas3-perk ul { display: grid; gap: .3rem; }
+.pas3-perk li { display: flex; align-items: center; gap: .5rem; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: clamp(.82rem, 4.4cqi, 1rem); letter-spacing: -.015em; color: var(--creme); }
+.pas3-perk li span { overflow: hidden; text-overflow: ellipsis; }
+.pas3-perk li .icoon { width: 1.05rem; height: 1.05rem; flex: 0 0 auto; color: var(--accent); }
+.pas3-early .pas3-perk li .icoon { color: #FFC46B; }
+.pas3-late .pas3-perk li:last-child, .pas3-regular .pas3-perk li:last-child { color: var(--dim); font-weight: 600; }
+
+/* wat elk ticket bevat */
+.pas3-incl { display: grid; gap: .65rem; }
+.pas3-kop { font-size: .7rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+.pas3-hoofd { display: flex; align-items: center; gap: .55rem; padding: .6rem .75rem; border-radius: 12px; background: linear-gradient(90deg, rgba(255, 106, 19, .18), rgba(255, 106, 19, 0)); box-shadow: inset 3px 0 0 var(--merk); white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: clamp(.76rem, 4.3cqi, 1rem); letter-spacing: -.02em; color: var(--creme); }
+.pas3-hoofd span { overflow: hidden; text-overflow: ellipsis; }
+.pas3-hoofd .icoon { width: 1.05rem; height: 1.05rem; flex: 0 0 auto; color: var(--merk); }
+.pas3-lijst { display: grid; gap: .55rem; padding-left: .75rem; }
+.pas3-lijst li { display: flex; align-items: center; gap: .65rem; white-space: nowrap; font-size: clamp(.8rem, 4.7cqi, .98rem); color: var(--dim); }
+.pas3-lijst li span { overflow: hidden; text-overflow: ellipsis; }
+.pas3-lijst .icoon { width: 1.1rem; height: 1.1rem; flex: 0 0 auto; color: var(--merk); }
+
+/* actie: altijd onderaan, op dezelfde hoogte in alle drie */
+.pas3-actie { margin-top: auto; display: grid; gap: .7rem; padding-top: 1rem; border-top: 1px dashed rgba(255, 232, 197, .14); }
+.pas3-regel { display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 1.4rem; font-size: .88rem; font-weight: 700; letter-spacing: .03em; color: var(--dim); }
+.pas3-schaars { color: #FFC46B; font-weight: 800; }
 .pas3-knop { width: 100%; white-space: normal; text-align: center; }
+.pas3-binnenkort { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3.6rem; padding: .8rem 1rem; border-radius: 999px; border: 1.5px dashed rgba(255, 232, 197, .24); font-family: var(--display); font-weight: 700; font-size: 1rem; color: var(--creme); text-align: center; }
+.pas3-binnenkort .icoon { width: 1.05rem; height: 1.05rem; color: var(--dim); }
 
 /* voet met streepjescode */
-.pas3-voet { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 1.5rem 1.1rem; border-top: 1px solid rgba(255, 232, 197, .08); font-size: .68rem; font-weight: 800; letter-spacing: .2em; color: rgba(255, 232, 197, .45); }
+.pas3-voet { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 1.5rem 1.05rem; border-top: 1px solid rgba(255, 232, 197, .08); font-size: .66rem; font-weight: 800; letter-spacing: .2em; color: rgba(255, 232, 197, .45); }
 .pas3-code { flex: 1; height: 22px; opacity: .45; background: repeating-linear-gradient(90deg, var(--creme) 0 2px, transparent 2px 4px, var(--creme) 4px 5px, transparent 5px 8px, var(--creme) 8px 11px, transparent 11px 13px, var(--creme) 13px 14px, transparent 14px 17px); }
 
-/* onder de passen */
-.tier-onder { display: grid; gap: 1.1rem; justify-items: center; margin-top: clamp(2rem, 3.5vw, 3rem); text-align: center; }
+/* onder de passen: sluitdatum, wie welk ticket kiest, ouders */
+.tier-onder { display: grid; gap: 1.2rem; justify-items: center; margin-top: clamp(2rem, 3.5vw, 3rem); text-align: center; }
 .tier-incl { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; }
 .tier-incl span { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .9rem; border-radius: 999px; background: rgba(255, 232, 197, .07); box-shadow: inset 0 0 0 1px rgba(255, 232, 197, .14); font-size: .95rem; font-weight: 600; }
 .tier-incl span .icoon { width: 1.05rem; height: 1.05rem; color: var(--merk); }
 .tier-incl span.stil { color: var(--dim); } .tier-incl span.stil .icoon { color: var(--dim); }
-.tier-onder .typen { width: min(720px, 100%); margin: 0; text-align: left; }
+.tier-onder .typen { width: min(860px, 100%); margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; text-align: left; }
+.tier-onder .type { display: flex; align-items: flex-start; gap: 1rem; padding: 1.2rem 1.3rem; border-radius: 20px; background: rgba(255, 232, 197, .045); border: 1px solid rgba(255, 232, 197, .13); }
+.type-icoon { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 147, 8, .14); color: var(--merk); }
+.type-icoon .icoon { width: 1.25rem; height: 1.25rem; }
+.tier-onder .type strong { display: block; font-family: var(--display); font-weight: 700; font-size: 1.12rem; letter-spacing: -.02em; text-transform: none; color: var(--creme); margin-bottom: .25rem; }
+.tier-onder .type p { color: var(--dim); font-size: .97rem; line-height: 1.45; }
+.tier-onder .type small { display: inline-block; margin-top: .6rem; padding: .25rem .6rem; border-radius: 999px; background: rgba(255, 232, 197, .07); font-size: .74rem; font-weight: 700; letter-spacing: .06em; color: rgba(255, 232, 197, .7); }
 .tier-onder .ticket-noot { margin: 0; justify-content: center; text-align: left; }
 
 @media (max-width: 1020px) {
   .pas3-rij { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pas3-early { grid-column: 1 / -1; max-width: 560px; justify-self: center; width: 100%; }
-  .pas3-regular, .pas3-late { margin-top: 0; }
+  .pas3-early { grid-column: 1 / -1; width: min(100%, 520px); justify-self: center; }
 }
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .pas3-rij { grid-template-columns: minmax(0, 1fr); }
-  .pas3, .pas3-regular, .pas3-late { transform: none; }
-  .pas3-top, .pas3-body { padding-inline: 1.25rem; }
-  .pas3-voet { padding-inline: 1.25rem; }
+  .pas3-top, .pas3-body, .pas3-voet { padding-inline: 1.25rem; }
+  .tier-onder .typen { grid-template-columns: minmax(0, 1fr); }
 }
-@media (hover: none) { .pas3:hover { transform: none; } .pas3-regular { transform: rotate(1.1deg); } .pas3-late { transform: rotate(-1.1deg); } }
-@media (max-width: 640px) and (hover: none) { .pas3-regular, .pas3-late { transform: none; } }
+@media (hover: none) { .pas3:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pas3-early .pas3-top, .pas3-early .pas3-top::before, .pas3-early .pas3-status::before { animation: none; } }
-.pas3-top::after { opacity: .045; }
