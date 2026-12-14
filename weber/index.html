@@ -1,531 +1,483 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Verkeersschool Weber Veghel · Rijschool voor auto en motor</title>
-  <meta name="description" content="Auto- en motorrijles in Veghel van Merlin en Miranda Weber. Ruim 40 jaar ervaring, 4,8 op Google en de uitlegvideo's waarmee heel Nederland leert rijden. Plan een proefles.">
-  <link rel="canonical" href="https://www.verkeersschoolweber.nl/">
-  <link rel="icon" type="image/svg+xml" href="/sites/weber/assets/beeldmerk.svg">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Verkeersschool Weber Veghel · Rijschool voor auto en motor">
-  <meta property="og:description" content="Rijles van de instructeur die heel Nederland al online les geeft. Auto en motor, in Veghel, Uden, Den Bosch en Eindhoven.">
-  <meta property="og:image" content="https://www.verkeersschoolweber.nl/assets/img/lesauto-daklicht.webp">
-  <meta property="og:locale" content="nl_NL">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,700;0,800;0,900;1,900&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/sites/weber/css/style.css">
-  <style>
-    /* heroscène: de weg vooruit */
-    .weg-dash { stroke-dasharray: 26 34; animation: wegdash 2.6s linear infinite; }
-    @keyframes wegdash { to { stroke-dashoffset: -60; } }
-    .horizon-gloed { animation: gloed 5s ease-in-out infinite; transform-origin: center; }
-    @keyframes gloed { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.95; } }
-    @media (prefers-reduced-motion: reduce) { .weg-dash, .horizon-gloed { animation: none; } }
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "DrivingSchool",
-    "name": "Verkeersschool Weber",
-    "url": "https://www.verkeersschoolweber.nl/",
-    "logo": "https://www.verkeersschoolweber.nl/assets/beeldmerk.svg",
-    "image": "https://www.verkeersschoolweber.nl/assets/img/lesauto-daklicht.webp",
-    "telephone": "+31413353991",
-    "email": "info@verkeersschoolweber.nl",
-    "slogan": "Veilig op weg, zeker vooruit",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Leo van der Weijdenstraat 6",
-      "postalCode": "5461 EH",
-      "addressLocality": "Veghel",
-      "addressRegion": "Noord-Brabant",
-      "addressCountry": "NL"
-    },
-    "geo": { "@type": "GeoCoordinates", "latitude": 51.61905, "longitude": 5.54673 },
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"], "opens": "07:30", "closes": "19:30" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "07:15", "closes": "19:30" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:30", "closes": "13:00" }
-    ],
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "78" },
-    "areaServed": ["Veghel", "Uden", "'s-Hertogenbosch", "Eindhoven", "Erp", "Schijndel", "Sint-Oedenrode"],
-    "founder": { "@type": "Person", "name": "Merlin Weber" },
-    "sameAs": [
-      "https://www.instagram.com/verkeersschool_weber/",
-      "https://www.youtube.com/c/VerkeersschoolWeber",
-      "https://www.facebook.com/verkeersschoolweber/",
-      "https://linktr.ee/verkeersschoolweber"
-    ]
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hovenier Vlijmen en Den Bosch | Weber Tuinrenovatie</title>
+<meta name="description" content="Tuinrenovatie, bestrating, schuttingen en overkappingen door een hovenier met de fundering van een stratenmaker. Gratis advies bij jou in de tuin, 4,9 op Google.">
+<link rel="canonical" href="https://www.webertuinrenovatie.nl/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Een tuin die strak ligt, en zo blijft liggen | Weber Tuinrenovatie">
+<meta property="og:description" content="Hovenier en stratenmaker in Vlijmen en Den Bosch. Tuinrenovatie, bestrating, tuinvoorzieningen en ontwerp uit één hand.">
+<meta property="og:image" content="https://www.webertuinrenovatie.nl/assets/og.jpg">
+<meta property="og:locale" content="nl_NL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14211a">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/img/hero-waalwijk-ligstoelen-1600.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://www.webertuinrenovatie.nl/#bedrijf",
+  "name": "Weber Tuinrenovatie",
+  "description": "Hovenier en stratenmaker in Vlijmen en Den Bosch: tuinrenovatie, tuinaanleg, bestrating, grondwerk, tuinvoorzieningen en tuinontwerp.",
+  "url": "https://www.webertuinrenovatie.nl/",
+  "image": "https://www.webertuinrenovatie.nl/assets/og.jpg",
+  "telephone": "+31648379670",
+  "email": "info@webertuinrenovatie.nl",
+  "priceRange": "€€",
+  "address": { "@type": "PostalAddress", "streetAddress": "Nassaulaan 9", "postalCode": "5251 JA", "addressLocality": "Vlijmen", "addressCountry": "NL" },
+  "geo": { "@type": "GeoCoordinates", "latitude": 51.69189, "longitude": 5.194612 },
+  "areaServed": ["Vlijmen", "Den Bosch", "Den Dungen", "Waalwijk", "Heusden"],
+  "founder": { "@type": "Person", "name": "Martin Weber" },
+  "sameAs": ["https://www.facebook.com/Weber-Tuinrenovatie-525981854589567/", "https://www.linkedin.com/in/martin-weber-62047960/"],
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "15", "bestRating": "5" }
+}
+</script>
 </head>
 <body>
 
-<div class="routespoor" aria-hidden="true">
-  <div class="routespoor-vulling"></div>
-  <div class="routespoor-stip"></div>
+<div class="scroll-balk" aria-hidden="true"></div>
+
+<div class="topbalk">
+  <div class="wrap">
+    <span class="slogan"><b>Hovenier en stratenmaker</b> in Vlijmen en Den Bosch</span>
+    <div class="rechts">
+      <a href="https://www.google.com/search?q=webertuinrenovatie#lrd=0x47c6ed6ab8e7ff85:0x4d714c61e92f28ff,1,,," target="_blank" rel="noopener" aria-label="4,9 op Google, lees de reviews"><b>4,9</b> <span class="sterren" aria-hidden="true">★★★★★</span> op Google</a>
+      <a class="tel" href="tel:+31648379670"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> 06-48379670</a>
+      <a href="https://wa.me/31648379670?text=Hallo%20Martin%2C%20ik%20wil%20graag%20advies%20over%20mijn%20tuin." target="_blank" rel="noopener"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg> WhatsApp</a>
+    </div>
+  </div>
 </div>
 
-<header class="site-header header-donker">
-  <div class="header-inner">
-    <a href="/sites/weber/" class="logo-link" aria-label="Verkeersschool Weber, naar home">
-      <img src="/sites/weber/assets/beeldmerk.svg" alt="" class="logo-beeld" width="50" height="50">
-      <span class="logo-tekst">
-        <span class="logo-naam">WEBER</span>
-        <span class="logo-sub">Verkeersschool</span>
-      </span>
+<header class="kop" data-balk>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Weber Tuinrenovatie, naar de homepage">
+      <img src="assets/img/logo-embleem.png" alt="" width="70" height="70">
+      <span>Weber <em>Tuinrenovatie</em></span>
     </a>
-    <button class="nav-knop" aria-expanded="false" aria-label="Menu openen of sluiten"><span></span></button>
-    <nav class="hoofdnav" aria-label="Hoofdmenu">
-      <a href="/sites/weber/" aria-current="page">Home</a>
-      <a href="/sites/weber/autorijlessen">Auto</a>
-      <a href="/sites/weber/motorrijlessen">Motor</a>
-      <a href="/sites/weber/theorie">Theorie</a>
-      <a href="/sites/weber/videos">Video's</a>
-      <a href="/sites/weber/over-weber">Over</a>
-      <a href="/sites/weber/samenwerkingen">Samenwerken</a>
-      <a href="/sites/weber/contact?type=proefles" class="nav-cta">Plan een proefles</a>
+    <nav class="nav" aria-label="Hoofdmenu">
+      <a href="#diensten">Diensten</a>
+      <a href="#projecten">Projecten</a>
+      <a href="#martin">Martin</a>
+      <a href="#reviews">Reviews</a>
+      <a class="knop knop-vol" href="offerte.html">Vraag een offerte aan</a>
     </nav>
+    <button class="menuknop" data-menuknop aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-menu"/></svg></button>
   </div>
 </header>
 
+<div class="mobiel-menu" id="mobiel-menu" data-menu>
+  <div class="bovenrij">
+    <span class="logo"><img src="assets/img/logo-embleem.png" alt="" width="70" height="70"><span>Weber <em>Tuinrenovatie</em></span></span>
+    <button class="sluit" data-menusluit aria-label="Menu sluiten"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-sluit"/></svg></button>
+  </div>
+  <nav aria-label="Mobiel menu">
+    <a href="#diensten">Diensten</a>
+    <a href="#projecten">Projecten</a>
+    <a href="#martin">Martin</a>
+    <a href="#reviews">Reviews</a>
+    <a href="offerte.html">Offerte</a>
+  </nav>
+  <div class="voet">
+    <a class="knop knop-zand" href="tel:+31648379670"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> Bel 06-48379670</a>
+    <a class="knop knop-wa" href="https://wa.me/31648379670?text=Hallo%20Martin%2C%20ik%20wil%20graag%20advies%20over%20mijn%20tuin." target="_blank" rel="noopener"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg> App Martin</a>
+  </div>
+</div>
+
 <main>
 
-  <!-- ======================= HERO: DE WEG VOORUIT ======================= -->
-  <section class="hero" aria-label="Introductie">
-    <div class="hero-scene" aria-hidden="true">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
-        <defs>
-          <linearGradient id="lucht" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#030f1d"/>
-            <stop offset="0.55" stop-color="#051a30"/>
-            <stop offset="1" stop-color="#072745"/>
-          </linearGradient>
-          <linearGradient id="asfalt" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#0a1826"/>
-            <stop offset="1" stop-color="#04101d"/>
-          </linearGradient>
-          <radialGradient id="daklichtgloed" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stop-color="#9ac44d" stop-opacity="0.65"/>
-            <stop offset="1" stop-color="#9ac44d" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-
-        <rect width="1440" height="900" fill="url(#lucht)"/>
-
-        <!-- verre lichtjes van Veghel -->
-        <g data-laag="4" fill="#7194b9" opacity="0.5">
-          <circle cx="180" cy="512" r="1.6"/><circle cx="260" cy="518" r="1.2"/><circle cx="410" cy="509" r="1.4"/>
-          <circle cx="560" cy="515" r="1.1"/><circle cx="905" cy="512" r="1.5"/><circle cx="1030" cy="517" r="1.2"/>
-          <circle cx="1180" cy="510" r="1.6"/><circle cx="1300" cy="516" r="1.2"/><circle cx="1395" cy="511" r="1.4"/>
-        </g>
-
-        <!-- horizon met groene gloed: het daklicht in de verte -->
-        <g data-laag="7">
-          <ellipse class="horizon-gloed" cx="720" cy="540" rx="420" ry="90" fill="url(#daklichtgloed)"/>
-          <rect x="0" y="538" width="1440" height="3" fill="#0d4380"/>
-          <rect x="640" y="530" width="160" height="10" rx="5" fill="#9ac44d" opacity="0.9"/>
-        </g>
-
-        <!-- berm -->
-        <rect y="541" width="1440" height="359" fill="#051523"/>
-
-        <!-- de weg, in perspectief -->
-        <g data-laag="10">
-          <path d="M690 541 L750 541 L1220 900 L220 900 Z" fill="url(#asfalt)"/>
-          <path d="M693 541 L700 541 L330 900 L250 900 Z" fill="#9ac44d" opacity="0.85"/>
-          <path d="M740 541 L747 541 L1190 900 L1110 900 Z" fill="#9ac44d" opacity="0.85"/>
-          <path class="weg-dash" d="M720 541 L720 900" stroke="#eef6fe" stroke-width="7" fill="none" opacity="0.8"/>
-        </g>
-
-        <!-- hectometerpaaltjes -->
-        <g data-laag="13" fill="#9ac44d">
-          <rect x="612" y="580" width="7" height="22" rx="2"/>
-          <rect x="520" y="650" width="9" height="30" rx="2.5"/>
-          <rect x="368" y="762" width="12" height="42" rx="3"/>
-          <rect x="822" y="580" width="7" height="22" rx="2"/>
-          <rect x="916" y="650" width="9" height="30" rx="2.5"/>
-          <rect x="1066" y="762" width="12" height="42" rx="3"/>
-        </g>
-      </svg>
+<!-- hero: wisselende projecten over de volle breedte -->
+<section class="hero" data-hero aria-label="Welkom bij Weber Tuinrenovatie">
+  <div class="hero-dias" aria-hidden="true">
+    <img data-hero-dia class="aan" src="assets/img/hero-waalwijk-ligstoelen-1600.webp" srcset="assets/img/hero-waalwijk-ligstoelen-900.webp 900w, assets/img/hero-waalwijk-ligstoelen-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" fetchpriority="high" data-hero-beeld>
+    <img data-hero-dia src="assets/img/hero-den-bosch-tuinhuis-1600.webp" srcset="assets/img/hero-den-bosch-tuinhuis-900.webp 900w, assets/img/hero-den-bosch-tuinhuis-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="900" loading="lazy">
+    <img data-hero-dia src="assets/img/hero-waalwijk-schutting-1600.webp" srcset="assets/img/hero-waalwijk-schutting-900.webp 900w, assets/img/hero-waalwijk-schutting-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1200" loading="lazy">
+    <img data-hero-dia src="assets/img/hero-den-dungen-gazon-1600.webp" srcset="assets/img/hero-den-dungen-gazon-900.webp 900w, assets/img/hero-den-dungen-gazon-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="778" loading="lazy">
+  </div>
+  <div class="wrap">
+    <span class="eyebrow" data-hero-item><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-koord"/></svg> Tuinrenovatie en bestrating · Vlijmen en Den Bosch</span>
+    <h1 data-hero-item><span class="regel">Een tuin die <span class="zandwoord">strak</span> ligt,</span><span class="regel">en zo blijft liggen.</span></h1>
+    <span class="koord" data-hero-item aria-hidden="true"><i data-rev="lijn"></i></span>
+    <ul class="hero-bullets" data-hero-item>
+      <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-huis"/></svg></span> Gratis advies, bij jou in de tuin</li>
+      <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-waterpas"/></svg></span> Wegenbouw-fundering, verzakt niet</li>
+      <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-hand"/></svg></span> Eén vakman van ontwerp tot oplevering</li>
+    </ul>
+    <div class="hero-knoppen" data-hero-item>
+      <a class="knop knop-zand knop-groot" href="offerte.html">Vraag een offerte aan <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+      <a class="knop knop-lijn knop-groot" href="https://wa.me/31648379670?text=Hallo%20Martin%2C%20ik%20wil%20graag%20advies%20over%20mijn%20tuin." target="_blank" rel="noopener"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg> App Martin direct</a>
     </div>
-    <div class="hero-waas" aria-hidden="true"></div>
-
-    <div class="hero-inhoud wrap">
-      <p class="hero-eyebrow">Rijschool in Veghel · auto en motor · familiebedrijf</p>
-      <h1>
-        <span class="woord"><span style="animation-delay:0.05s">Haal</span></span>
-        <span class="woord"><span style="animation-delay:0.1s">je</span></span>
-        <span class="woord"><span style="animation-delay:0.16s"><em>rijbewijs</em></span></span>
-        <span class="woord"><span style="animation-delay:0.24s">bij</span></span>
-        <span class="woord"><span style="animation-delay:0.3s">dé</span></span>
-        <span class="woord"><span style="animation-delay:0.36s">rijinstructeur</span></span>
-        <span class="woord"><span style="animation-delay:0.44s">van</span></span>
-        <span class="woord"><span style="animation-delay:0.5s">Nederland.</span></span>
-      </h1>
-      <ul class="hero-punten hero-sub">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Auto- en motorrijles in Veghel</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>De instructeur die heel Nederland online leert rijden</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg><span>Examenroutes uit de praktijk</span></li>
-          </ul>
-      <div class="knop-rij">
-        <a href="/sites/weber/contact?type=proefles" class="knop knop-groen">Plan een proefles <svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-pijl"/></svg></a>
-        <a href="#routes" class="knop knop-omlijnd-licht">Ontdek de opleidingen</a>
-      </div>
-      <p class="hero-noot"><svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg> 4,8 op Google, uit 78 beoordelingen</p>
+    <div class="hero-chips" data-hero-item>
+      <a class="chip" href="https://www.google.com/search?q=webertuinrenovatie#lrd=0x47c6ed6ab8e7ff85:0x4d714c61e92f28ff,1,,," target="_blank" rel="noopener"><b>4,9</b> <span class="sterren" aria-hidden="true">★★★★★</span> op Google</a>
+      <span class="chip rtl"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tv"/></svg> Bekend van <b>RTL 4 Woontips</b></span>
     </div>
-    <span class="scroll-hint" aria-hidden="true">rij mee</span>
-  </section>
+  </div>
+  <p class="hero-label" aria-hidden="true"><span data-hero-plaats>Waalwijk</span></p>
+  <div class="hero-teller" role="group" aria-label="Kies een projectfoto">
+    <button type="button" data-dia="0" aria-current="true" aria-label="Project Waalwijk"><i></i></button>
+    <button type="button" data-dia="1" aria-label="Project Den Bosch"><i></i></button>
+    <button type="button" data-dia="2" aria-label="Project Waalwijk, schutting"><i></i></button>
+    <button type="button" data-dia="3" aria-label="Project Den Dungen"><i></i></button>
+  </div>
+</section>
 
-  <!-- ======================= STATBALK ======================= -->
-  <section class="sectie sectie-donker statbalk" aria-label="Kerncijfers">
-    <div class="wrap">
-      <div class="stat-grid">
-        <div class="stat" data-reveal>
-          <svg class="stat-icoon" aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-stuur"/></svg>
-          <div class="stat-getal"><span class="pre">+</span><span data-tel="40">0</span></div>
-          <p class="stat-label">jaar rijinstructeur, gestart in het bedrijf van zijn vader</p>
-        </div>
-        <div class="stat" data-reveal style="--vertraging:0.08s">
-          <svg class="stat-icoon" aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-video"/></svg>
-          <div class="stat-getal"><span class="pre">+</span><span data-tel="3500">0</span></div>
-          <p class="stat-label">gepubliceerde video's over verkeer, auto en motor</p>
-        </div>
-        <div class="stat" data-reveal style="--vertraging:0.16s">
-          <svg class="stat-icoon" aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-bereik"/></svg>
-          <div class="stat-getal"><span class="pre">+</span><span data-tel="10">0</span><span class="suf">mln</span></div>
-          <p class="stat-label">weergaven per maand op alle kanalen samen</p>
-        </div>
-        <div class="stat" data-reveal style="--vertraging:0.24s">
-          <svg class="stat-icoon" aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-groep"/></svg>
-          <div class="stat-getal"><span data-tel="161">0</span><span class="suf">k</span></div>
-          <p class="stat-label">volgers op YouTube, Instagram, TikTok en Facebook</p>
-        </div>
-      </div>
-      <p class="bron" data-reveal><svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-bron"/></svg> Bron: eigen opgave Verkeersschool Weber, mediakit 2026. De slagingscijfers per opleiding vind je bij auto en motor, telkens met het officiële CBR-cijfer erbij.</p>
-    </div>
-  </section>
-
-  <!-- ======================= TWEE ROUTES ======================= -->
-  <section class="sectie" id="routes" aria-label="Opleidingen">
-    <div class="wrap">
-      <div class="sectiekop" data-reveal>
-        <p class="km-paal" data-km="KM 01">Kies je route</p>
-        <h2>Twee routes, dezelfde rustige uitleg</h2>
-        <p class="lead">Auto bij Merlin of Miranda, motor bij Merlin. Verschillende wegen, maar in elke les hoor je hetzelfde: rustig kijken, ver vooruit, en precies weten waarom je iets doet.</p>
-      </div>
-      <div class="routes-grid">
-        <a href="/sites/weber/autorijlessen" class="route-kaart" data-reveal>
-          <img src="/sites/weber/assets/img/lesauto-daklicht.webp" alt="De grijze lesauto van Verkeersschool Weber met het groene Weber-daklicht, op een landweg bij Veghel" loading="lazy">
-          <div class="route-inhoud">
-            <span class="route-cat">B</span>
-            <h3>Autorijlessen</h3>
-            <p>Starten kan al vanaf 16,5 jaar. Les van Merlin of Miranda, met de tussentijdse toets als vaste tussenstop richting je examen.</p>
-            <div class="route-meta">
-              <span class="route-chip">Vanaf 16,5 jaar</span>
-              <span class="route-chip">Tussentijdse toets: 100% geslaagd</span>
-            </div>
-            <span class="route-pijl">Bekijk de autoroute <svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-pijl"/></svg></span>
+<!-- USP-tegels in halfsteensverband -->
+<section class="sectie tegels-sectie" aria-label="Waarom Weber Tuinrenovatie">
+  <div class="wrap">
+    <div class="tegels" data-rev data-stagger>
+      <article class="tegel" data-kantel="4">
+        <div class="tegel-in">
+          <div class="tegel-beeld"><img src="assets/img/project-plateau-trap-900.webp" alt="Een terras op een betonnen fundering met een nieuwe trap, nog voor de afwerking" width="900" height="438" loading="lazy"><span class="tegel-nr" aria-hidden="true">01</span></div>
+          <div class="tegel-tekst">
+            <span class="label"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-waterpas"/></svg> Ligt over tien jaar nog strak</span>
+            <h3>De fundering van een stratenmaker</h3>
+            <p>Weber komt uit de wegenbouw. Grondwerk, afwatering en bestrating liggen op een ondergrond die niet verzakt. Dat zie je niet, maar je merkt het elk jaar.</p>
           </div>
-        </a>
-        <a href="/sites/weber/motorrijlessen" class="route-kaart" data-reveal style="--vertraging:0.1s">
-          <img src="/sites/weber/assets/img/merlin-motorles.webp" alt="Merlin Weber doet in motorpak een stuurbeweging voor aan een motorleerling op het oefenterrein" loading="lazy">
-          <div class="route-inhoud">
-            <span class="route-cat">A</span>
-            <h3>Motorrijlessen</h3>
-            <p>Van je eerste meters op het oefenterrein tot AVB en AVD. Bij het onderdeel voertuigbeheersing slaagt 85% in één keer.</p>
-            <div class="route-meta">
-              <span class="route-chip">KNMV-instructeur</span>
-              <span class="route-chip">AVB: 85% in één keer</span>
-            </div>
-            <span class="route-pijl">Bekijk de motorroute <svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-pijl"/></svg></span>
+        </div>
+      </article>
+      <article class="tegel" data-kantel="4">
+        <div class="tegel-in">
+          <div class="tegel-beeld"><img src="assets/img/hero-waalwijk-schutting-900.webp" alt="Nieuw gazon, lichte tegels en een zwarte schutting in een tuin in Waalwijk" width="900" height="675" loading="lazy"><span class="tegel-nr" aria-hidden="true">02</span></div>
+          <div class="tegel-tekst">
+            <span class="label"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg> Dat zeggen de reviews, niet wij</span>
+            <h3>Afspraak is afspraak</h3>
+            <p>Op tijd beginnen, netjes achterlaten en de prijs die is afgesproken. In vrijwel elke Google-review komt het terug: Martin houdt zich aan zijn woord.</p>
           </div>
-        </a>
-      </div>
-      <p class="bron" style="color: var(--lei-zacht)" data-reveal><svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-bron"/></svg> Slagingscijfers: officiële CBR-slagingspercentages, gepubliceerd via Clickdrive. Tussentijdse toets auto: 100% over 762 toetsen. Motor AVB: 85% in één keer over 520 examens.</p>
-    </div>
-  </section>
-
-  <!-- ======================= AANPAK ======================= -->
-  <section class="sectie sectie-ijs" aria-label="De aanpak van Weber">
-    <div class="wrap">
-      <div class="splits">
-        <div class="splits-beeld beeld-kader" data-reveal="links">
-          <img src="/sites/weber/assets/img/media/merlin-camera-auto.webp" alt="Merlin Weber in de lesauto met zijn camera, klaar om een uitlegvideo op te nemen" loading="lazy">
-          <p class="beeld-bijschrift">Zelfde stoel, twee banen: rijinstructeur en de camera draait mee.</p>
         </div>
-        <div class="splits-tekst" data-reveal="rechts">
-          <p class="km-paal" data-km="KM 02">De aanpak</p>
-          <h2>Rustig, duidelijk, en altijd met de blik vooruit</h2>
-          <p>Vraag oud-leerlingen naar Weber en je hoort steeds dezelfde woorden: rustig en duidelijk uitgelegd. Dat is geen toeval maar methode. Merlin leert je de vooruitkijktechniek en de hardop-denkmethode, zodat je situaties ziet aankomen in plaats van erop te reageren.</p>
-          <ul class="check-lijst" role="list">
-            <li><svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-oog"/></svg> <span><strong>Vooruitkijken:</strong> je leert kijken waar je over zes seconden bent, niet waar je nu bent.</span></li>
-            <li><svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-praat"/></svg> <span><strong>Hardop denken:</strong> je benoemt wat je ziet en beslist. Zo hoort je instructeur precies waar je aan denkt.</span></li>
-            <li><svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-route"/></svg> <span><strong>Examenroutes uit de praktijk:</strong> Merlin rijdt en filmt de routes van het CBR in Den Bosch, dus je herkent de omgeving voordat je er examen doet.</span></li>
-          </ul>
+      </article>
+      <article class="tegel" data-kantel="4">
+        <div class="tegel-in">
+          <div class="tegel-beeld"><img src="assets/img/project-overkapping-900.webp" alt="Houten overkapping met plat dak op een nieuw terras" width="900" height="438" loading="lazy"><span class="tegel-nr" aria-hidden="true">03</span></div>
+          <div class="tegel-tekst">
+            <span class="label"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-hand"/></svg> Eén aanspreekpunt</span>
+            <h3>Alles uit één hand</h3>
+            <p>Ontwerp (ook in 3D), grondwerk, bestrating, beplanting, schutting of overkapping: je regelt het met één vakman, en die staat ook zelf in je tuin.</p>
+          </div>
         </div>
-      </div>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ======================= VIDEOSECTIE ======================= -->
-  <section class="sectie sectie-donker" aria-label="Video's">
-    <div class="wrap">
-      <div class="sectiekop" data-reveal>
-        <p class="km-paal" data-km="KM 03">Weber online</p>
-        <h2>De les stopt niet bij de lesauto</h2>
-        <p class="lead">Elke woensdag om 17:00 uur zet Merlin een nieuwe video online: examenroutes, CBR-vragen, langzame oefeningen op de motor. Tienduizenden mensen bereiden zich ermee voor. Jij dus ook, gratis.</p>
-      </div>
-      <div class="video-grid">
-        <button class="video-kaart" data-video="I1S3ltwTUUA" data-reveal aria-label="Speel video af: examenroute Den Bosch">
-          <img src="/sites/weber/assets/img/video/I1S3ltwTUUA.jpg" alt="" loading="lazy">
-          <span class="video-kanaal">Examenroutes</span>
-          <span class="video-play" aria-hidden="true"><svg><use href="/sites/weber/assets/iconen.svg#i-play"/></svg></span>
-          <span class="video-titel">Examenroute Den Bosch: rij hem alvast mee</span>
-        </button>
-        <button class="video-kaart" data-video="AGgKlQTjfas" data-reveal style="--vertraging:0.08s" aria-label="Speel video af: CBR-vragen onder de motorkap">
-          <img src="/sites/weber/assets/img/video/AGgKlQTjfas.jpg" alt="" loading="lazy">
-          <span class="video-kanaal">CBR-vragen</span>
-          <span class="video-play" aria-hidden="true"><svg><use href="/sites/weber/assets/iconen.svg#i-play"/></svg></span>
-          <span class="video-titel">CBR-vragen over de banden en onder de motorkap</span>
-        </button>
-        <button class="video-kaart" data-video="jiPQJ_e8pcQ" data-reveal style="--vertraging:0.16s" aria-label="Speel video af: alle AVB-verrichtingen voor de motor">
-          <img src="/sites/weber/assets/img/video/jiPQJ_e8pcQ.jpg" alt="" loading="lazy">
-          <span class="video-kanaal">Motor · AVB</span>
-          <span class="video-play" aria-hidden="true"><svg><use href="/sites/weber/assets/iconen.svg#i-play"/></svg></span>
-          <span class="video-titel">Alle AVB-verrichtingen voor de motor, stap voor stap</span>
+<!-- diensten -->
+<section class="sectie zand" id="diensten" aria-label="Diensten">
+  <div class="wrap">
+    <div class="kopblok" data-rev>
+      <span class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-schep"/></svg> Wat Martin voor je tuin doet</span>
+      <h2>Van kale grond tot tuin om in te zitten</h2>
+      <span class="koord" aria-hidden="true"><i data-rev="lijn"></i></span>
+    </div>
+    <div class="diensten-grid" data-rev data-stagger>
+      <a class="dienst" href="#" data-komt="tuinaanleg">
+        <img src="assets/img/hero-den-dungen-gazon-900.webp" alt="Nieuw aangelegd gazon met houten schutting in Den Dungen" width="900" height="437" loading="lazy">
+        <span class="dienst-nr" aria-hidden="true">01</span>
+        <div class="dienst-in">
+          <span class="label"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-gras"/></svg> Aanleg en renovatie</span>
+          <h3>Tuinrenovatie en tuinaanleg</h3>
+          <p>Van een bestaande tuin opnieuw indelen tot een complete nieuwe aanleg: gazon, borders, beplanting en bomen.</p>
+          <span class="meer">Meer over tuinaanleg <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span>
+        </div>
+      </a>
+      <a class="dienst" href="#" data-komt="bestrating">
+        <img src="assets/img/project-stapstenen-900.webp" alt="Pad van stapstenen door het gras naar een terras van grote tegels" width="900" height="506" loading="lazy">
+        <span class="dienst-nr" aria-hidden="true">02</span>
+        <div class="dienst-in">
+          <span class="label"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tegel"/></svg> Het vak van huis uit</span>
+          <h3>Bestrating en grondwerk</h3>
+          <p>Terras, oprit, paden en trappen. Met het grondwerk, de afwatering en de hemelwaterafvoer eronder goed geregeld.</p>
+          <span class="meer">Meer over bestrating <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span>
+        </div>
+      </a>
+      <a class="dienst" href="#" data-komt="tuinvoorzieningen">
+        <img src="assets/img/project-blokhut-900.webp" alt="Houten blokhut met schutting en poort in een nieuwe tuin" width="900" height="437" loading="lazy">
+        <span class="dienst-nr" aria-hidden="true">03</span>
+        <div class="dienst-in">
+          <span class="label"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pergola"/></svg> Op maat gemaakt</span>
+          <h3>Overkappingen, schuttingen en blokhutten</h3>
+          <p>Erfafscheidingen, maatwerk overkappingen, blokhutten en schuren, met eerlijk advies over materiaal en onderhoud.</p>
+          <span class="meer">Meer over tuinvoorzieningen <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span>
+        </div>
+      </a>
+      <a class="dienst" href="#" data-komt="tuinontwerp">
+        <img src="assets/img/project-landelijke-tuin-900.webp" alt="Landelijke tuin met gebogen klinkerpad, waterzuilen en borders" width="900" height="506" loading="lazy">
+        <span class="dienst-nr" aria-hidden="true">04</span>
+        <div class="dienst-in">
+          <span class="label"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-blad"/></svg> Ook in 3D</span>
+          <h3>Tuinontwerp en advies</h3>
+          <p>Aan je keukentafel, met stalen van de materialen in de hand. Wil je het eerst zien, dan maakt Martin een 3D-ontwerp.</p>
+          <span class="meer">Meer over tuinontwerp <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span>
+        </div>
+      </a>
+    </div>
+    <p class="diensten-noot" data-rev><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-bezem"/></svg></span> Ook voor onderhoud: eenmalig grondig opschonen, of op vaste momenten in het jaar.</p>
+  </div>
+</section>
+
+<!-- RTL 4 Woontips -->
+<section class="sectie donker" id="rtl4" aria-label="Bekend van RTL 4 Woontips">
+  <div class="wrap rtl-grid">
+    <div class="rtl-tekst" data-rev>
+      <span class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tv"/></svg> Bekend van RTL 4 Woontips</span>
+      <h2>In ons eerste jaar kwam RTL 4 al kijken</h2>
+      <span class="koord" aria-hidden="true"><i data-rev="lijn"></i></span>
+      <p>Het programma Woontips volgde Martin bij een tuinrenovatie: van de eerste schep tot de nieuwe schutting en het gras. Twee minuten die precies laten zien hoe hij werkt.</p>
+      <ul class="rtl-feiten">
+        <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-koord"/></svg></span> Eerst de ondergrond, dan pas wat je ziet</li>
+        <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-offerte"/></svg></span> Plan en materiaalkeuze samen met de bewoners</li>
+        <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-bezem"/></svg></span> Opgeleverd zoals afgesproken, netjes achtergelaten</li>
+      </ul>
+    </div>
+    <div class="film-kader" data-rev="schaal">
+      <div class="film" data-film>
+        <span class="film-label">RTL 4 · Woontips</span>
+        <video data-teaser autoplay muted loop playsinline preload="metadata" poster="assets/video/woontips-poster.webp" aria-label="Fragmenten uit het RTL 4-item over Weber Tuinrenovatie">
+          <source src="assets/video/woontips-loop.mp4" type="video/mp4">
+        </video>
+        <video data-volledig preload="none" controls playsinline poster="assets/video/woontips-poster.webp" hidden aria-label="Het volledige RTL 4 Woontips-item over Weber Tuinrenovatie">
+          <source src="assets/video/woontips-rtl4-item.mp4" type="video/mp4">
+        </video>
+        <button class="afspelen" type="button" data-afspelen aria-label="Bekijk het volledige item van twee minuten">
+          <span class="rond"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-afspeel"/></svg></span>
+          <span>Bekijk het hele item (2 min)</span>
         </button>
       </div>
-      <div class="woensdag-strip" data-reveal>
-        <svg class="woensdag-klok" aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-klok"/></svg>
-        <p><strong>Elke woensdag om 17:00 uur een nieuwe video.</strong> Al meer dan 3.500 gepubliceerd. Abonneer je en kijk vooruit, letterlijk.</p>
-        <a href="/sites/weber/videos" class="knop knop-omlijnd">Naar alle video's <svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-pijl"/></svg></a>
-      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ======================= GESLAAGD ZONDER INSTAPPEN ======================= -->
-  <section class="sectie sectie-donker" aria-label="Bewijs uit reviews" style="padding-top:0">
-    <div class="wrap">
-      <div class="sectiekop" data-reveal>
-        <p class="km-paal" data-km="KM 04">Het bewijs</p>
-        <h2>Geslaagd zonder ooit te zijn <em class="kop-groen" style="font-style:normal">ingestapt</em></h2>
-        <p class="lead">Dit heeft geen enkele andere rijschool: mensen die nooit bij Weber in de auto zaten en tóch hun rijbewijs mede aan Merlin te danken hebben. Ze schrijven het zelf, in hun Google-reviews.</p>
-      </div>
-      <div class="review-grid">
-        <figure class="review-kaart" data-reveal>
-          <span class="review-stroomtag">Kende alleen de video's</span>
-          <div class="review-sterren" aria-label="Vijf sterren">
-            <svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg>
-          </div>
-          <blockquote>Hoewel ik hier zelf geen rijlessen heb gevolgd, hebben de YouTube-video's van Merlin mij enorm geholpen. De uitleg is duidelijk, professioneel en ontzettend leerzaam. Als de online video's al zoveel waarde bieden, kan ik me alleen maar voorstellen hoe goed de lessen in de praktijk zijn.</blockquote>
-          <figcaption><span class="review-avatar">DH</span> Daniel Halasz</figcaption>
-        </figure>
-        <figure class="review-kaart" data-reveal style="--vertraging:0.08s">
-          <span class="review-stroomtag">Kende alleen de video's</span>
-          <div class="review-sterren" aria-label="Vijf sterren">
-            <svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg>
-          </div>
-          <blockquote>Hoewel ik geen fysieke lessen heb gevolgd, hebben de YouTube-video's van Merlin mij enorm geholpen bij mijn praktijkexamen. De uitleg is duidelijk en erg waardevol.</blockquote>
-          <figcaption><span class="review-avatar">A</span> ALEC</figcaption>
-        </figure>
-        <figure class="review-kaart" data-reveal style="--vertraging:0.16s">
-          <span class="review-stroomtag">Kende alleen de video's</span>
-          <div class="review-sterren" aria-label="Vijf sterren">
-            <svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg>
-          </div>
-          <blockquote>Dankzij de video's en handige tips van Verkeersschool Weber ben ik uitstekend voorbereid mijn praktijkexamen ingegaan en direct in één keer geslaagd. Een ideale manier om jezelf extra voor te bereiden.</blockquote>
-          <figcaption><span class="review-avatar">LE</span> Lennert Ester</figcaption>
-        </figure>
-      </div>
-      <p class="mt-2" data-reveal style="color:var(--blauw-200)">Stel je voor wat er gebeurt als je wél instapt.</p>
+<!-- projecten -->
+<section class="sectie" id="projecten" aria-label="Projecten">
+  <div class="wrap">
+    <div class="kopblok" data-rev>
+      <span class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tegel"/></svg> Echt werk, echte tuinen</span>
+      <h2>Zo zien tuinen van Weber eruit</h2>
+      <span class="koord" aria-hidden="true"><i data-rev="lijn"></i></span>
     </div>
-  </section>
+    <div class="projecten-grid" data-rev data-stagger>
+      <figure class="project breed hoog"><img src="assets/img/hero-waalwijk-ligstoelen-1600.webp" alt="Tuin in Waalwijk met twee houten ligstoelen, grote tegels en een zwarte schutting" width="1600" height="1200" loading="lazy"><figcaption><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Waalwijk · terras, gazon en schutting</figcaption></figure>
+      <figure class="project"><img src="assets/img/hero-den-bosch-tuinhuis-900.webp" alt="Tuinhuis met pad en gazon in Den Bosch" width="900" height="506" loading="lazy"><figcaption><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Den Bosch</figcaption></figure>
+      <figure class="project"><img src="assets/img/project-blokhut-900.webp" alt="Blokhut en schutting in Den Dungen" width="900" height="437" loading="lazy"><figcaption><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Den Dungen</figcaption></figure>
+      <figure class="project"><img src="assets/img/project-graafse-wijk-900.webp" alt="Terras met gazon en schutting in de Graafse Wijk" width="900" height="437" loading="lazy"><figcaption><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Den Bosch, Graafse Wijk</figcaption></figure>
+      <figure class="project"><img src="assets/img/project-stapstenen-900.webp" alt="Stapstenen door het gazon naar een terras" width="900" height="506" loading="lazy"><figcaption><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Waalwijk · stapstenen</figcaption></figure>
+      <figure class="project breed"><img src="assets/img/project-landelijke-tuin-900.webp" alt="Landelijke tuin met klinkerpad, waterzuilen en borders" width="900" height="506" loading="lazy"><figcaption><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Renovatie naar een landelijke tuin</figcaption></figure>
+      <figure class="project"><img src="assets/img/project-overkapping-900.webp" alt="Houten overkapping op een nieuw terras in Den Dungen" width="900" height="437" loading="lazy"><figcaption><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Den Dungen · overkapping</figcaption></figure>
+      <figure class="project"><img src="assets/img/project-plateau-trap-900.webp" alt="Terras met trap in aanleg op een betonnen fundering" width="900" height="437" loading="lazy"><figcaption><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Fundering en trap, tijdens het werk</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-  <!-- ======================= REVIEWS DRIE STROMEN ======================= -->
-  <section class="sectie sectie-blauwzweem" aria-label="Reviews van leerlingen">
-    <div class="wrap" data-review-tabs>
-      <div class="sectiekop" data-reveal>
-        <p class="km-paal" data-km="KM 05">Leerlingen aan het woord</p>
-        <h2>Drie soorten leerlingen, één verhaal</h2>
-        <p class="lead">Motorrijders, automobilisten en mensen die alleen de video's kenden. Lees ze naast elkaar en je ziet hetzelfde patroon: rust, duidelijkheid en in één keer slagen.</p>
-      </div>
-      <div class="review-tabs" role="tablist" aria-label="Filter reviews">
-        <button class="review-tab" role="tab" aria-selected="true" data-kies="alles">Alles</button>
-        <button class="review-tab" role="tab" aria-selected="false" data-kies="motor">Motor</button>
-        <button class="review-tab" role="tab" aria-selected="false" data-kies="auto">Auto</button>
-        <button class="review-tab" role="tab" aria-selected="false" data-kies="video">Videokijkers</button>
-      </div>
-      <div class="review-grid">
-        <figure class="review-kaart" data-stroom="motor" data-reveal>
-          <span class="review-stroomtag">Motor</span>
-          <div class="review-sterren" aria-label="Vijf sterren"><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg></div>
-          <blockquote>Na jarenlang te hebben getwijfeld besloot ik dankzij een proefles alsnog mijn motorrijbewijs te halen. Op mijn 57e heb ik zowel mijn AVB als AVD in één keer gehaald dankzij de uitstekende begeleiding van Merlin.</blockquote>
-          <figcaption><span class="review-avatar">AL</span> Ad de Laat</figcaption>
-        </figure>
-        <figure class="review-kaart" data-stroom="auto" data-reveal style="--vertraging:0.06s">
-          <span class="review-stroomtag">Auto</span>
-          <div class="review-sterren" aria-label="Vijf sterren"><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg></div>
-          <blockquote>Ik heb een geweldige ervaring gehad bij Verkeersschool Weber. Ondanks dat ik Engels spreek verliep de communicatie probleemloos. Merlin legt alles rustig uit en de aanvullende video's maken het leerproces nog makkelijker. Zeker een aanrader voor internationale leerlingen.</blockquote>
-          <figcaption><span class="review-avatar">TS</span> Titirat Sangmanee</figcaption>
-        </figure>
-        <figure class="review-kaart" data-stroom="video" data-reveal style="--vertraging:0.12s">
-          <span class="review-stroomtag">Videokijker</span>
-          <div class="review-sterren" aria-label="Vijf sterren"><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg></div>
-          <blockquote>De video's van Merlin zijn voor vrijwel iedere motorrijder een begrip. Zijn heldere uitleg, praktische voorbeelden en positieve manier van lesgeven maken zelfs complexe verkeerssituaties eenvoudig te begrijpen.</blockquote>
-          <figcaption><span class="review-avatar">DV</span> Daniël de Vree</figcaption>
-        </figure>
-        <figure class="review-kaart" data-stroom="motor" data-reveal>
-          <span class="review-stroomtag">Motor</span>
-          <div class="review-sterren" aria-label="Vijf sterren"><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg></div>
-          <blockquote>Ik liep vast op de langzame oefeningen voor mijn AVB-examen, maar na slechts één les bij hem lukten alle oefeningen. Dankzij zijn duidelijke uitleg en persoonlijke aanpak ben ik alsnog geslaagd.</blockquote>
-          <figcaption><span class="review-avatar">M</span> Maaike</figcaption>
-        </figure>
-        <figure class="review-kaart" data-stroom="auto" data-reveal style="--vertraging:0.06s">
-          <span class="review-stroomtag">Auto</span>
-          <div class="review-sterren" aria-label="Vijf sterren"><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg></div>
-          <blockquote>Verkeersschool Weber is een betrouwbare rijschool met veel ervaring. Merlin weet precies waar examinatoren op letten en gaf mij waardevolle tips waardoor ik mijn praktijkexamen in één keer heb gehaald.</blockquote>
-          <figcaption><span class="review-avatar">MB</span> Marijn de Bie</figcaption>
-        </figure>
-        <figure class="review-kaart" data-stroom="video" data-reveal style="--vertraging:0.12s">
-          <span class="review-stroomtag">Videokijker</span>
-          <div class="review-sterren" aria-label="Vijf sterren"><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg></div>
-          <blockquote>De instructievideo's hebben mij enorm geholpen bij het behalen van mijn autorijbewijs. Duidelijk uitgelegd en erg leerzaam.</blockquote>
-          <figcaption><span class="review-avatar">WS</span> Wendy van Scheijndel</figcaption>
-        </figure>
-      </div>
-      <div class="mt-3" style="display:flex; flex-wrap:wrap; gap:1.4rem; align-items:center" data-reveal>
-        <div class="google-score">
-          <span class="cijfer">4,8</span>
-          <div class="review-sterren" aria-label="4,8 van 5 sterren"><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg><svg><use href="/sites/weber/assets/iconen.svg#i-ster"/></svg></div>
-          <small>78 Google-reviews<br>Verkeersschool Weber, Veghel</small>
-        </div>
-        <p style="font-size:0.95rem; color:var(--lei-zacht); max-width:38ch">Meer lezen? Op de opleidingspagina's staan de reviews per route.</p>
-      </div>
+<!-- Martin -->
+<section class="sectie zand" id="martin" aria-label="Over Martin Weber">
+  <div class="wrap verhaal-grid">
+    <div class="portret" data-rev="gordijn">
+      <img src="assets/img/martin-weber-rtl4.webp" alt="Martin Weber in gesprek bij een nieuwe schutting, still uit het RTL 4-item" width="800" height="1066" loading="lazy">
+      <div class="portret-badge" data-zweef="6"><b>Martin Weber</b><small>Hovenier en stratenmaker</small></div>
     </div>
-  </section>
+    <div class="verhaal-tekst" data-rev>
+      <span class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-koord"/></svg> De man in je tuin</span>
+      <h2>Van stratenmaker naar hovenier</h2>
+      <span class="koord" aria-hidden="true"><i data-rev="lijn"></i></span>
+      <p>Weber Tuinrenovatie is ontstaan uit een stratenmakersbedrijf. Daar leer je fundamenteel werken: eerst de ondergrond goed, dan pas het mooie erop. Martin nam dat mee naar de tuin, en voegde er het ontwerpen en beplanten aan toe.</p>
+      <p>Hij komt zelf kijken, denkt mee over wat kan en wat beter niet, en staat daarna zelf in je tuin. Geen verkoper vooraf en een ploeg achteraf.</p>
+      <ul class="feitenlijst">
+        <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-schild"/></svg></span> VCA-gecertificeerd: bewust veilig werken</li>
+        <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-druppel"/></svg></span> Regenwater terug naar de bodem via slimme afvoer en drainagekratten</li>
+        <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-container"/></svg></span> Restmateriaal zelf gescheiden afgevoerd</li>
+      </ul>
+      <div class="verhaal-logos"><img src="assets/img/vca.png" alt="VCA-certificaat" width="180" height="90"> <span>Voor infra, riolering en groot straatwerk: zusterbedrijf Weber Wegenbouw.</span></div>
+    </div>
+  </div>
+</section>
 
-  <!-- ======================= MERLIN & MIRANDA ======================= -->
-  <section class="sectie" aria-label="Over de instructeurs">
-    <div class="wrap">
-      <div class="splits">
-        <div class="splits-tekst" data-reveal="links">
-          <p class="km-paal" data-km="KM 06">Het familiebedrijf</p>
-          <h2>Merlin en Miranda, al ruim vijftig jaar het gezicht van veilig rijden in Veghel</h2>
-          <p>De school werd opgericht door Merlins vader. Merlin stapte na zijn vwo in toen de gezondheid van zijn vader achteruitging, en geeft inmiddels ruim veertig jaar rijles. Samen met Miranda runt hij de school nog altijd vanuit de Leo van der Weijdenstraat.</p>
-          <p>Rond 2017 begon hij, zoals hij het zelf noemt, als uit de hand gelopen hobby met filmen. Inmiddels is hij de rijinstructeur van heel Nederland, met samenwerkingen met StukTV, Gio Latooy en optredens bij EditieNL. Maar op dinsdag zit hij gewoon weer naast een leerling uit Veghel.</p>
-          <a href="/sites/weber/over-weber" class="knop knop-blauw mt-2">Lees het verhaal van Weber <svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-pijl"/></svg></a>
-        </div>
-        <div class="splits-beeld beeld-kader" data-reveal="rechts">
-          <img src="/sites/weber/assets/img/media/merlin-lesauto-portret.webp" alt="Merlin Weber bij de geopende deur van de Weber-lesauto met het groene daklicht" loading="lazy">
-          <p class="beeld-bijschrift">Merlin bij de lesauto. Het groene daklicht is al jaren zijn herkenning op straat.</p>
-        </div>
+<!-- reviews -->
+<section class="sectie" id="reviews" aria-label="Reviews van klanten">
+  <div class="wrap">
+    <div class="review-kop" data-rev>
+      <div class="kopblok" style="margin-bottom:0">
+        <span class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg> Wat klanten zeggen</span>
+        <h2>Rechter dan het huis, zegt een klant</h2>
+        <span class="koord" aria-hidden="true"><i data-rev="lijn"></i></span>
       </div>
+      <a class="score" href="https://www.google.com/search?q=webertuinrenovatie#lrd=0x47c6ed6ab8e7ff85:0x4d714c61e92f28ff,1,,," target="_blank" rel="noopener"><b>4,9</b><span><span class="sterren" aria-hidden="true">★★★★★</span><small>op Google</small></span></a>
     </div>
-  </section>
+    <div class="reviews-grid" data-rev data-stagger>
+      <article class="review uitgelicht">
+        <span class="quote" aria-hidden="true">“</span>
+        <span class="tag"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tegel"/></svg> Complete renovatie</span>
+        <p>Grondwerk, keramische tegels en waaltjes gelegd, de trampoline ingegraven, een nieuwe grasmat en bomen verplaatst. Martin is een vakman, komt altijd op tijd en, het belangrijkste: houdt zich aan de afspraken.</p>
+        <div class="wie"><span class="avatar">DL</span><div><b>Dennis de Laat</b><span class="sterren" aria-hidden="true">★★★★★</span></div></div>
+      </article>
+      <article class="review">
+        <span class="tag"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-waterpas"/></svg> Bestrating</span>
+        <p>De tuin is nu rechter dan ons huis. Martin is een vakman die zijn werk verstaat. Volgende keer graag weer!</p>
+        <div class="wie"><span class="avatar">MK</span><div><b>Maarten K.</b><span class="sterren" aria-hidden="true">★★★★★</span></div></div>
+      </article>
+      <article class="review">
+        <span class="tag"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-hand"/></svg> Advies</span>
+        <p>Onze tuin is getransformeerd in een plaatje. Alles is echt top gelegd, hij laat alles netjes achter, en precies naar wens. Martin denkt graag met je mee, geeft professioneel advies en is flexibel. Prijs-kwaliteit echt super!</p>
+        <div class="wie"><span class="avatar">SA</span><div><b>Sarah Shonoda Attia</b><span class="sterren" aria-hidden="true">★★★★★</span></div></div>
+      </article>
+      <article class="review">
+        <span class="tag"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tegel"/></svg> Oprit</span>
+        <p>Martin is een zeer vriendelijke, ervaren stratenmaker. Fijn in de communicatie en hij komt zijn afspraken na. Wij zijn zeer tevreden met de bestrating van de gezamenlijke oprit met onze buren.</p>
+        <div class="wie"><span class="avatar">WT</span><div><b>Winnie van Tiel</b><span class="sterren" aria-hidden="true">★★★★★</span></div></div>
+      </article>
+      <article class="review">
+        <span class="tag"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg> Communicatie</span>
+        <p>Martin heeft fantastisch werk afgeleverd in onze tuin. Vanaf het begin dacht hij fijn met ons mee en de communicatie was altijd eerlijk en duidelijk. De samenwerking verliep ontzettend soepel.</p>
+        <div class="wie"><span class="avatar">AM</span><div><b>Amy Markus</b><span class="sterren" aria-hidden="true">★★★★★</span></div></div>
+      </article>
+      <article class="review">
+        <span class="tag"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-schutting"/></svg> Schutting en kunstgras</span>
+        <p>Nieuwe schuttingen, een poort en kunstgras laten leggen door Weber Tuinrenovatie. Zeer tevreden, echt vakwerk. En hij komt zijn afspraken na.</p>
+        <div class="wie"><span class="avatar">MB</span><div><b>Marja Bruijn</b><span class="sterren" aria-hidden="true">★★★★★</span></div></div>
+      </article>
+      <article class="review">
+        <span class="tag"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-blad"/></svg> Ontwerp</span>
+        <p>Goed meegedacht met het ontwerp van de tuin en opties voorgesteld van de mogelijkheden. Mooi resultaat van terras, gras, grind, speelplaats en borders.</p>
+        <div class="wie"><span class="avatar">TP</span><div><b>Tim Peters</b><span class="sterren" aria-hidden="true">★★★★★</span></div></div>
+      </article>
+      <article class="review">
+        <span class="tag"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tegel"/></svg> Oprit en tuin</span>
+        <p>Martin heeft onze oprit en tuin opnieuw bestraat na een verbouwing. Het ligt er weer keurig bij, hij kon snel aan de slag en werkte netjes volgens afspraak.</p>
+        <div class="wie"><span class="avatar">JB</span><div><b>Josine de Boer</b><span class="sterren" aria-hidden="true">★★★★★</span></div></div>
+      </article>
+    </div>
+    <p style="margin-top:1.8rem" data-rev><a class="knop knop-lijn" href="https://www.google.com/search?q=webertuinrenovatie#lrd=0x47c6ed6ab8e7ff85:0x4d714c61e92f28ff,1,,," target="_blank" rel="noopener">Lees alle reviews op Google <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a></p>
+  </div>
+</section>
 
-  <!-- ======================= ZAKELIJKE DOORVERWIJZING ======================= -->
-  <section class="sectie sectie-ijs" aria-label="Voor merken en organisaties">
-    <div class="wrap">
-      <div class="tarief-blok" style="overflow:visible" data-reveal="zoom">
-        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr)); gap:2rem; padding:clamp(1.8rem,4vw,3rem); align-items:center">
-          <div>
-            <p class="km-paal" data-km="B2B">Voor merken en organisaties</p>
-            <h2 style="font-size:var(--fs-h3); max-width:24ch">Werk je aan verkeersveiligheid of mobiliteit? Merlin werkt mee.</h2>
-            <p style="font-size:0.98rem; margin-top:0.8rem">Meer dan tien miljoen weergaven per maand, veertig jaar vakkennis en een publiek dat hem vertrouwt. StukTV en Gio gingen je voor.</p>
-          </div>
-          <div style="justify-self:start">
-            <a href="/sites/weber/samenwerkingen" class="knop knop-blauw">Bekijk de samenwerkingen <svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-pijl"/></svg></a>
-          </div>
-        </div>
-      </div>
+<!-- werkwijze -->
+<section class="sectie zand" id="werkwijze" aria-label="Zo werkt het">
+  <div class="wrap">
+    <div class="kopblok" data-rev>
+      <span class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-koord"/></svg> Zo werkt het</span>
+      <h2>Van eerste gesprek tot oplevering, langs het koord</h2>
+      <span class="koord" aria-hidden="true"><i data-rev="lijn"></i></span>
     </div>
-  </section>
+    <ol class="stappen" data-rev data-stagger>
+      <li class="stap">
+        <span class="pin" aria-hidden="true">1</span>
+        <h3>Kennismaken in je tuin</h3>
+        <p>Martin komt langs, luistert naar wat je wilt en kijkt wat de grond en de afwatering nodig hebben. Gratis en vrijblijvend.</p>
+      </li>
+      <li class="stap">
+        <span class="pin" aria-hidden="true">2</span>
+        <h3>Ontwerp en offerte</h3>
+        <p>Je kiest materialen met echte stalen in de hand, op wens met een 3D-ontwerp. Daarna een offerte met een geldigheidsdatum, geen verrassingen.</p>
+      </li>
+      <li class="stap">
+        <span class="pin" aria-hidden="true">3</span>
+        <h3>Uitvoering, fundering eerst</h3>
+        <p>Grondwerk en afvoer gaan voor. Dan bestrating, beplanting en voorzieningen. Restmateriaal gaat gescheiden mee met Martin.</p>
+      </li>
+      <li class="stap">
+        <span class="pin" aria-hidden="true">4</span>
+        <h3>Samen opleveren</h3>
+        <p>Je loopt samen door de tuin en tekent ter plaatse voor akkoord. Betaling in drie stappen: 25, 50 en 25 procent.</p>
+        <span class="garantie"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-schild"/></svg> 1 jaar garantie op constructies en verharding, inboetgarantie op beplanting</span>
+      </li>
+    </ol>
+  </div>
+</section>
 
-  <!-- ======================= SLOT CTA ======================= -->
-  <section class="sectie slot-cta" aria-label="Plan een proefles">
-    <svg class="slot-weg" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path d="M700 0 L740 0 L1120 400 L320 400 Z" fill="#04101d"/>
-      <path d="M703 0 L708 0 L420 400 L360 400 Z" fill="#9ac44d" opacity="0.5"/>
-      <path d="M732 0 L737 0 L1080 400 L1020 400 Z" fill="#9ac44d" opacity="0.5"/>
-      <path class="weg-dash" d="M720 0 L720 400" stroke="#eef6fe" stroke-width="5" opacity="0.5"/>
-    </svg>
-    <div class="wrap" style="position:relative; z-index:1">
-      <p class="km-paal" data-km="START" style="justify-content:center" data-reveal>Jouw eerste kilometer</p>
-      <h2 data-reveal>Stap in bij de instructeur die heel Nederland al vertrouwt</h2>
-      <p class="lead" data-reveal>Plan een proefles en ervaar zelf hoe rustig een rijles kan zijn. Je zit naast Merlin of Miranda, rijdt echt en weet daarna precies waar je aan toe bent.</p>
-      <div class="knop-rij" data-reveal>
-        <a href="/sites/weber/contact?type=proefles" class="knop knop-groen">Plan een proefles <svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-pijl"/></svg></a>
-        <a href="tel:0413353991" class="knop knop-omlijnd-licht"><svg aria-hidden="true" style="width:1.1rem;height:1.1rem"><use href="/sites/weber/assets/iconen.svg#i-telefoon"/></svg> 0413 35 39 91</a>
+<!-- slot: offerte -->
+<section class="sectie donker" id="offerte" aria-label="Offerte aanvragen">
+  <div class="wrap slot-grid">
+    <div class="slot-tekst" data-rev>
+      <span class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-offerte"/></svg> Vrijblijvend</span>
+      <h2>Vertel wat je met je tuin wilt</h2>
+      <span class="koord" aria-hidden="true"><i data-rev="lijn"></i></span>
+      <p>In vier korte stappen weet Martin wat je wilt, hoe je tuin eruitziet en wanneer hij kan komen kijken. Zo belt hij je met een voorstel in plaats van met vragen. Liever direct? Bel of app hem.</p>
+      <div class="contactrij">
+        <a href="tel:+31648379670"><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg></span> 06-48379670</a>
+        <a href="https://wa.me/31648379670?text=Hallo%20Martin%2C%20ik%20wil%20graag%20advies%20over%20mijn%20tuin." target="_blank" rel="noopener"><span class="merkteken"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg></span> App Martin via WhatsApp</a>
+        <a href="mailto:info@webertuinrenovatie.nl"><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg></span> info@webertuinrenovatie.nl</a>
+        <a href="https://goo.gl/maps/kBPrGQXDwKLUcTYw5" target="_blank" rel="noopener"><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg></span> Nassaulaan 9, 5251 JA Vlijmen</a>
       </div>
     </div>
-  </section>
+    <div class="formulier slot-start" data-rev="schaal">
+      <span class="eyebrow"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg> Drie minuten werk</span>
+      <h3>Start je aanvraag online</h3>
+      <ol class="slot-stappen">
+        <li><span class="pin">1</span><span>Kies wat er moet gebeuren</span></li>
+        <li><span class="pin">2</span><span>Vertel over je tuin en stuur foto's mee</span></li>
+        <li><span class="pin">3</span><span>Kies wanneer Martin kan komen kijken</span></li>
+        <li><span class="pin">4</span><span>Je gegevens, en je hebt direct een aanvraagnummer</span></li>
+      </ol>
+      <a class="knop knop-vol knop-groot" href="offerte.html">Vraag een offerte aan <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+      <p class="noot">Gratis en vrijblijvend. Martin belt je binnen twee werkdagen met een voorstel voor het bezoek. Aanvraagsysteem powered by Mettafel.</p>
+    </div>
+  </div>
+</section>
 
 </main>
 
-<!-- ======================= FOOTER ======================= -->
-<footer class="site-footer">
+<footer class="voet">
   <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-merk">
-        <a href="/sites/weber/" class="logo-link" aria-label="Verkeersschool Weber">
-          <img src="/sites/weber/assets/beeldmerk.svg" alt="" class="logo-beeld" width="46" height="46">
-          <span class="logo-tekst">
-            <span class="logo-naam" style="color:#fff">WEBER</span>
-            <span class="logo-sub" style="color:var(--groen)">Verkeersschool</span>
-          </span>
-        </a>
-        <p>Veilig op weg, zeker vooruit. Auto- en motorrijles in Veghel en omgeving, en elke woensdag om 17:00 uur een nieuwe video.</p>
-        <div class="footer-socials">
-          <a href="https://www.youtube.com/c/VerkeersschoolWeber" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="/sites/weber/assets/iconen.svg#i-youtube"/></svg></a>
-          <a href="https://www.instagram.com/verkeersschool_weber/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="/sites/weber/assets/iconen.svg#i-instagram"/></svg></a>
-          <a href="https://www.facebook.com/verkeersschoolweber/" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="/sites/weber/assets/iconen.svg#i-facebook"/></svg></a>
-          <a href="https://linktr.ee/verkeersschoolweber" target="_blank" rel="noopener" aria-label="Alle kanalen via Linktree"><svg><use href="/sites/weber/assets/iconen.svg#i-bereik"/></svg></a>
-        </div>
-      </div>
-      <nav aria-label="Opleidingen">
-        <p class="footer-kop">Opleidingen</p>
-        <ul role="list">
-          <li><a href="/sites/weber/autorijlessen">Autorijlessen</a></li>
-          <li><a href="/sites/weber/motorrijlessen">Motorrijlessen</a></li>
-          <li><a href="/sites/weber/theorie">Theorie</a></li>
-          <li><a href="/sites/weber/contact?type=proefles">Proefles plannen</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Meer Weber">
-        <p class="footer-kop">Meer Weber</p>
-        <ul role="list">
-          <li><a href="/sites/weber/videos">Video's</a></li>
-          <li><a href="/sites/weber/over-weber">Over Weber</a></li>
-          <li><a href="/sites/weber/samenwerkingen">Zakelijk samenwerken</a></li>
-          <li><a href="/sites/weber/contact">Contact</a></li>
-        </ul>
-      </nav>
+    <div class="voet-grid">
       <div>
-        <p class="footer-kop">Contact</p>
-        <ul role="list">
-          <li>Leo van der Weijdenstraat 6</li>
-          <li>5461 EH Veghel</li>
-          <li><a href="tel:0413353991">0413 35 39 91</a></li>
-          <li><a href="https://wa.me/31653676026" target="_blank" rel="noopener">WhatsApp: 06 53 67 60 26</a></li>
-          <li><a href="mailto:info@verkeersschoolweber.nl">info@verkeersschoolweber.nl</a></li>
+        <span class="logo"><img src="assets/img/logo-embleem.png" alt="" width="70" height="70"><span>Weber <em>Tuinrenovatie</em></span></span>
+        <p>Hovenier en stratenmaker voor Vlijmen, Den Bosch, Heusden, Waalwijk en omstreken. Tuinrenovatie, bestrating, tuinvoorzieningen en ontwerp uit één hand.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+31648379670"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> 06-48379670</a></li>
+          <li><a href="https://wa.me/31648379670" target="_blank" rel="noopener"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg> WhatsApp</a></li>
+          <li><a href="mailto:info@webertuinrenovatie.nl"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg> info@webertuinrenovatie.nl</a></li>
+          <li><a href="https://goo.gl/maps/kBPrGQXDwKLUcTYw5" target="_blank" rel="noopener"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Nassaulaan 9, 5251 JA Vlijmen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Diensten</h4>
+        <ul>
+          <li><a href="#" data-komt="tuinaanleg">Tuinrenovatie en aanleg</a></li>
+          <li><a href="#" data-komt="bestrating">Bestrating en grondwerk</a></li>
+          <li><a href="#" data-komt="tuinvoorzieningen">Overkappingen en schuttingen</a></li>
+          <li><a href="#" data-komt="tuinontwerp">Tuinontwerp en 3D</a></li>
+          <li><a href="#" data-komt="onderhoud">Tuinonderhoud</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Meer</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/Weber-Tuinrenovatie-525981854589567/" target="_blank" rel="noopener"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-fb"/></svg> Facebook</a></li>
+          <li><a href="https://www.weberwegenbouw.nl" target="_blank" rel="noopener">Weber Wegenbouw</a></li>
+          <li><a href="assets/algemene-voorwaarden.pdf" target="_blank" rel="noopener">Algemene voorwaarden</a></li>
+          <li><a href="#" data-komt="privacy">Privacy</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-onder">
-      <span>© 2026 Verkeersschool Weber · KvK 16039095</span>
-      <span>Werkgebied: Veghel, Uden, Den Bosch, Eindhoven en omgeving</span>
-      <a href="/sites/weber/privacy">Privacyverklaring</a>
+    <div class="voet-onder">
+      <span>© 2026 Weber Tuinrenovatie, Vlijmen</span>
+      <span>VCA-gecertificeerd · Bekend van RTL 4 Woontips</span>
     </div>
   </div>
 </footer>
 
-<a href="https://wa.me/31653676026" class="wa-zweef" target="_blank" rel="noopener" aria-label="Stuur ons een WhatsApp-bericht">
-  <svg aria-hidden="true"><use href="/sites/weber/assets/iconen.svg#i-whatsapp"/></svg>
-</a>
+<div class="wa-widget" data-wa>
+  <div class="wa-kaart" id="wa-kaart" hidden role="dialog" aria-label="WhatsApp met Martin">
+    <div class="wa-kop"><span class="ava"><img src="assets/img/martin-weber-rtl4.webp" alt="" width="800" height="1066"></span><div><b>Martin Weber</b><small>Antwoordt zodra hij uit de tuin is</small></div><button class="wa-sluit" data-wa-sluit aria-label="Sluiten"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-sluit"/></svg></button></div>
+    <div class="wa-body"><div class="bel">Hallo! Vraag over je tuin, een terras of een schutting? Stuur me gerust een bericht, een foto van je tuin erbij helpt.<time>Martin</time></div></div>
+    <div class="wa-voet"><a class="knop knop-wa" href="https://wa.me/31648379670?text=Hallo%20Martin%2C%20ik%20wil%20graag%20advies%20over%20mijn%20tuin." target="_blank" rel="noopener"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg> Chat openen</a></div>
+  </div>
+  <button class="wa-knop" data-wa-knop aria-expanded="false" aria-controls="wa-kaart" aria-label="Chat met Martin via WhatsApp"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg></button>
+</div>
 
-<script src="/sites/weber/js/main.js" defer></script>
+<nav class="actiebalk" data-mobielcta aria-label="Snel contact">
+  <a href="tel:+31648379670"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> Bel</a>
+  <a class="wa" href="https://wa.me/31648379670?text=Hallo%20Martin%2C%20ik%20wil%20graag%20advies%20over%20mijn%20tuin." target="_blank" rel="noopener"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg> WhatsApp</a>
+  <a class="hoofd" href="offerte.html"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-offerte"/></svg> Offerte</a>
+</nav>
+
+<div class="komt-tip" data-komt-tip role="status" aria-live="polite"></div>
+
+<script src="js/motion.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

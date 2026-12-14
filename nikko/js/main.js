@@ -119,7 +119,7 @@
     function open(o) {
       paneel.hidden = !o;
       knop.setAttribute('aria-expanded', String(o));
-      if (o) invoer.focus();
+      if (o) { invoer.focus({ preventScroll: true }); paneel.scrollTop = 0; lijst.scrollTop = lijst.scrollHeight; }
     }
     knop.addEventListener('click', function () { open(paneel.hidden); });
     chat.querySelector('[data-chatsluit]').addEventListener('click', function () { open(false); knop.focus(); });

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offerte aanvragen in 3 minuten | Weber Tuinrenovatie</title>
+<meta name="description" content="Vertel in vier stappen wat je met je tuin wilt, stuur foto's mee en kies wanneer Martin kan komen kijken. Gratis, vrijblijvend en in drie minuten klaar.">
+<link rel="canonical" href="https://www.webertuinrenovatie.nl/offerte.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Offerte aanvragen in 3 minuten | Weber Tuinrenovatie">
+<meta property="og:description" content="Vier stappen, foto's erbij, en Martin komt kijken. Gratis en vrijblijvend.">
+<meta property="og:image" content="https://www.webertuinrenovatie.nl/assets/og.jpg">
+<meta name="theme-color" content="#14211a">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-aanvraag">
+
+<div class="scroll-balk" aria-hidden="true"></div>
+
+<header class="kop" data-balk>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Weber Tuinrenovatie, naar de homepage">
+      <img src="assets/img/logo-embleem.png" alt="" width="70" height="70">
+      <span>Weber <em>Tuinrenovatie</em></span>
+    </a>
+    <nav class="nav" aria-label="Hoofdmenu">
+      <a href="index.html#diensten">Diensten</a>
+      <a href="index.html#projecten">Projecten</a>
+      <a href="index.html#martin">Martin</a>
+      <a href="index.html#reviews">Reviews</a>
+      <a class="knop knop-vol" href="tel:+31648379670"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> 06-48379670</a>
+    </nav>
+    <button class="menuknop" data-menuknop aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-menu"/></svg></button>
+  </div>
+</header>
+
+<div class="mobiel-menu" id="mobiel-menu" data-menu>
+  <div class="bovenrij">
+    <span class="logo"><img src="assets/img/logo-embleem.png" alt="" width="70" height="70"><span>Weber <em>Tuinrenovatie</em></span></span>
+    <button class="sluit" data-menusluit aria-label="Menu sluiten"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-sluit"/></svg></button>
+  </div>
+  <nav aria-label="Mobiel menu">
+    <a href="index.html#diensten">Diensten</a>
+    <a href="index.html#projecten">Projecten</a>
+    <a href="index.html#martin">Martin</a>
+    <a href="index.html#reviews">Reviews</a>
+    <a href="offerte.html">Offerte</a>
+  </nav>
+  <div class="voet">
+    <a class="knop knop-zand" href="tel:+31648379670"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> Bel 06-48379670</a>
+    <a class="knop knop-wa" href="https://wa.me/31648379670?text=Hallo%20Martin%2C%20ik%20wil%20graag%20advies%20over%20mijn%20tuin." target="_blank" rel="noopener"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg> App Martin</a>
+  </div>
+</div>
+
+<main>
+
+<!-- paginakop -->
+<section class="aanvraag-kop" data-hero aria-label="Offerte aanvragen">
+  <img class="aanvraag-kop-beeld" src="assets/img/project-plateau-trap-1600.webp" alt="" width="1600" height="778" fetchpriority="high" data-hero-beeld>
+  <div class="wrap">
+    <span class="eyebrow" data-hero-item><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-koord"/></svg> Gratis en vrijblijvend</span>
+    <h1 data-hero-item>Offerte aanvragen in 3 minuten</h1>
+    <ul class="kop-bullets" data-hero-item>
+      <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span> Foto's van je tuin meesturen</li>
+      <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg></span> Jij kiest wanneer Martin komt kijken</li>
+      <li><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-offerte"/></svg></span> Direct een aanvraagnummer</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sectie aanvraag-sectie" aria-label="Aanvraagformulier">
+  <div class="wrap aanvraag-grid">
+
+    <form class="aanvraag" data-aanvraag action="/sites/weber/api/aanvraag" method="post" enctype="multipart/form-data" novalidate>
+
+      <!-- voortgang langs het koord -->
+      <ol class="voortgang" data-voortgang aria-label="Stappen">
+        <li class="actief" data-stapknop="1"><span class="pin">1</span><span class="naam">Wat</span></li>
+        <li data-stapknop="2"><span class="pin">2</span><span class="naam">Je tuin</span></li>
+        <li data-stapknop="3"><span class="pin">3</span><span class="naam">Planning</span></li>
+        <li data-stapknop="4"><span class="pin">4</span><span class="naam">Gegevens</span></li>
+      </ol>
+
+      <!-- stap 1: wat -->
+      <fieldset class="stapblok actief" data-stap="1">
+        <legend class="sr-only">Stap 1: Wat wil je laten doen?</legend>
+        <div class="stapkop"><span class="stapnr">Stap 1</span><h2>Wat wil je laten doen?</h2><p class="dim">Kies alles wat van toepassing is. Twijfel je, kies dan ruim: Martin denkt mee.</p></div>
+        <div class="keuzes" data-keuzes>
+          <label class="keuze"><input type="checkbox" name="werk" value="Terras of bestrating"><span class="keuze-in"><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tegel"/></svg></span><b>Terras of bestrating</b><small>Tegels, klinkers, paden</small></span></label>
+          <label class="keuze"><input type="checkbox" name="werk" value="Oprit"><span class="keuze-in"><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-waterpas"/></svg></span><b>Oprit</b><small>Nieuw of opnieuw gelegd</small></span></label>
+          <label class="keuze"><input type="checkbox" name="werk" value="Gazon en beplanting"><span class="keuze-in"><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-gras"/></svg></span><b>Gazon en beplanting</b><small>Gras, borders, bomen</small></span></label>
+          <label class="keuze"><input type="checkbox" name="werk" value="Schutting of erfafscheiding"><span class="keuze-in"><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-schutting"/></svg></span><b>Schutting of poort</b><small>Erfafscheiding, hekwerk</small></span></label>
+          <label class="keuze"><input type="checkbox" name="werk" value="Overkapping, blokhut of schuur"><span class="keuze-in"><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pergola"/></svg></span><b>Overkapping of blokhut</b><small>Maatwerk, ook schuren</small></span></label>
+          <label class="keuze"><input type="checkbox" name="werk" value="Tuinontwerp (3D)"><span class="keuze-in"><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-blad"/></svg></span><b>Tuinontwerp</b><small>Ook in 3D</small></span></label>
+          <label class="keuze"><input type="checkbox" name="werk" value="Afwatering en hemelwater"><span class="keuze-in"><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-druppel"/></svg></span><b>Afwatering</b><small>Hemelwater, drainage</small></span></label>
+          <label class="keuze"><input type="checkbox" name="werk" value="Onderhoud"><span class="keuze-in"><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-bezem"/></svg></span><b>Onderhoud</b><small>Eenmalig of vast</small></span></label>
+          <label class="keuze"><input type="checkbox" name="werk" value="Iets anders"><span class="keuze-in"><span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vraag"/></svg></span><b>Iets anders</b><small>Licht het toe in stap 2</small></span></label>
+        </div>
+        <label class="schakel"><input type="checkbox" name="hele_tuin" value="ja"><span class="schakel-knop" aria-hidden="true"></span><span><b>De hele tuin mag op de schop</b><small>Martin kijkt dan ook naar de indeling en de afwatering als geheel.</small></span></label>
+        <p class="fout" data-fout="1" hidden>Kies minstens één onderdeel, dan weet Martin waar hij naar moet kijken.</p>
+      </fieldset>
+
+      <!-- stap 2: je tuin -->
+      <fieldset class="stapblok" data-stap="2">
+        <legend class="sr-only">Stap 2: Vertel iets over je tuin</legend>
+        <div class="stapkop"><span class="stapnr">Stap 2</span><h2>Vertel iets over je tuin</h2><p class="dim">Een schatting is goed genoeg. Foto's zeggen meer dan maten.</p></div>
+
+        <div class="veldgroep">
+          <span class="veldkop"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-liniaal"/></svg> Hoe groot is het stuk waar het om gaat?</span>
+          <div class="maten">
+            <div class="veld"><label for="lengte">Lengte (m)</label><input id="lengte" name="lengte" type="number" inputmode="decimal" min="0" step="0.5" placeholder="12"></div>
+            <span class="maal" aria-hidden="true">×</span>
+            <div class="veld"><label for="breedte">Breedte (m)</label><input id="breedte" name="breedte" type="number" inputmode="decimal" min="0" step="0.5" placeholder="7"></div>
+            <span class="is" aria-hidden="true">=</span>
+            <div class="veld"><label for="m2">Oppervlak (m²)</label><input id="m2" name="m2" type="number" inputmode="numeric" min="0" placeholder="84"></div>
+          </div>
+        </div>
+
+        <div class="veldgroep">
+          <span class="veldkop"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-huis"/></svg> Wat is de situatie nu?</span>
+          <div class="radios">
+            <label class="radio"><input type="radio" name="situatie" value="Bestaande tuin, opnieuw inrichten"><span>Bestaande tuin, opnieuw inrichten</span></label>
+            <label class="radio"><input type="radio" name="situatie" value="Nieuwbouw, kale grond"><span>Nieuwbouw, kale grond</span></label>
+            <label class="radio"><input type="radio" name="situatie" value="Alleen een onderdeel vervangen"><span>Alleen een onderdeel vervangen</span></label>
+          </div>
+        </div>
+
+        <div class="veldgroep">
+          <span class="veldkop"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-kruiwagen"/></svg> Hoe is de tuin bereikbaar?</span>
+          <p class="dim klein">Dit bepaalt of er een minikraan bij kan, en scheelt Martin een belletje.</p>
+          <div class="radios">
+            <label class="radio"><input type="radio" name="bereik" value="Achterom, breed genoeg voor een minikraan"><span>Achterom, breed genoeg voor een minikraan</span></label>
+            <label class="radio"><input type="radio" name="bereik" value="Achterom, alleen met een kruiwagen"><span>Achterom, alleen met een kruiwagen</span></label>
+            <label class="radio"><input type="radio" name="bereik" value="Alleen door het huis"><span>Alleen door het huis</span></label>
+            <label class="radio"><input type="radio" name="bereik" value="Weet ik niet"><span>Weet ik niet</span></label>
+          </div>
+        </div>
+
+        <div class="veldgroep">
+          <span class="veldkop"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg> Foto's van de huidige situatie <small class="dim">(optioneel, maximaal 6)</small></span>
+          <label class="dropzone" data-dropzone>
+            <input type="file" name="fotos" accept="image/*" multiple data-fotos>
+            <span class="drop-in">
+              <span class="merkteken groot"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <b>Sleep foto's hierheen of tik om te kiezen</b>
+              <small>Vanaf je telefoon kun je direct een foto maken. We verkleinen ze voor je, dus ze mogen groot zijn.</small>
+            </span>
+          </label>
+          <ul class="fotolijst" data-fotolijst aria-live="polite"></ul>
+        </div>
+
+        <div class="veld"><label for="toelichting">Wat moet Martin verder weten? <small class="dim">(optioneel)</small></label><textarea id="toelichting" name="toelichting" rows="3" placeholder="Bijvoorbeeld: de tuin ligt op het zuiden, er staat een trampoline die mag blijven, en de schutting rechts is van de buren."></textarea></div>
+      </fieldset>
+
+      <!-- stap 3: planning -->
+      <fieldset class="stapblok" data-stap="3">
+        <legend class="sr-only">Stap 3: Wanneer, en wat mag het kosten?</legend>
+        <div class="stapkop"><span class="stapnr">Stap 3</span><h2>Wanneer, en wat mag het kosten?</h2><p class="dim">Zo kan Martin meteen een passend voorstel doen in plaats van eerst te moeten bellen.</p></div>
+
+        <div class="veldgroep">
+          <span class="veldkop"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Wanneer wil je dat het klaar is?</span>
+          <div class="chips">
+            <label class="chipkeuze"><input type="radio" name="wanneer" value="Zo snel mogelijk"><span>Zo snel mogelijk</span></label>
+            <label class="chipkeuze"><input type="radio" name="wanneer" value="Voor het voorjaar"><span>Voor het voorjaar</span></label>
+            <label class="chipkeuze"><input type="radio" name="wanneer" value="Voor de zomer"><span>Voor de zomer</span></label>
+            <label class="chipkeuze"><input type="radio" name="wanneer" value="Later dit jaar"><span>Later dit jaar</span></label>
+            <label class="chipkeuze"><input type="radio" name="wanneer" value="Geen haast"><span>Geen haast</span></label>
+          </div>
+        </div>
+
+        <div class="veldgroep">
+          <span class="veldkop"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-euro"/></svg> Heb je een budget in gedachten? <small class="dim">(optioneel)</small></span>
+          <p class="dim klein">Geen verplichting. Het helpt Martin om materialen voor te stellen die erbij passen.</p>
+          <div class="chips">
+            <label class="chipkeuze"><input type="radio" name="budget" value="Tot 5.000 euro"><span>Tot € 5.000</span></label>
+            <label class="chipkeuze"><input type="radio" name="budget" value="5.000 tot 10.000 euro"><span>€ 5.000 tot 10.000</span></label>
+            <label class="chipkeuze"><input type="radio" name="budget" value="10.000 tot 20.000 euro"><span>€ 10.000 tot 20.000</span></label>
+            <label class="chipkeuze"><input type="radio" name="budget" value="Meer dan 20.000 euro"><span>Meer dan € 20.000</span></label>
+            <label class="chipkeuze"><input type="radio" name="budget" value="Weet ik nog niet"><span>Weet ik nog niet</span></label>
+          </div>
+        </div>
+
+        <div class="veldgroep">
+          <span class="veldkop"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg> Wanneer kan Martin komen kijken?</span>
+          <p class="dim klein">Kies wat jou uitkomt. Martin belt om een dag en tijd af te spreken.</p>
+          <div class="chips">
+            <label class="chipkeuze"><input type="checkbox" name="bezoek" value="Doordeweeks overdag"><span><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-zon"/></svg> Doordeweeks overdag</span></label>
+            <label class="chipkeuze"><input type="checkbox" name="bezoek" value="Doordeweeks na 17.00"><span><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-maan"/></svg> Doordeweeks na 17.00</span></label>
+            <label class="chipkeuze"><input type="checkbox" name="bezoek" value="Zaterdag"><span><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Zaterdag</span></label>
+            <label class="chipkeuze"><input type="checkbox" name="bezoek" value="Maakt niet uit"><span>Maakt niet uit</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- stap 4: gegevens -->
+      <fieldset class="stapblok" data-stap="4">
+        <legend class="sr-only">Stap 4: Waar mag Martin naartoe?</legend>
+        <div class="stapkop"><span class="stapnr">Stap 4</span><h2>Waar mag Martin naartoe?</h2><p class="dim">Je gegevens gaan alleen naar Weber Tuinrenovatie en worden alleen voor deze aanvraag gebruikt.</p></div>
+        <div class="twee-velden">
+          <div class="veld"><label for="naam">Je naam</label><input id="naam" name="naam" type="text" autocomplete="name" required></div>
+          <div class="veld"><label for="telefoon">Telefoonnummer</label><input id="telefoon" name="telefoon" type="tel" autocomplete="tel" required placeholder="06-12345678"></div>
+        </div>
+        <div class="veld"><label for="email">E-mailadres <small class="dim">(voor de bevestiging en de offerte)</small></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="twee-velden adres">
+          <div class="veld"><label for="straat">Straat en huisnummer</label><input id="straat" name="straat" type="text" autocomplete="street-address" required></div>
+          <div class="veld"><label for="postcode">Postcode</label><input id="postcode" name="postcode" type="text" autocomplete="postal-code" required placeholder="5251 JA"></div>
+          <div class="veld"><label for="plaats">Plaats</label><input id="plaats" name="plaats" type="text" autocomplete="address-level2" required></div>
+        </div>
+        <label class="akkoord"><input type="checkbox" name="akkoord" value="ja" required><span class="vinkvak" aria-hidden="true"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span><span>Weber Tuinrenovatie mag mijn gegevens gebruiken om contact op te nemen over deze aanvraag.</span></label>
+        <p class="fout" data-fout="4" hidden>Vul de velden met een rood randje aan, dan kan Martin je bereiken.</p>
+      </fieldset>
+
+      <!-- navigatie -->
+      <div class="stap-nav">
+        <button class="knop knop-lijn" type="button" data-terug hidden><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-links"/></svg> Vorige</button>
+        <button class="knop knop-vol knop-groot" type="button" data-verder>Volgende stap <svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></button>
+        <button class="knop knop-zand knop-groot" type="submit" data-verstuur hidden><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-offerte"/></svg> Verstuur mijn aanvraag</button>
+      </div>
+      <p class="noot dim">Je hoort van Martin zelf, niet van een callcenter. Aanvraagsysteem powered by Mettafel.</p>
+      <noscript><p class="fout">Zonder JavaScript werkt het stappenformulier niet. Bel of app Martin op <a href="tel:+31648379670">06-48379670</a>, of mail <a href="mailto:info@webertuinrenovatie.nl">info@webertuinrenovatie.nl</a>.</p></noscript>
+    </form>
+
+    <!-- samenvatting: de werkbon -->
+    <aside class="werkbon" data-werkbon aria-label="Samenvatting van je aanvraag">
+      <button class="werkbon-sluit" type="button" data-bon-sluit aria-label="Samenvatting sluiten"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-sluit"/></svg></button>
+      <div class="werkbon-kop">
+        <span class="koord lang" aria-hidden="true"><i></i></span>
+        <span class="eyebrow">Jouw aanvraag</span>
+        <b data-bon-titel>Nog niets gekozen</b>
+      </div>
+      <dl class="werkbon-regels">
+        <div data-bon="werk"><dt>Werk</dt><dd>Kies in stap 1</dd></div>
+        <div data-bon="tuin" hidden><dt>Tuin</dt><dd></dd></div>
+        <div data-bon="fotos" hidden><dt>Foto's</dt><dd></dd></div>
+        <div data-bon="planning" hidden><dt>Planning</dt><dd></dd></div>
+        <div data-bon="bezoek" hidden><dt>Bezoek</dt><dd></dd></div>
+        <div data-bon="adres" hidden><dt>Adres</dt><dd></dd></div>
+      </dl>
+      <div class="werkbon-voet">
+        <span class="merkteken"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span>
+        <span>Na verzenden belt Martin je <b>binnen twee werkdagen</b> met een voorstel voor het bezoek.</span>
+      </div>
+      <div class="werkbon-martin">
+        <img src="assets/img/martin-weber-rtl4.webp" alt="" width="800" height="1066">
+        <span><b>Martin Weber</b><small>komt zelf kijken, gratis</small></span>
+      </div>
+    </aside>
+
+    <!-- bevestiging -->
+    <section class="bevestigd" data-bevestigd hidden aria-live="polite">
+      <span class="merkteken groot"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg></span>
+      <span class="eyebrow">Aanvraag ontvangen</span>
+      <h2>Dank je, <span data-bev-naam>je</span>. Martin gaat ermee aan de slag.</h2>
+      <p class="nummer">Aanvraagnummer <b data-bev-nummer>W-2026-0001</b></p>
+      <ol class="volgende">
+        <li><span class="pin">1</span><div><b>Martin leest je aanvraag en bekijkt je foto's</b><small>Alles wat je invulde staat bij hem op één scherm.</small></div></li>
+        <li><span class="pin">2</span><div><b>Hij belt je binnen twee werkdagen</b><small>Om een moment af te spreken dat jou uitkomt, met je voorkeur als basis.</small></div></li>
+        <li><span class="pin">3</span><div><b>Bezoek, stalen en offerte</b><small>Martin komt kijken, je kiest materialen met echte stalen in de hand, en je krijgt een offerte met geldigheidsdatum.</small></div></li>
+      </ol>
+      <div class="bev-knoppen">
+        <a class="knop knop-wa" data-bev-wa href="https://wa.me/31648379670" target="_blank" rel="noopener"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg> App Martin met je nummer</a>
+        <a class="knop knop-lijn" href="index.html">Terug naar de homepage</a>
+      </div>
+      <p class="noot dim">Bewaar je aanvraagnummer. Noem het als je belt of appt, dan heeft Martin je aanvraag meteen voor zich.</p>
+    </section>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="voet">
+  <div class="wrap">
+    <div class="voet-onder" style="margin-top:0;border-top:0">
+      <span>© 2026 Weber Tuinrenovatie, Vlijmen · <a href="tel:+31648379670">06-48379670</a> · <a href="mailto:info@webertuinrenovatie.nl">info@webertuinrenovatie.nl</a></span>
+      <span>Aanvraagsysteem powered by Mettafel</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="actiebalk aanvraag-balk" data-mobielcta aria-label="Snel contact">
+  <a href="tel:+31648379670"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> Bel</a>
+  <a class="wa" href="https://wa.me/31648379670?text=Hallo%20Martin%2C%20ik%20wil%20graag%20advies%20over%20mijn%20tuin." target="_blank" rel="noopener"><svg class="icoon vol" aria-hidden="true"><use href="assets/iconen.svg#i-wa"/></svg> WhatsApp</a>
+  <button class="hoofd" type="button" data-bon-toon><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg#i-offerte"/></svg> <span data-bon-kort>Samenvatting</span></button>
+</nav>
+
+<script src="js/motion.js" defer></script>
+<script src="js/aanvraag.js" defer></script>
+</body>
+</html>

@@ -9,6 +9,17 @@
   var bySlug = {};
   CAT.forEach(function (p) { bySlug[p.s] = p; });
 
+  /* Zonder backend (statische preview) beantwoordt de server /api niet met JSON.
+     Dan draait de flow als voorbeeld en zegt de bedankpagina dat eerlijk. */
+  function verstuur(url, body) {
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) {
+        var ct = r.headers.get('content-type') || '';
+        if (ct.indexOf('json') === -1) return { ok: true, voorbeeld: true, id: 'VOORBEELD-' + String(Date.now()).slice(-5) };
+        return r.json();
+      })
+      .catch(function () { return { ok: true, voorbeeld: true, id: 'VOORBEELD-' + String(Date.now()).slice(-5) }; });
+  }
   var euro = function (n) { return '€ ' + n.toFixed(2).replace('.', ','); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var ikoon = function (id) { return '<svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#' + id + '"/></svg>'; };
@@ -154,6 +165,18 @@
     /* maatvraag opent de chat */
     var maatChat = product.querySelector('[data-chatopen]');
     if (maatChat) maatChat.addEventListener('click', function () { document.dispatchEvent(new CustomEvent('chat:open', { detail: 'maat' })); });
+  }
+
+  /* ---------- lange productbeschrijving inklappen ---------- */
+  var beschr = document.querySelector('[data-beschrijving]');
+  if (beschr && beschr.scrollHeight > 680) {
+    beschr.classList.add('ingeklapt');
+    var lv = document.createElement('button');
+    lv.type = 'button'; lv.className = 'knop knop-inkt knop-klein lees-verder'; lv.textContent = 'Lees de volledige omschrijving';
+    beschr.after(lv);
+    lv.addEventListener('click', function () { beschr.classList.remove('ingeklapt'); lv.remove(); });
+    var leesMeer = document.querySelector('.product-lead a');
+    if (leesMeer) leesMeer.addEventListener('click', function () { beschr.classList.remove('ingeklapt'); lv.remove(); });
   }
 
   /* ---------- bestsellers/aanbiedingen-tabs op home ---------- */
@@ -303,11 +326,10 @@
       var knop = afrekenen.querySelector('[data-bestelknop]');
       knop.disabled = true; knop.textContent = 'Een moment...';
       try { localStorage.setItem('nikko_klant', JSON.stringify({ voornaam: gegevens.voornaam, achternaam: gegevens.achternaam, email: gegevens.email, telefoon: gegevens.telefoon, straat: gegevens.straat, huisnummer: gegevens.huisnummer, postcode: gegevens.postcode, plaats: gegevens.plaats })); } catch (e) {}
-      fetch('/api/bestelling', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-        .then(function (r) { return r.json(); })
+      verstuur('api/bestelling', body)
         .then(function (j) {
           if (!j.ok) throw new Error(j.fout || 'Er ging iets mis.');
-          try { sessionStorage.setItem('nikko_laatste', JSON.stringify({ id: j.id, naam: gegevens.voornaam, email: gegevens.email, bezorging: gegevens.bezorging, betaal: gegevens.betaalmethode })); } catch (e) {}
+          try { sessionStorage.setItem('nikko_laatste', JSON.stringify({ voorbeeld: !!j.voorbeeld, id: j.id, naam: gegevens.voornaam, email: gegevens.email, bezorging: gegevens.bezorging, betaal: gegevens.betaalmethode })); } catch (e) {}
           bewaarMand([]);
           location.href = 'bedankt.html';
         })
@@ -329,6 +351,7 @@
         var n = document.querySelector('[data-naam]'); if (n && l.naam) n.textContent = l.naam;
         var em = document.querySelector('[data-email]'); if (em && l.email) em.textContent = l.email;
         var sv = document.querySelector('[data-stap-verzend]'); if (sv && l.bezorging === 'afhalen') sv.textContent = 'Je bestelling staat klaar in de winkel aan de Geldropseweg 61. We laten je weten wanneer je hem kunt ophalen.';
+        if (l.voorbeeld) { var vb = document.createElement('p'); vb.className = 'melding-fout'; vb.textContent = 'Dit is een voorbeeldomgeving: deze bestelling is niet echt verstuurd.'; bedankt.closest('.bedankt').insertBefore(vb, bedankt.parentElement.nextSibling); }
         var sb = document.querySelector('[data-stap-betaal]'); if (sb && l.betaal === 'winkel') sb.textContent = 'Je betaalt bij het afhalen in de winkel, contant of met pin.';
       } else { bedankt.textContent = 'volgt per e-mail'; }
     } catch (e) {}
@@ -353,10 +376,10 @@
       if (!body.bericht) body.bericht = '(geen toelichting)';
       var knop = f.querySelector('button[type="submit"]');
       var oudeTekst = knop.innerHTML; knop.disabled = true; knop.textContent = 'Versturen...';
-      fetch(sel === '[data-zakelijk]' ? '/api/aanvraag' : '/api/bericht', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-        .then(function (r) { return r.json(); })
+      verstuur(sel === '[data-zakelijk]' ? 'api/aanvraag' : 'api/bericht', body)
         .then(function (j) {
           if (!j.ok) throw new Error(j.fout || 'mislukt');
+          if (j.voorbeeld) { f.innerHTML = '<div class="bedankt" style="padding:1rem 0;justify-items:start;text-align:left"><h2 style="font-size:1.6rem">Dit is een voorbeeldomgeving</h2><p>Je bericht is hier niet echt verstuurd. Mail ons op info@nikko.nl of bel 040 211 1222.</p></div>'; return; }
           f.innerHTML = '<div class="bedankt" style="padding:1rem 0;justify-items:start;text-align:left"><span class="vinkje">' + ikoon('i-vink') + '</span><h2 style="font-size:1.6rem">Ontvangen, bedankt!</h2><p>Je hoort ' + (sel === '[data-zakelijk]' ? 'binnen twee werkdagen' : 'op werkdagen binnen een dag') + ' van ons op ' + esc(body.email) + '. Dringend? Bel 040 211 1222.</p></div>';
         })
         .catch(function (err) {
