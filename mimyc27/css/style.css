@@ -1837,3 +1837,5 @@ html.js:not(.klaar) .kamp:not(.in) .k-licht { opacity: .12; }
   .voet-onder > span:first-child { flex: 1 0 100%; font-size: .92rem; order: 3; padding-top: .2rem; }
 }
 @media (max-width: 350px) { .voet .voet-onder .naar-boven { display: none; } }
+/* districtsnamen met titel (Deacon, Deaconess, Elder): rollen blijven op één lijn */
+@media (min-width: 761px) { .leider-district strong { font-size: clamp(.95rem, 1.26vw, 1.1rem); display: flex; align-items: center; justify-content: center; min-height: 2.5em; } }
