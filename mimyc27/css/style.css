@@ -1783,3 +1783,32 @@ html.js:not(.klaar) .kamp:not(.in) .k-licht { opacity: .12; }
 .prijzen .sectie-kop .dim { text-wrap: balance; }
 @media (max-width: 350px) { .plek strong { font-size: .95rem; } .plek span { font-size: .8rem; letter-spacing: -.01em; } }
 @media (max-width: 820px) { .ticket-weet { grid-template-columns: minmax(0, 1fr); width: min(100%, 460px); } }
+
+/* ==========================================================================
+   Ronde 15 (16 december 2026): elke foto in een lijst met verlooprand, zoals
+   de kaarten bij Why MIM: gloeiende rand, smalle donkere rug, dan de foto.
+   Achtergrondfoto's over de volle breedte (hero, paginakoppen) blijven vrij.
+   ========================================================================== */
+:root { --lijst-verloop: linear-gradient(155deg, #FFE8C5 0%, #FFC46B 14%, #FF9308 34%, #7A1E02 58%, #FF6A13 82%, #FFC46B 100%); --rug: clamp(5px, .6vw, 8px); }
+.bento figure, .stroken .strook figure, .ouders .sectie-kop .ouders-foto {
+  border: 2px solid transparent; padding: var(--rug); border-radius: 26px; overflow: visible;
+  background: linear-gradient(#1F0703, #1F0703) padding-box, var(--lijst-verloop) border-box;
+  box-shadow: 0 26px 50px -34px rgba(0, 0, 0, .85), 0 0 36px -12px rgba(255, 106, 19, .55); transition: box-shadow .35s var(--vlot);
+}
+/* het licht op de rand loopt door het mozaïek heen, niet op elke foto hetzelfde */
+.bento figure:nth-child(even) { --lijst-verloop: linear-gradient(205deg, #FFE8C5 0%, #FFC46B 14%, #FF9308 34%, #7A1E02 58%, #FF6A13 82%, #FFC46B 100%); }
+.bento img, .bento figure::after, .stroken .foto-knop, .ouders .sectie-kop .ouders-foto img { border-radius: calc(26px - var(--rug) - 2px); }
+.bento figure::after { inset: var(--rug); }
+.bento figcaption { left: calc(var(--rug) + .75rem); bottom: calc(var(--rug) + .75rem); }
+.stroken .foto-knop { overflow: hidden; }
+.stroken .strook { padding-block: 1.3rem; margin-block: -1.3rem; }
+.ouders .sectie-kop .ouders-foto::after { display: none; }
+.bento figure:hover img { transform: none; filter: saturate(1.1) brightness(1.05); }
+@media (hover: hover) { .bento figure:hover, .stroken .strook figure:hover { box-shadow: 0 26px 50px -34px rgba(0, 0, 0, .85), 0 0 46px -6px rgba(255, 147, 8, .75); } }
+/* leiders: dezelfde rand om de boog, achter het portret langs */
+.loop-vlak { border: 2.5px solid transparent; background: radial-gradient(62% 52% at 50% 34%, #FFB84D 0%, #FF8A12 24%, #D94E08 52%, #7A1E02 80%, #4A1002 100%) padding-box, var(--lijst-verloop) border-box; }
+.leider-district .loop-vlak { background: radial-gradient(66% 50% at 50% 34%, #F08A1E 0%, #C24A0A 38%, #6B1A03 74%, #3B0B00 100%) padding-box, var(--lijst-verloop) border-box; }
+/* vergrote foto */
+.lightbox img { border: 3px solid transparent; background: var(--lijst-verloop) border-box; box-shadow: 0 0 70px -14px rgba(255, 106, 19, .7); }
+@media (max-width: 680px) { .bento figure, .stroken .strook figure, .ouders .sectie-kop .ouders-foto { border-radius: 20px; } .bento img, .bento figure::after, .stroken .foto-knop, .ouders .sectie-kop .ouders-foto img { border-radius: 13px; } }
+.stroken .strook { padding-inline: max(1.25rem, calc((100vw - 1240px) / 2)); scroll-padding-inline: max(1.25rem, calc((100vw - 1240px) / 2)); }
