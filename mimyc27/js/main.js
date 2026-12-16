@@ -481,7 +481,7 @@
   /* ---------- MIMYC'27: jaartal in de voet ---------- */
   document.querySelectorAll('[data-jaar]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- MIMYC'27: taalkeuze onthouden en voorstellen ---------- */
+  /* ---------- MIMYC'27: taalkeuze onthouden ---------- */
   (function () {
     var taal = html.lang === 'nl' ? 'nl' : 'en';
     var bewaard = null;
@@ -489,17 +489,10 @@
     document.querySelectorAll('[data-taal]').forEach(function (a) {
       a.addEventListener('click', function () { try { localStorage.setItem('mim-taal', a.dataset.taal); } catch (e) {} });
     });
-    var balk = document.querySelector('[data-taalbalk]');
-    if (!balk) return;
-    var sluit = balk.querySelector('[data-taalbalk-sluit]');
-    if (sluit) sluit.addEventListener('click', function () { balk.hidden = true; try { localStorage.setItem('mim-taal', taal); } catch (e) {} });
-    if (bewaard && bewaard !== taal) {
-      var link = balk.querySelector('a[data-taal]');
-      if (link && !/[?&]taal=/.test(location.search)) { location.replace(link.getAttribute('href') + location.hash); return; }
-    }
-    if (!bewaard) {
-      var browser = (navigator.language || '').slice(0, 2).toLowerCase();
-      if ((browser === 'nl' || browser === 'en') && browser !== taal) balk.hidden = false;
+    /* Engels is de standaard. Alleen wie zelf NL koos, komt de volgende keer direct op de Nederlandse pagina. */
+    if (taal === 'en' && bewaard === 'nl') {
+      var link = document.querySelector('a[data-taal="nl"]');
+      if (link) location.replace(link.getAttribute('href') + location.search + location.hash);
     }
   })();
 

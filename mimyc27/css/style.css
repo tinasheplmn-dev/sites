@@ -984,7 +984,7 @@ dl.pas dt { color: var(--dim-op-donker); } dl.pas dd { font-weight: 600; }
 /* ==========================================================================
    Ronde 4: nieuwe onderdelen (video, flares, agenda-chip, lopende band,
    uitklap, dagritme, ouders, locatie, testimonials, team, lightbox,
-   carrouselpuntjes, taalbalk, honeypot, naar-boven, compacte mobiele hero)
+   carrouselpuntjes, honeypot, naar-boven, compacte mobiele hero)
    ========================================================================== */
 .honing { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
 .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 35%; opacity: 0; transition: opacity 1.2s ease; }
@@ -1071,9 +1071,6 @@ dl.pas dt { color: var(--dim-op-donker); } dl.pas dd { font-weight: 600; }
 .swipe-hint .icoon { animation: swipe 1.6s ease-in-out infinite; }
 @keyframes swipe { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
 
-.taalbalk { background: var(--inkt-3); border-bottom: 1px solid var(--lijn); }
-.taalbalk .wrap { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; padding-block: .6rem; }
-.taalbalk span { flex: 1; min-width: 200px; }
 .naar-boven { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; color: var(--papier); }
 .naar-boven .icoon.omhoog { transform: rotate(180deg); color: var(--merk); }
 .alleen-smal { display: none; }
@@ -1812,3 +1809,31 @@ html.js:not(.klaar) .kamp:not(.in) .k-licht { opacity: .12; }
 .lightbox img { border: 3px solid transparent; background: var(--lijst-verloop) border-box; box-shadow: 0 0 70px -14px rgba(255, 106, 19, .7); }
 @media (max-width: 680px) { .bento figure, .stroken .strook figure, .ouders .sectie-kop .ouders-foto { border-radius: 20px; } .bento img, .bento figure::after, .stroken .foto-knop, .ouders .sectie-kop .ouders-foto img { border-radius: 13px; } }
 .stroken .strook { padding-inline: max(1.25rem, calc((100vw - 1240px) / 2)); scroll-padding-inline: max(1.25rem, calc((100vw - 1240px) / 2)); }
+
+/* ==========================================================================
+   Ronde 16 (16 december 2026): taalschakelaar in de kop op mobiel (geen
+   melding meer) en een compacte voet op mobiel.
+   ========================================================================== */
+.kop-smal { display: none; align-items: center; gap: .7rem; }
+.voet-smal { display: none; }
+.voet .socials a { justify-content: center; }
+@media (max-width: 860px) { .kop-smal { display: flex; } }
+.mobiel-menu { padding-top: calc(var(--kop-hoogte) + 44px + 1rem); }
+.kop-smal .taal a { min-width: 42px; padding: 0 .7rem; }
+@media (max-width: 700px) {
+  .voet { padding: 1.8rem 0 1rem; }
+  .voet-raster { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .voet-raster h2, .voet-merk p, .voet-breed { display: none; }
+  .voet-smal { display: list-item; list-style: none; }
+  .voet-merk { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .voet-merk .woordmerk { height: 34px; }
+  .voet-merk .socials { margin: 0; }
+  .voet-menu ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.2rem; padding-block: .5rem; border-block: 1px solid var(--lijn-op-donker); }
+  .voet-menu a:not(.knop) { font-weight: 600; white-space: nowrap; }
+  .voet-raster > div:not(.voet-menu):not(.voet-merk) + div:not(.voet-menu) { margin-top: -1rem; }
+  .voet .voet-onder .naar-boven { width: 40px; height: 40px; min-height: 40px; padding: 0; justify-content: center; border-radius: 50%; border: 1px solid var(--lijn-op-donker); }
+  .voet-onder .naar-boven span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .voet-onder { flex-wrap: wrap; margin-top: .7rem; padding-top: .6rem; gap: 0 1.2rem; align-items: center; }
+  .voet-onder > span:first-child { flex: 1 0 100%; font-size: .92rem; order: 3; padding-top: .2rem; }
+}
+@media (max-width: 350px) { .voet .voet-onder .naar-boven { display: none; } }
