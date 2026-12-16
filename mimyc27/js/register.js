@@ -15,7 +15,7 @@
       hersteld: 'We restored what you filled in earlier on this device.',
       ticket: 'Ticket', type: 'Registering as', naam: 'Name', email: 'Email', telefoon: 'Mobile', land: 'Country', kerk: 'District / assembly',
       leeftijd: 'Age', volwassen: '18 or older', minder: 'Under 18', voogd: 'Parent or guardian', wachtlijst: 'Waitlist',
-      cop: 'COP attendee', guest: 'Guest or non-member', pas: 'Full camp pass, EUR 140', ja: 'Yes',
+      cop: 'COP attendee', guest: 'Guest or non-member', pas: 'MIMYC\'27 ticket', ja: 'Yes',
       wa: 'Hi! I registered for MIMYC\'27 (Maximum Impact Makers Youth Camp, 14-17 July 2027). As my parent/guardian, can you confirm permission through this secure link? ',
       ics: 'Maximum Impact Makers Youth Camp 2027', gekopieerd: 'Copied', kopieer: 'Copy link',
     },
@@ -27,7 +27,7 @@
       hersteld: 'We hebben teruggezet wat je eerder op dit apparaat invulde.',
       ticket: 'Ticket', type: 'Ik schrijf me in als', naam: 'Naam', email: 'E-mail', telefoon: 'Mobiel', land: 'Land', kerk: 'District / gemeente',
       leeftijd: 'Leeftijd', volwassen: '18 of ouder', minder: 'Onder de 18', voogd: 'Ouder of voogd', wachtlijst: 'Wachtlijst',
-      cop: 'COP-lid', guest: 'Gast of niet-lid', pas: 'Volledig kamppas, EUR 140', ja: 'Ja',
+      cop: 'COP-lid', guest: 'Gast of niet-lid', pas: 'MIMYC\'27-ticket', ja: 'Ja',
       wa: 'Hoi! Ik heb me ingeschreven voor MIMYC\'27 (Maximum Impact Makers Youth Camp, 14-17 juli 2027). Kun jij als mijn ouder/voogd de toestemming bevestigen via deze beveiligde link? ',
       ics: 'Maximum Impact Makers Youth Camp 2027', gekopieerd: 'Gekopieerd', kopieer: 'Kopieer link',
     },
@@ -84,6 +84,12 @@
     var kH = document.querySelector('.pagina-kop h1'), kP = document.querySelector('.pagina-kop h1 + p');
     if (kH) kH.textContent = lang === 'nl' ? 'Schrijf je in voor MIMYC\'27' : 'Register for MIMYC\'27';
     if (kP) kP.textContent = lang === 'nl' ? 'Voorbeeld van de open stand. Bezoekers zien dit pas als de inschrijving opengaat.' : 'Preview of the open state. Visitors only see this once registration opens.';
+  }
+  /* de inschrijving opent vanzelf op het moment uit meta mim-opens */
+  var om = document.querySelector('meta[name="mim-opens"]');
+  if (!preview && om && chiptaKaart && Date.now() >= new Date(om.content).getTime()) {
+    document.querySelectorAll('[data-reg-soon], [data-reg-closed]').forEach(function (el) { el.hidden = true; });
+    chiptaKaart.hidden = false;
   }
   /* Ticket Tailor-widget: het script wordt pas geladen als de shopkaart zichtbaar is (geen inline script, past in de CSP). */
   var ttBox = document.querySelector('[data-tt-widget]');

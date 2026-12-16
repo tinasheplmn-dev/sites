@@ -392,25 +392,18 @@
      ?preview=open zet de testmodus aan voor deze browsersessie: alle inschrijfknoppen gaan naar de boekingskaart
      en tonen de tekst van de open stand. ?preview=off zet hem uit. Het publiek ziet dit niet. */
   (function () {
-    var pv = new URLSearchParams(location.search).get('preview');
-    var geldig = function (v) { return v === 'open' || /^[a-f0-9]{32}$/.test(v || ''); };
-    var modus = geldig(pv) ? pv : '';
-    try {
-      if (geldig(pv)) sessionStorage.setItem('mim-preview', pv);
-      if (pv === 'off') sessionStorage.removeItem('mim-preview');
-      modus = sessionStorage.getItem('mim-preview') || '';
-    } catch (e) {}
-    if (!geldig(modus)) return;
     var meta = document.querySelector('meta[name="mim-labels"]');
     var L = meta ? meta.content.split('|') : [];
-    html.classList.add('preview-modus');
-    document.querySelectorAll('a[href*="register.html"]').forEach(function (a) {
-      var href = a.getAttribute('href').split('#')[0].split('?')[0];
-      a.setAttribute('href', href + '?preview=' + modus + '#booking');
-    });
-    if (L.length === 6) {
-      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      var n, lijst = [];
+    /* zet knoppen, labels en ticketkaart op de open stand */
+    function zetOpen(linkVan) {
+      document.querySelectorAll('a[href*="register.html"]').forEach(function (a) {
+        if (!a.hasAttribute('hreflang')) a.setAttribute('href', linkVan(a.getAttribute('href').split('#')[0].split('?')[0]));
+      });
+      document.querySelectorAll('[data-voor-open]').forEach(function (el) { el.hidden = true; });
+      document.querySelectorAll('[data-na-open]').forEach(function (el) { el.hidden = false; });
+      document.querySelectorAll('.status-stip.soon').forEach(function (el) { el.classList.remove('soon'); el.classList.add('open'); });
+      if (L.length !== 6) return;
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, lijst = [];
       while ((n = w.nextNode())) lijst.push(n);
       lijst.forEach(function (t) {
         var v = t.nodeValue;
@@ -419,6 +412,27 @@
         else if (v.trim() === L[1]) t.nodeValue = v.replace(L[1], L[3]);
       });
     }
+    var pv = new URLSearchParams(location.search).get('preview');
+    var geldig = function (v) { return v === 'open' || /^[a-f0-9]{32}$/.test(v || ''); };
+    var modus = geldig(pv) ? pv : '';
+    try {
+      if (geldig(pv)) sessionStorage.setItem('mim-preview', pv);
+      if (pv === 'off') sessionStorage.removeItem('mim-preview');
+      modus = sessionStorage.getItem('mim-preview') || '';
+    } catch (e) {}
+    if (!geldig(modus)) {
+      /* De inschrijving opent vanzelf op het moment uit meta mim-opens. Staat de pagina dan al open, dan ververst hij een keer. */
+      var om = document.querySelector('meta[name="mim-opens"]');
+      var opent = om ? new Date(om.content).getTime() : NaN;
+      if (isNaN(opent)) return;
+      if (Date.now() >= opent) zetOpen(function (h) { return h; });
+      else {
+        var klok = setInterval(function () { if (Date.now() >= opent) { clearInterval(klok); location.reload(); } }, 1000);
+      }
+      return;
+    }
+    html.classList.add('preview-modus');
+    zetOpen(function (h) { return h + '?preview=' + modus + '#booking'; });
     var balk = document.createElement('div');
     balk.className = 'preview-balk';
     balk.innerHTML = '<span>' + (html.lang === 'nl' ? 'Testmodus: zo ziet de site eruit als de inschrijving open is. Bezoekers zien dit niet.' : 'Test mode: this is how the site looks when registration is open. Visitors do not see this.') + '</span><a href="?preview=off">' + (html.lang === 'nl' ? 'Testmodus uit' : 'Leave test mode') + '</a>';

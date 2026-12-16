@@ -1593,3 +1593,98 @@ main > .sectie.ouders { background: radial-gradient(55% 65% at 100% 0%, rgba(255
 }
 @media (hover: none) { .pas3:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .pas3-early .pas3-top, .pas3-early .pas3-top::before, .pas3-early .pas3-status::before { animation: none; } }
+
+/* ==========================================================================
+   Ronde 13 (16 december 2026): leiders in de MIM-boog, één vak met wat elk
+   ticket bevat, en de stand "opent zondag 20 december".
+   ========================================================================== */
+[data-voor-open][hidden], [data-na-open][hidden] { display: none !important; }
+
+/* --- leiders: de boog uit het MIM-teken als nis, het portret komt erbovenuit --- */
+main > .sectie.leiders { overflow: hidden; isolation: isolate; background:
+  radial-gradient(70% 46% at 50% 0%, rgba(255, 106, 19, .34), transparent 72%),
+  linear-gradient(180deg, #2E0902 0%, #1A0503 46%, #160605 100%); }
+.leiders-licht { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url('../assets/mim-patroon.svg') 50% 0 / 92px auto repeat; opacity: .05;
+  -webkit-mask-image: radial-gradient(75% 60% at 50% 22%, #000, transparent); mask-image: radial-gradient(75% 60% at 50% 22%, #000, transparent); }
+.leiders .sectie-kop { margin-bottom: clamp(1.6rem, 3vw, 2.4rem); }
+.leiders .sectie-kop .eyebrow { justify-content: center; }
+.leiders .sectie-kop .dim { text-wrap: balance; }
+.leiders-label { display: flex; align-items: center; gap: 1.2rem; font-size: clamp(1.1rem, 1.6vw, 1.35rem); letter-spacing: -.02em; color: var(--creme); white-space: nowrap; }
+.leiders-label::before, .leiders-label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 147, 8, .7)); }
+.leiders-label::after { transform: scaleX(-1); }
+.leiders-rij { display: grid; gap: clamp(1rem, 2.2vw, 2rem); }
+.leiders-landelijk { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: clamp(.8rem, 1.6vw, 1.4rem) 0 clamp(3rem, 5vw, 4.6rem); }
+.leiders-district { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.9rem, 1.6vw, 1.5rem); margin-top: clamp(.8rem, 1.6vw, 1.4rem); }
+.leider { margin: 0; min-width: 0; display: flex; flex-direction: column; }
+
+.loop { --top: 13%; --bodem: 30px; position: relative; aspect-ratio: 1060 / 1160; overflow: hidden; border-radius: 0 0 var(--bodem) var(--bodem); isolation: isolate; }
+.leider-district .loop { --top: 17%; --bodem: 22px; aspect-ratio: 800 / 1000; }
+.loop-vlak { position: absolute; inset: var(--top) 0 0; z-index: -1; overflow: hidden; border-radius: 999px 999px var(--bodem) var(--bodem);
+  background: radial-gradient(62% 52% at 50% 34%, #FFB84D 0%, #FF8A12 24%, #D94E08 52%, #7A1E02 80%, #4A1002 100%); }
+.leider-district .loop-vlak { background: radial-gradient(66% 50% at 50% 34%, #F08A1E 0%, #C24A0A 38%, #6B1A03 74%, #3B0B00 100%); }
+/* bogen in de boog: het MIM-teken dat naar buiten groeit */
+.loop-vlak::before { content: ""; position: absolute; inset: 9% 9% -20%; border-radius: 999px 999px 0 0; border: 1.5px solid rgba(255, 232, 197, .38); box-shadow: 0 0 0 clamp(14px, 2vw, 26px) rgba(255, 232, 197, .06); }
+.loop-vlak::after { content: ""; position: absolute; inset: 0; background: url('../assets/mim-patroon.svg') 50% 0 / 58px auto repeat; opacity: .09; mix-blend-mode: screen; }
+.loop img { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; transition: transform .7s var(--vlot); }
+/* rand en zachte overgang naar het donker, ook over het portret heen */
+.loop-rand { position: absolute; inset: var(--top) 0 0; border-radius: 999px 999px var(--bodem) var(--bodem); pointer-events: none; background: linear-gradient(180deg, transparent 62%, rgba(26, 5, 3, .82) 100%); box-shadow: inset 0 -2px 0 rgba(255, 147, 8, .85); }
+
+.leider figcaption { display: grid; gap: .4rem; justify-items: center; text-align: center; padding-top: 1.1rem; }
+.leider strong { font-family: var(--display); font-weight: 700; letter-spacing: -.025em; line-height: 1.18; color: var(--papier); font-size: clamp(1.15rem, 1.75vw, 1.5rem); text-wrap: balance; }
+.leider-district strong { font-size: clamp(1rem, 1.35vw, 1.16rem); }
+.leider-rol { color: var(--merk-diep); font-weight: 600; font-size: 1.02rem; line-height: 1.35; }
+.leider-district .leider-rol { color: var(--dim); font-size: .95rem; font-weight: 500; }
+/* districtslabel ligt op de onderrand van de boog */
+.leider-district figcaption { position: relative; z-index: 1; padding-top: 0; margin-top: -1.05rem; }
+.leider-plek { display: inline-flex; flex-direction: row; align-items: center; gap: .35rem; min-height: 2.1rem; padding: .3rem .85rem .3rem .65rem; border-radius: 999px; background: var(--creme); color: var(--wijn); font-family: var(--display); font-weight: 700; font-size: .92rem; letter-spacing: -.01em; white-space: nowrap; margin-bottom: .3rem; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .8); }
+.leider-plek .icoon { width: 1rem; height: 1rem; color: #C24A0A; }
+@media (hover: hover) { .leider:hover .loop img { transform: scale(1.035); } }
+
+@media (max-width: 1020px) {
+  .leiders-district { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 2rem; }
+  .leiders-district > * { grid-column: span 2; }
+  .leiders-district > :nth-child(4) { grid-column: 2 / span 2; }
+}
+@media (max-width: 760px) {
+  .leiders-landelijk { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; width: min(100%, 420px); margin-inline: auto; }
+  .leiders-district { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem .9rem; }
+  .leiders-district > :nth-child(n) { grid-column: span 2; }
+  .leiders-district > :nth-child(5) { grid-column: 2 / span 2; }
+  .leiders-label { gap: .8rem; }
+  .leider-plek { font-size: .86rem; }
+}
+@media (prefers-reduced-motion: reduce) { .loop img { transition: none; } }
+
+/* --- tickets: compacter zonder herhaalde lijst, en één gedeeld vak --- */
+.pas3-medaille .icoon { width: 1.8rem; height: 1.8rem; }
+.pas3-late .pas3-perk li:last-child, .pas3-regular .pas3-perk li:last-child { color: var(--creme); font-weight: 700; }
+.samen { position: relative; overflow: hidden; margin-top: clamp(1.2rem, 2vw, 1.7rem); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: 1.2rem clamp(1.6rem, 4vw, 3.6rem); align-items: center; padding: clamp(1.4rem, 2.8vw, 2.3rem) clamp(1.3rem, 3vw, 2.6rem); border-radius: 24px; background: var(--creme); color: var(--wijn); }
+.samen::after { content: ""; position: absolute; inset: 0; background: url('../assets/mim-patroon.svg') 0 0 / 64px auto repeat; filter: invert(1); opacity: .035; pointer-events: none; }
+.samen > * { position: relative; z-index: 1; }
+.samen .eyebrow { color: #B23C05; margin-bottom: .5rem; }
+.samen h3 { color: var(--wijn); font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
+.samen-lijst { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem 1.6rem; }
+.samen-lijst li { display: flex; align-items: center; gap: .75rem; font-weight: 600; font-size: clamp(.95rem, 1.15vw, 1.04rem); line-height: 1.3; color: #4A1607; }
+.samen-lijst .icoon { flex: 0 0 auto; width: 2.3rem; height: 2.3rem; padding: .55rem; border-radius: 50%; background: var(--wijn); color: #FFC46B; }
+.samen-niet { grid-column: 1 / -1; max-width: none; display: flex; align-items: center; gap: .65rem; padding-top: 1.1rem; border-top: 1.5px dashed rgba(59, 11, 0, .25); font-weight: 600; color: #5E2A17; }
+.samen-niet .icoon { width: 1.25rem; height: 1.25rem; flex: 0 0 auto; }
+@media (max-width: 1020px) { .samen { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .samen-lijst { grid-template-columns: minmax(0, 1fr); } }
+
+/* --- inschrijfpagina: opent zondag --- */
+.opent-kaart .countdown { margin: .4rem 0 .6rem; }
+.opent-kaart .klaar-kop { margin-top: 1.4rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 232, 197, .16); font-size: 1.2rem; }
+.klaar-lijst { display: grid; gap: .75rem; }
+.klaar-lijst li { display: flex; align-items: center; gap: .75rem; color: var(--dim); }
+.klaar-lijst .icoon { flex: 0 0 auto; width: 1.3rem; height: 1.3rem; color: var(--merk); }
+.pas-prijzen { display: grid; }
+.pas-prijzen li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-top: 1px solid rgba(255, 232, 197, .14); }
+.pas-prijzen li:first-child { border-top: 0; padding-top: 0; }
+.pas-prijzen strong { display: block; font-family: var(--display); color: var(--papier); }
+.pas-prijzen small { display: block; color: var(--dim); font-size: .92rem; }
+.pas-prijzen b { font-family: var(--display); font-weight: 800; font-size: 1.35rem; letter-spacing: -.03em; color: var(--merk); white-space: nowrap; }
+.pas:has(.pas-prijzen)::before, .pas:has(.pas-prijzen)::after { display: none; }
+@media (min-width: 900px) { .hero .eyebrow { white-space: nowrap; } }
+.pas3-perk { min-height: 110px; }
+@media (max-width: 680px) { .tier-onder .type small { letter-spacing: 0; white-space: nowrap; } }
