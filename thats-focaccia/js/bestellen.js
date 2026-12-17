@@ -177,7 +177,7 @@
   });
 
   /* ---------- tijden binnen de echte openingstijden ---------- */
-  /* wo t/m zo, 10:00-15:30; laatste afhaalmoment 15:15, kwartierstappen */
+  /* wo t/m zo, 10:30-15:30; laatste afhaalmoment 15:15, kwartierstappen */
   function open(dag) { return dag === 0 || (dag >= 3 && dag <= 6); }
   function tijden() {
     var nu = new Date();
@@ -185,7 +185,7 @@
     var dag = new Date(nu);
     for (var d = 0; d < 8 && lijst.length === 0; d++) {
       if (open(dag.getDay())) {
-        var van = new Date(dag); van.setHours(10, 0, 0, 0);
+        var van = new Date(dag); van.setHours(10, 30, 0, 0);
         var tot = new Date(dag); tot.setHours(15, 15, 0, 0);
         var vroegst = new Date(Math.max(van.getTime(), nu.getTime() + 20 * 60000));
         vroegst.setMinutes(Math.ceil(vroegst.getMinutes() / 15) * 15, 0, 0);

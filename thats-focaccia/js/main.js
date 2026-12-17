@@ -5,7 +5,7 @@
   'use strict';
   var EN = document.documentElement.lang === 'en';
 
-  /* ---------- openingstijden: wo t/m zo 10:00-15:30 ---------- */
+  /* ---------- openingstijden: wo t/m zo 10:30-15:30 ---------- */
   function openDag(d) { return d === 0 || (d >= 3 && d <= 6); }
   var DAGEN = EN
     ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -15,18 +15,18 @@
     var nu = new Date();
     var d = nu.getDay();
     var minuten = nu.getHours() * 60 + nu.getMinutes();
-    var van = 10 * 60, tot = 15 * 60 + 30;
+    var van = 10 * 60 + 30, tot = 15 * 60 + 30;
     if (openDag(d) && minuten >= van && minuten < tot) {
       return { open: true, tekst: EN ? 'Open now, until 15:30' : 'Nu geopend, tot 15.30 uur' };
     }
     if (openDag(d) && minuten < van) {
-      return { open: false, tekst: EN ? 'Opens today at 10:00' : 'Vandaag open vanaf 10.00 uur' };
+      return { open: false, tekst: EN ? 'Opens today at 10:30' : 'Vandaag open vanaf 10.30 uur' };
     }
     for (var i = 1; i <= 7; i++) {
       var v = (d + i) % 7;
       if (openDag(v)) {
         var wanneer = i === 1 ? (EN ? 'tomorrow' : 'morgen') : DAGEN[v];
-        return { open: false, tekst: EN ? ('Closed, open again ' + wanneer + ' 10:00') : ('Nu gesloten, ' + wanneer + ' weer open om 10.00 uur') };
+        return { open: false, tekst: EN ? ('Closed, open again ' + wanneer + ' 10:30') : ('Nu gesloten, ' + wanneer + ' weer open om 10.30 uur') };
       }
     }
     return null;

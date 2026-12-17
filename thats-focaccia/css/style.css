@@ -31,8 +31,9 @@
   --inkt: #33150F;            /* warm donkerbruin (van hun #341210) */
   --tekst: #33150F;
   --merk: #C3191F;            /* hun logorood: display-accenten, grote koppen */
-  --merk-diep: #9E1118;       /* premiumrood voor vlakken en topbalk (14:1 met crème) */
+  --merk-diep: #B9161C;       /* hun eigen rood voor vlakken en topbalk, net donker genoeg voor crème tekst */
   --cta: #A31217;             /* knoppenrood: haalt 7:1+ met crème knoptekst */
+  --geel: #FBB517;            /* hun gele vlak: catering */
   --tweede: #F2A93B;          /* logogeel: sterren, sticker-accenten, kleine hoogtepunten */
   --dim: #634233;             /* zachte tekst op licht, 7:1+ ook op papier-2 */
   --dim-op-donker: #FBF1E1;   /* zachte tekst op rood/donkerbruin, 7:1+ */
@@ -1040,3 +1041,14 @@ html.js:not(.klaar) .route:not(.in)::before { transform: scaleY(0); }
   .hero-slogan { font-size: .78rem; letter-spacing: .12em; }
   .topbalk-score { min-height: 44px; padding-block: 0; }
 }
+
+/* ---------- gele cateringband, zoals op hun eigen site ---------- */
+.sectie.geel { background: var(--geel); color: var(--inkt); position: relative; overflow: hidden; }
+.geel-raster { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; position: relative; z-index: 1; }
+.sectie.geel h2 { color: var(--merk); font-size: clamp(2.1rem, 4.6vw, 3.7rem); line-height: 1.05; }
+.sectie.geel h2 { margin-bottom: .5em; }
+.sectie.geel p { max-width: 34rem; font-weight: 600; }
+.sectie.geel .mamma { font-family: var(--display); color: var(--papier); font-size: clamp(2.6rem, 6vw, 5rem); line-height: .98; text-align: center; max-width: none; rotate: -4deg; text-shadow: 0 5px 0 var(--merk), 0 10px 26px rgba(51, 21, 15, .25); }
+.sectie.geel .mamma small { display: block; font-size: .36em; color: var(--inkt); text-shadow: none; margin-bottom: .5em; }
+.sectie.geel .knop-vol { background: var(--merk); color: var(--papier); }
+@media (max-width: 860px) { .geel-raster { grid-template-columns: 1fr; } }
