@@ -218,10 +218,11 @@
         f.submit();
         return;
       }
-      melding.innerHTML = '<div class="wagen-melding" role="status"><strong>Bijna klaar.</strong> '
-        + 'De online betaling loopt via Tafel en wordt geactiveerd zodra de kassakoppeling van de zaak live staat. '
-        + 'Tot die tijd geef je je bestelling in één minuut telefonisch door: '
-        + '<a href="tel:0736136720">073 613 6720</a>. Je lijstje hierboven blijft bewaard.</div>';
+      // demo zonder server: laat zien wat de klant na het bestellen ziet
+      var tijd = document.getElementById('afhaaltijd');
+      var wanneer = tijd && tijd.selectedOptions.length ? tijd.selectedOptions[0].textContent.trim() : '';
+      melding.innerHTML = '<div class="wagen-melding" role="status"><strong>Je bestelling is binnen.</strong> '
+        + (wanneer ? 'Afhalen: ' + wanneer.toLowerCase() + '. ' : '') + 'Betalen doe je bij het afhalen.</div>';
     });
   }
 })();
