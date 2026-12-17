@@ -381,3 +381,15 @@
   });
   document.querySelectorAll('[data-jaar]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
+
+/* ---------- Agenda: wat geweest is verbergen (home en agendapagina) ---------- */
+(function () {
+  'use strict';
+  var nu = new Date();
+  var vandaag = nu.getFullYear() + '-' + ('0' + (nu.getMonth() + 1)).slice(-2) + '-' + ('0' + nu.getDate()).slice(-2);
+  document.querySelectorAll('.agendapunt, .kaartjesrol li').forEach(function (punt) {
+    var tijd = punt.querySelector('time[datetime]');
+    var laatste = punt.getAttribute('data-tot') || (tijd && tijd.getAttribute('datetime'));
+    if (laatste && laatste < vandaag) punt.hidden = true;
+  });
+})();

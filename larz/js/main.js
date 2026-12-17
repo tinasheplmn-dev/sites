@@ -81,6 +81,7 @@
     var stad = eerstvolgende.dataset.stad || '';
     var is = eerstvolgende.classList.contains('vandaag');
     chip.textContent = (is ? 'Vandaag: ' : 'Binnenkort: ') + kort + (stad ? ', ' + stad : '');
+    chip.parentElement.hidden = false;   /* staat verborgen in de HTML tot er een event komt */
   }
 
   /* ---------- Rooster: vandaag uitlichten ---------- */
