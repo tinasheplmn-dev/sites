@@ -352,8 +352,8 @@
     document.body.appendChild(overlay);
     Widget(overlay);
 
-    /* de zwevende knop, behalve op de bestelpagina: daar zweeft het mandje al */
-    if (!document.querySelector('[data-mandje-zwever]')) {
+    /* de zwevende knop */
+    {
       var zwever = document.createElement('button');
       zwever.type = 'button';
       zwever.className = 'knop knop-vol reserveer-zwever';

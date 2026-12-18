@@ -76,6 +76,39 @@
     bewaar(); teken(); meld(T.toegevoegd(ITEMS[id].naam));
   }
 
+  /* Sleutels voor bestel-plus.js: een mandregel heet "id|keuze+keuze" (zonder keuzes "id|").
+     voeg(sleutel, delta, { prijsExtra, labels }) telt op of af; een gerecht met verplichte
+     keuzes zonder gekozen opties opent eerst het eigen keuzeblad hieronder. */
+  function basis(k) { return String(k).split('|')[0]; }
+  function sleutelMet(id, opties) { return id + '|' + [].concat(opties || []).filter(Boolean).join('+'); }
+  function regelVan(k) {
+    k = String(k).indexOf('|') === -1 ? k + '|' : String(k);
+    return mand.filter(function (x) { return x.sleutel === k; })[0];
+  }
+  function optiesVan(k) {
+    var r = regelVan(k);
+    if (r) return r.keuzes.join(', ');
+    return (String(k).split('|')[1] || '').split('+').filter(Boolean).join(', ');
+  }
+  function mandMap() { var m = {}; mand.forEach(function (r) { m[r.sleutel] = r.aantal; }); return m; }
+  function voeg(sleutel, delta, extra) {
+    var id = basis(sleutel);
+    if (!ITEMS[id]) return;
+    delta = delta || 1;
+    var r = regelVan(sleutel);
+    if (!r) {
+      if (delta < 0) return;
+      var labels = extra && extra.labels ? [].concat(extra.labels) : (String(sleutel).split('|')[1] || '').split('+').filter(Boolean);
+      if (!labels.length && ITEMS[id].opties && ITEMS[id].opties.length) return vraagKeuzes(id, document.querySelector('[data-voeg="' + id + '"]'));
+      r = { sleutel: sleutelMet(id, labels), id: id, aantal: 0, keuzes: labels, meer: (extra && extra.prijsExtra) || 0 };
+      mand.push(r);
+    }
+    r.aantal = Math.max(0, Math.min(MAX, r.aantal + delta));
+    if (!r.aantal) mand.splice(mand.indexOf(r), 1);
+    bewaar(); teken();
+    if (delta > 0) meld(T.toegevoegd(ITEMS[id].naam));
+  }
+
   /* ---------- the drawer, injected once ---------- */
   var lade = document.createElement('div');
   lade.className = 'lade-vlies';
@@ -98,7 +131,7 @@
     '      <label><input type="radio" name="wijze" value="bezorgen"><span>' + ikoon('scooter') + T.bezorgen + '</span></label>' +
     '    </fieldset>' : '') +
     '    <p class="lade-noot" data-wijze-noot>' + esc(Z.afhaalNoot || '') + '</p>' +
-    '    <label class="veld">' + T.tijd + '<select name="tijd" data-tijd></select></label>' +
+    '    <div class="veld"><span id="lade-tijd-label" data-tijd-label>' + T.tijd + '</span><select name="tijd" data-tijd aria-labelledby="lade-tijd-label"></select></div>' +
     '    <label class="veld">' + T.naam + '<input name="naam" autocomplete="name" required><span class="fout" data-fout="naam" hidden></span></label>' +
     '    <label class="veld">' + T.tel + '<input name="telefoon" type="tel" autocomplete="tel" inputmode="tel" required><span class="fout" data-fout="telefoon" hidden></span></label>' +
     (BEZORGEN ?
@@ -235,6 +268,7 @@
     document.querySelectorAll('[data-mand-totaal]').forEach(function (el) { el.textContent = t; });
     document.querySelectorAll('[data-mand-n-tekst]').forEach(function (el) { el.textContent = n; });
     document.documentElement.classList.toggle('heeft-mand', !!n);
+    document.dispatchEvent(new CustomEvent('bestel:mand', { detail: { mand: mandMap() } }));
   }
   regelsEl.addEventListener('click', function (e) {
     var p = e.target.closest('[data-plus]'), m = e.target.closest('[data-min]');
@@ -315,25 +349,31 @@
   var cats = [].slice.call(document.querySelectorAll('[data-kaart-cat]'));
   var zoek = document.querySelector('[data-kaart-zoek]');
   var zoekLeeg = document.querySelector('[data-zoek-leeg]');
-  if (zoek) {
-    zoek.addEventListener('input', function () {
-      var q = zoek.value.trim().toLowerCase();
-      var treffers = 0;
-      cats.forEach(function (cat) {
-        var inCat = 0;
-        cat.querySelectorAll('[data-zoektekst]').forEach(function (r) {
-          var raak = !q || r.getAttribute('data-zoektekst').indexOf(q) !== -1;
-          r.hidden = !raak;
-          if (raak) inCat++;
-        });
-        cat.hidden = !!q && !inCat;
-        if (q && inCat && cat.tagName === 'DETAILS') cat.open = true;
-        treffers += inCat;
+  /* filteren: de zoekbalk plus een optioneel extra filter (window.BestelPlus.filter,
+     de dieetchips); geeft het aantal treffers terug */
+  function filter() {
+    var q = zoek ? zoek.value.trim().toLowerCase() : '';
+    var plus = window.BestelPlus;
+    var extra = plus && plus.filter ? plus.filter : null;
+    var actief = !!q || !!extra;
+    var treffers = 0;
+    cats.forEach(function (cat) {
+      var inCat = 0;
+      cat.querySelectorAll('[data-zoektekst]').forEach(function (r) {
+        var raak = (!q || r.getAttribute('data-zoektekst').indexOf(q) !== -1) && (!extra || extra(r, cat));
+        r.hidden = !raak;
+        if (raak) inCat++;
       });
-      if (!q) cats.forEach(function (d, i) { if (d.tagName === 'DETAILS') d.open = i === 0; });
-      if (zoekLeeg) zoekLeeg.hidden = !q || treffers > 0;
+      cat.hidden = actief && !inCat;
+      if (actief && inCat && cat.tagName === 'DETAILS') cat.open = true;
+      treffers += inCat;
     });
+    if (!actief) cats.forEach(function (d, i) { if (d.tagName === 'DETAILS') d.open = i === 0; });
+    if (zoekLeeg) zoekLeeg.hidden = !q || treffers > 0 || !!extra;
+    document.dispatchEvent(new CustomEvent('bestel:gefilterd', { detail: { treffers: treffers, zoek: q } }));
+    return treffers;
   }
+  if (zoek) zoek.addEventListener('input', filter);
   document.querySelectorAll('[data-chip]').forEach(function (chip) {
     chip.addEventListener('click', function (e) {
       var doel = document.getElementById(chip.getAttribute('data-chip'));
@@ -350,7 +390,9 @@
   function slots() {
     var nu = new Date(), lijst = [];
     var bereid = (Z.bereidtijd || 20) * 60000;
-    for (var d = 0; d < 7 && lijst.length < 60; d++) {
+    /* met bestel-plus.js: zoveel open dagen als er dagchips zijn; zonder blijft het zoals het was */
+    var DAGEN = (window.BestelPlus && window.BestelPlus.dagen) || 0, gevonden = 0;
+    for (var d = 0; d < 7 && (DAGEN ? gevonden < DAGEN : lijst.length < 60); d++) {
       var dag = new Date(nu); dag.setDate(nu.getDate() + d); dag.setHours(0, 0, 0, 0);
       var u = Z.uren ? Z.uren(dag.getDay()) : null;
       if (!u) continue;
@@ -359,21 +401,25 @@
       if (tot <= nu) continue;
       var start = new Date(Math.max(van.getTime() + bereid, nu.getTime() + bereid));
       start.setMinutes(Math.ceil(start.getMinutes() / 15) * 15, 0, 0);
-      if (d === 0 && nu >= van && nu < tot) lijst.push({ w: 'asap', t: T.zsm + ' (about ' + (Z.bereidtijd || 20) + ' min)' });
+      if (d === 0 && nu >= van && nu < tot) lijst.push({ w: 'asap', t: T.zsm + ' (about ' + (Z.bereidtijd || 20) + ' min)', dag: isoDag(dag), tijd: '' });
+      var voor = lijst.length;
       var label = d === 0 ? T.vandaag : d === 1 ? T.morgen : dag.toLocaleDateString('en-GB', { weekday: 'long' });
       for (var s = start; s <= tot; s = new Date(s.getTime() + 15 * 60000)) {
         var hh = String(s.getHours()).padStart(2, '0') + ':' + String(s.getMinutes()).padStart(2, '0');
-        lijst.push({ w: s.toISOString(), t: label + ' ' + hh });
+        lijst.push({ w: s.toISOString(), t: label + ' ' + hh, dag: isoDag(dag), tijd: hh });
       }
-      if (lijst.length > 8 && d >= 1) break;
+      if (lijst.length > voor) gevonden++;
+      if (!DAGEN && lijst.length > 8 && d >= 1) break;
     }
     return lijst;
   }
   var tijdSel = form.querySelector('[data-tijd]');
   function vulTijden() {
     var l = slots();
-    tijdSel.innerHTML = l.length ? l.map(function (o) { return '<option value="' + esc(o.w) + '">' + esc(o.t) + '</option>'; }).join('') : '<option value="">' + T.geenTijd + '</option>';
+    tijdSel.innerHTML = l.length ? l.map(function (o) { return '<option value="' + esc(o.w) + '" data-dag="' + (o.dag || '') + '" data-tijd="' + (o.tijd || '') + '">' + esc(o.t) + '</option>'; }).join('') : '<option value="">' + T.geenTijd + '</option>';
+    document.dispatchEvent(new CustomEvent('bestel:tijden', { detail: { select: tijdSel } }));
   }
+  function isoDag(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 
   /* ---------- collection or delivery ---------- */
   function wijze() { var el = form.querySelector('input[name="wijze"]:checked'); return el ? el.value : 'afhalen'; }
@@ -461,6 +507,11 @@
       var n = stuks(), t = gbp(totaal());
       lade.querySelector('[data-bevestig-nummer]').textContent = 'Order ' + j.id;
       lade.querySelector('[data-bevestig-tekst]').textContent = (bez ? Z.bevestigBezorgen : Z.bevestigAfhalen)(naam.split(' ')[0], n, t, tijdTekst.toLowerCase());
+      var gekozen = tijdSel.selectedOptions[0];
+      var geplaatst = { id: j.id, naam: naam, wijze: body.wijze, totaal: body.totaal,
+        regels: mand.map(function (r) { return { id: r.id, naam: ITEMS[r.id].naam, aantal: r.aantal, prijs: regelPrijs(r), opties: r.keuzes.join(', ') }; }),
+        tijdWaarde: tijdSel.value, tijdTekst: tijdTekst, dag: gekozen.getAttribute('data-dag') || '', tijd: gekozen.getAttribute('data-tijd') || '',
+        moment: tijdSel.value === 'asap' ? '' : tijdSel.value };
       bewaarBlok('laatste', mand);
       var klaarPlek = lade.querySelector('[data-account-klaar]');
       if (profiel()) {
@@ -477,6 +528,7 @@
       mand = []; bewaar(); teken(); toonAccount();
       toonStap('klaar');
       form.reset();
+      document.dispatchEvent(new CustomEvent('bestel:geplaatst', { detail: geplaatst }));
     } catch (err) {
       fout('algemeen', T.verstuurFout(err.message));
     }
@@ -486,4 +538,12 @@
   toonAccount();
   teken();
   window.MettafelBestellen = { open: openLade };
+
+  /* kleine API voor bestel-plus.js (aanbevelingen, tijdkiezer, bon, filters) */
+  window.Bestellen = {
+    items: ITEMS, kaart: KAART, euro: gbp, en: true,
+    mand: mandMap, basis: basis, opties: optiesVan, sleutelMet: sleutelMet,
+    voeg: voeg, filter: filter, toonMand: teken, open: openLade,
+  };
+  document.dispatchEvent(new CustomEvent('bestel:klaar'));
 })();

@@ -18,6 +18,7 @@
 <link rel="preload" as="image" href="assets/img/hero.webp" imagesrcset="assets/img/hero-m.webp 900w, assets/img/hero.webp 2200w" imagesizes="100vw">
 <link rel="stylesheet" href="css/motion.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/bestel-plus.css">
 <script>if (!/[?&]foto=1/.test(location.search)) document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -53,6 +54,10 @@
   <symbol id="i-scooter" viewBox="0 0 24 24"><circle cx="6" cy="17.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.6 17.5h6.8l1.4-6.5h-3.3M16.8 11L15 5.5h-2.5M3.5 13.5h6l1.3 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-pijl" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-munt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M14.6 8.6c-.6-.8-1.4-1.1-2.4-1.1-1.6 0-2.6 1-2.6 2.6v6.3M8.2 12.4h4.6M8.2 16.4h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <!-- Bestel-plus (js/bestel-plus.js): close, tick, calendar -->
+  <symbol id="i-kruis" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-vink" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24"><rect x="3.8" y="5.2" width="16.4" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M3.8 10h16.4M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
 </svg>
 
 <a class="skip" href="#menu">Skip to the menu</a>
@@ -439,7 +444,7 @@
         <h2 id="zo-kop" class="sectie-kop" data-rev>Three taps to dinner</h2>
         <ol class="stappen" data-stagger data-rev>
           <li><span class="stap-nr">1</span><div><h3>Pick your plates</h3><p>Tap + on anything you fancy. Choose your side for grill mains.</p></div></li>
-          <li><span class="stap-nr">2</span><div><h3>Collection or delivery</h3><p>Pick a time that suits you, within today's opening hours.</p></div></li>
+          <li><span class="stap-nr">2</span><div><h3>Collection or delivery</h3><p>Pick a time slot and see how busy the kitchen is, then follow your order live until it's ready.</p></div></li>
           <li><span class="stap-nr">3</span><div><h3>Pay when it's in your hands</h3><p>At the counter or at the door. No card online, no app fees.</p></div></li>
         </ol>
         <div class="zo-knoppen" data-rev>
@@ -529,6 +534,7 @@
 <script src="js/demo-api.js"></script>
 <script src="js/menu-data.js"></script>
 <script src="js/order.js"></script>
+<script src="js/bestel-plus.js" defer></script>
 <script src="js/motion.js"></script>
 <script src="js/main.js"></script>
 </body>

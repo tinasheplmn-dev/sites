@@ -34,6 +34,7 @@
     accountKlaarNoot: 'Save your details and this order on this device, and next time it is one tap.',
     accountKlaarKnop: 'Create an account for next time',
     accountKlaarGelukt: 'Saved! Next time your details and "order again" will be ready for you.',
+    minder: function (n) { return 'One ' + n + ' less'; }, meer: function (n) { return 'One more ' + n; },
   } : {
     leeg: 'Nog leeg. Kies iets lekkers van de kaart hiernaast.',
     naamFout: 'Vul je naam in, dan weten we voor wie de bestelling is.',
@@ -57,6 +58,7 @@
     accountKlaarNoot: 'Bewaar je gegevens en deze bestelling op dit toestel, dan is het de volgende keer één tik.',
     accountKlaarKnop: 'Maak een account voor de volgende keer',
     accountKlaarGelukt: 'Opgeslagen! De volgende keer staan je gegevens en "bestel opnieuw" voor je klaar.',
+    minder: function (n) { return 'Eén ' + n + ' minder'; }, meer: function (n) { return 'Nog een ' + n; },
   };
 
   var KAART = window.KAART || [];
@@ -75,20 +77,30 @@
     try { return JSON.parse(localStorage.getItem(sleutel) || 'null'); } catch (e) { return null; }
   }
 
-  /* mandsleutel = item-id, of item-id::variant (pastakeuze) */
-  function kaalId(sleutel) { return sleutel.split('::')[0]; }
-  function variant(sleutel) { return sleutel.split('::')[1] || ''; }
-  function itemVan(sleutel) { return ITEMS[kaalId(sleutel)]; }
-  function naamVan(sleutel) {
-    var i = itemVan(sleutel);
-    var v = variant(sleutel);
-    return v ? i.naam + ' (' + v.toLowerCase() + ')' : i.naam;
+  /* Mandsleutel: het item-id, of "id|<opties>" bij een keuze (pasta, tafelwater);
+     met een meerprijs komt die er als derde deel bij ("id|opties|1.5"). Zo wordt hetzelfde
+     gerecht met een andere keuze een eigen regel. Oude sleutels "id::Penne" worden omgezet. */
+  function basis(k) { return String(k).split('|')[0].split('::')[0]; }
+  function optiesVan(k) {
+    k = String(k);
+    if (k.indexOf('::') !== -1 && k.indexOf('|') === -1) return k.split('::')[1] || '';
+    var d = k.split('|')[1]; try { return d ? decodeURIComponent(d) : ''; } catch (e) { return ''; }
   }
+  function extraVan(k) { return parseFloat(String(k).split('|')[2]) || 0; }
+  function sleutelMet(id, opties, extra) {
+    if (extra > 0) return id + '|' + encodeURIComponent(opties || '') + '|' + extra;
+    return opties ? id + '|' + encodeURIComponent(opties) : id;
+  }
+  function nieuweSleutel(k) { return String(k).indexOf('::') !== -1 ? sleutelMet(basis(k), optiesVan(k)) : k; }
+  var kaalId = basis;
+  function itemVan(sleutel) { return ITEMS[basis(sleutel)]; }
+  function prijsVan(k) { return Math.round((itemVan(k).prijs + extraVan(k)) * 100) / 100; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var mand = {};
   var bewaard = leesBlok('stefanos-mand') || {};
   Object.keys(bewaard).forEach(function (sleutel) {
-    if (itemVan(sleutel) && bewaard[sleutel] > 0) mand[sleutel] = Math.min(20, bewaard[sleutel] | 0);
+    if (itemVan(sleutel) && bewaard[sleutel] > 0) mand[nieuweSleutel(sleutel)] = Math.min(20, bewaard[sleutel] | 0);
   });
 
   var stapKiezen = document.getElementById('mandje-stap-kiezen');
@@ -120,7 +132,7 @@
   var wijze = 'afhalen';
 
   function totaal() {
-    return Object.keys(mand).reduce(function (som, sleutel) { return som + itemVan(sleutel).prijs * mand[sleutel]; }, 0);
+    return Object.keys(mand).reduce(function (som, sleutel) { return som + prijsVan(sleutel) * mand[sleutel]; }, 0);
   }
   function aantalStuks() {
     return Object.keys(mand).reduce(function (som, sleutel) { return som + mand[sleutel]; }, 0);
@@ -148,8 +160,13 @@
       regelsEl.innerHTML = '<p class="mandje-leeg">' + T.leeg + '</p>';
     } else {
       regelsEl.innerHTML = sleutels.map(function (sleutel) {
-        var i = itemVan(sleutel);
-        return '<div class="mandje-regel"><span class="n">' + mand[sleutel] + '× ' + naamVan(sleutel) + '</span><span>' + euro(i.prijs * mand[sleutel]) + '</span></div>';
+        var opt = optiesVan(sleutel);
+        var optHtml = opt ? ' <span class="mandje-opties">· ' + esc(opt.toLowerCase()) + '</span>' : '';
+        var nm = esc(itemVan(sleutel).naam);
+        return '<div class="mandje-regel" data-mand-sleutel="' + esc(sleutel) + '"><span class="n">' + mand[sleutel] + '× ' + nm + optHtml + '</span>' +
+          '<span class="mandje-regel-rechts"><span class="mandje-prijs">' + euro(prijsVan(sleutel) * mand[sleutel]) + '</span>' +
+          '<span class="mandje-tel"><button type="button" class="mandje-telknop" data-mand-min aria-label="' + T.minder(nm) + '">−</button>' +
+          '<button type="button" class="mandje-telknop" data-mand-plus aria-label="' + T.meer(nm) + '">+</button></span></span></div>';
       }).join('');
     }
     var t = euro(totaal());
@@ -160,31 +177,58 @@
       zwever.hidden = leeg || !stapAfronden.hidden || !stapKlaar.hidden;
       zweverTekst.textContent = T.bekijk(aantalStuks(), t);
     }
+    document.dispatchEvent(new CustomEvent('bestel:mand', { detail: { mand: mand } }));
   }
+
+  /* voeg een regel toe (sleutel = id, id|opties of id|opties|meerprijs); gebruikt door de
+     plusknoppen, de telknopjes in het mandje, het keuzeblad en de suggesties in bestel-plus.js */
+  function voeg(sleutel, n, meta) {
+    if (!itemVan(sleutel)) return;
+    sleutel = nieuweSleutel(sleutel);
+    if (meta && (meta.labels || meta.prijsExtra)) sleutel = sleutelMet(basis(sleutel), meta.labels || optiesVan(sleutel), meta.prijsExtra || extraVan(sleutel));
+    mand[sleutel] = Math.max(0, Math.min(20, (mand[sleutel] || 0) + (n || 1)));
+    if (!mand[sleutel]) delete mand[sleutel];
+    var regel = document.querySelector('.bestel-regel[data-item="' + basis(sleutel) + '"]');
+    if (regel) toonRegel(regel);
+    toonMand(); bewaar();
+    if (zwever && !zwever.hidden && n !== -1) { zwever.classList.remove('puls'); void zwever.offsetWidth; zwever.classList.add('puls'); }
+  }
+
+  regelsEl.addEventListener('click', function (e) {
+    var k = e.target.closest('[data-mand-min], [data-mand-plus]');
+    if (!k) return;
+    var plus = k.hasAttribute('data-mand-plus');
+    var sleutel = k.closest('[data-mand-sleutel]').getAttribute('data-mand-sleutel');
+    voeg(sleutel, plus ? 1 : -1);
+    var terug = regelsEl.querySelector('[data-mand-sleutel="' + sleutel.replace(/"/g, '\\"') + '"] [' + (plus ? 'data-mand-plus' : 'data-mand-min') + ']');
+    if (terug) terug.focus();
+  });
 
   document.querySelectorAll('.bestel-regel').forEach(function (regel) {
     var id = regel.getAttribute('data-item');
     if (!ITEMS[id]) return;
     var keuzeEl = regel.querySelector('[data-keuze]');
     regel.querySelector('[data-plus]').addEventListener('click', function () {
-      var sleutel = keuzeEl ? id + '::' + keuzeEl.value : id;
-      mand[sleutel] = Math.min(20, (mand[sleutel] || 0) + 1);
-      toonRegel(regel); toonMand(); bewaar();
       var k = this;
-      k.classList.remove('pop'); void k.offsetWidth; k.classList.add('pop');
-      if (zwever && !zwever.hidden) { zwever.classList.remove('puls'); void zwever.offsetWidth; zwever.classList.add('puls'); }
+      function erbij(opties, extra) {
+        voeg(sleutelMet(id, opties, extra), 1);
+        k.classList.remove('pop'); void k.offsetWidth; k.classList.add('pop');
+      }
+      /* de pastakeuze staat al op de regel zelf (select); andere keuzes openen het keuzeblad uit bestel-plus.js */
+      if (keuzeEl) return erbij(keuzeEl.value);
+      var plus = window.BestelPlus;
+      if (plus && plus.heeftOpties && plus.heeftOpties(regel)) plus.kies(regel, erbij, k);
+      else erbij('');
     });
     regel.querySelector('[data-min]').addEventListener('click', function () {
       /* haal eerst de gekozen variant weg, anders de laatst aanwezige */
-      var sleutel = keuzeEl ? id + '::' + keuzeEl.value : id;
+      var sleutel = keuzeEl ? sleutelMet(id, keuzeEl.value) : id;
       if (!mand[sleutel]) {
         var kandidaten = Object.keys(mand).filter(function (s) { return kaalId(s) === id; });
         if (!kandidaten.length) return;
         sleutel = kandidaten[kandidaten.length - 1];
       }
-      mand[sleutel] -= 1;
-      if (!mand[sleutel]) delete mand[sleutel];
-      toonRegel(regel); toonMand(); bewaar();
+      voeg(sleutel, -1);
     });
     toonRegel(regel);
   });
@@ -192,25 +236,31 @@
   /* ---------- zoeken en categoriechips ---------- */
   var zoek = document.querySelector('[data-bestel-zoek]');
   var zoekLeeg = document.querySelector('[data-zoek-leeg]');
-  if (zoek) {
-    zoek.addEventListener('input', function () {
-      var q = zoek.value.trim().toLowerCase();
-      var treffers = 0;
-      cats.forEach(function (cat) {
-        var inCat = 0;
-        cat.querySelectorAll('.bestel-regel').forEach(function (r) {
-          var raak = !q || (r.getAttribute('data-zoektekst') || '').indexOf(q) !== -1;
-          r.hidden = !raak;
-          if (raak) inCat++;
-        });
-        cat.hidden = !!q && !inCat;
-        if (q && inCat) cat.open = true;
-        treffers += inCat;
+  /* filteren: de zoekbalk plus een optioneel extra filter (window.BestelPlus.filter,
+     de filterchips); geeft het aantal treffers terug */
+  function filter() {
+    var q = zoek ? zoek.value.trim().toLowerCase() : '';
+    var plus = window.BestelPlus;
+    var extra = plus && plus.filter ? plus.filter : null;
+    var actief = !!q || !!extra;
+    var treffers = 0;
+    cats.forEach(function (cat) {
+      var inCat = 0;
+      cat.querySelectorAll('.bestel-regel').forEach(function (r) {
+        var raak = (!q || (r.getAttribute('data-zoektekst') || '').indexOf(q) !== -1) && (!extra || extra(r, cat));
+        r.hidden = !raak;
+        if (raak) inCat++;
       });
-      if (!q) cats.forEach(function (d, i) { d.open = i === 0; });
-      if (zoekLeeg) zoekLeeg.hidden = !q || treffers > 0;
+      cat.hidden = actief && !inCat;
+      if (actief && inCat) cat.open = true;
+      treffers += inCat;
     });
+    if (!actief) cats.forEach(function (d, i) { d.open = i === 0; });
+    if (zoekLeeg) zoekLeeg.hidden = !q || treffers > 0 || !!extra;
+    document.dispatchEvent(new CustomEvent('bestel:gefilterd', { detail: { treffers: treffers, zoek: q } }));
+    return treffers;
   }
+  if (zoek) zoek.addEventListener('input', filter);
   document.querySelectorAll('[data-chip]').forEach(function (chip) {
     chip.addEventListener('click', function (e) {
       e.preventDefault();
@@ -226,26 +276,32 @@
      Dagelijks vanaf 15.00; laatste slot 20.30 (zo t/m wo) of 21.00 (do t/m za),
      kwartierstappen; ± 20 min afhalen, ± 45 min bezorgen. */
   function laatsteSlot(dag) { return (dag >= 4 && dag <= 6) ? { u: 21, m: 0 } : { u: 20, m: 30 }; }
+  /* aantal dagen in de lijst (de dagchips in bestel-plus.js);
+     zonder bestel-plus blijft het bij de eerstvolgende dag, zoals voorheen */
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function tijden() {
     var nu = new Date();
     var lijst = [];
     var dag = new Date(nu);
     var voorbereiding = wijze === 'bezorgen' ? 45 : 20;
-    for (var d = 0; d < 3 && lijst.length === 0; d++) {
+    var gevonden = 0;
+    var DAGEN = (window.BestelPlus && window.BestelPlus.dagen) || 1;
+    for (var d = 0; d < 10 && gevonden < DAGEN; d++) {
       var van = new Date(dag); van.setHours(15, 0, 0, 0);
       var slot = laatsteSlot(dag.getDay());
       var tot = new Date(dag); tot.setHours(slot.u, slot.m, 0, 0);
       var vroegst = new Date(Math.max(van.getTime(), nu.getTime() + voorbereiding * 60000));
       vroegst.setMinutes(Math.ceil(vroegst.getMinutes() / 15) * 15, 0, 0);
       if (vroegst <= tot) {
+        gevonden++;
         var vandaag = dag.toDateString() === nu.toDateString();
         if (vandaag && nu.getHours() >= 15) {
-          lijst.push({ w: 'zsm', t: wijze === 'bezorgen' ? T.zsmBezorg : T.zsmAfhaal });
+          lijst.push({ w: 'zsm', t: wijze === 'bezorgen' ? T.zsmBezorg : T.zsmAfhaal, dag: iso(dag), tijd: '' });
         }
         for (var s = new Date(vroegst); s <= tot; s = new Date(s.getTime() + 15 * 60000)) {
           var hh = String(s.getHours()).padStart(2, '0') + ':' + String(s.getMinutes()).padStart(2, '0');
           var label = vandaag ? T.vandaag + ' ' + hh : s.toLocaleDateString(EN ? 'en-GB' : 'nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }) + ' ' + hh;
-          lijst.push({ w: (vandaag ? 'vandaag' : s.toLocaleDateString('nl-NL')) + ' ' + hh, t: label });
+          lijst.push({ w: (vandaag ? 'vandaag' : s.toLocaleDateString('nl-NL')) + ' ' + hh, t: label, dag: iso(s), tijd: hh });
         }
       }
       dag.setDate(dag.getDate() + 1);
@@ -256,7 +312,8 @@
 
   var select = document.getElementById('afhaaltijd');
   function vulTijden() {
-    select.innerHTML = tijden().map(function (o) { return '<option value="' + o.w + '">' + o.t + '</option>'; }).join('');
+    select.innerHTML = tijden().map(function (o) { return '<option value="' + o.w + '" data-dag="' + o.dag + '" data-tijd="' + o.tijd + '">' + o.t + '</option>'; }).join('');
+    document.dispatchEvent(new CustomEvent('bestel:tijden', { detail: { select: select } }));
   }
 
   /* ---------- afhalen of bezorgen ---------- */
@@ -306,7 +363,7 @@
         var geldig = {};
         Object.keys(l.regels).forEach(function (sleutel) { if (itemVan(sleutel)) geldig[sleutel] = l.regels[sleutel]; });
         var n = Object.keys(geldig).reduce(function (s, sleutel) { return s + geldig[sleutel]; }, 0);
-        var tot = Object.keys(geldig).reduce(function (s, sleutel) { return s + geldig[sleutel] * itemVan(sleutel).prijs; }, 0);
+        var tot = Object.keys(geldig).reduce(function (s, sleutel) { return s + geldig[sleutel] * prijsVan(sleutel); }, 0);
         if (n > 0) knop = '<button type="button" class="knop knop-lijn account-opnieuw" data-opnieuw>' + T.opnieuw(n, euro(tot)) + '</button>';
       }
       accountPlek.innerHTML = '<div class="account-blok"><p><strong>' + T.accountHoi(p.naam || '') + '</strong> <button type="button" class="account-wis" data-account-wis>' + T.accountWissen + '</button></p>' + knop + '</div>';
@@ -336,7 +393,7 @@
         var l = laatste();
         if (!l) return;
         mand = {};
-        Object.keys(l.regels || {}).forEach(function (sleutel) { if (itemVan(sleutel)) mand[sleutel] = Math.min(20, l.regels[sleutel] | 0); });
+        Object.keys(l.regels || {}).forEach(function (sleutel) { if (itemVan(sleutel)) mand[nieuweSleutel(sleutel)] = Math.min(20, l.regels[sleutel] | 0); });
         document.querySelectorAll('.bestel-regel').forEach(toonRegel);
         toonMand(); bewaar();
         op.classList.add('vol');
@@ -400,7 +457,10 @@
     knop.disabled = true; knop.textContent = T.versturen;
 
     var regels = Object.keys(mand).map(function (sleutel) {
-      return { id: kaalId(sleutel), naam: naamVan(sleutel), aantal: mand[sleutel], prijs: itemVan(sleutel).prijs };
+      var r = { id: basis(sleutel), naam: itemVan(sleutel).naam, aantal: mand[sleutel], prijs: prijsVan(sleutel) };
+      if (optiesVan(sleutel)) r.opties = optiesVan(sleutel);
+      if (extraVan(sleutel)) r.meerprijs = extraVan(sleutel);
+      return r;
     });
     try {
       var r = await fetch('/api/bestelling', {
@@ -422,8 +482,12 @@
       var j = await r.json();
       if (!j.ok) throw new Error(j.fout || '?');
 
-      var tijdTekst = select.selectedOptions[0].textContent.toLowerCase();
+      var gekozen = select.selectedOptions[0];
+      var tijdTekst = gekozen.textContent.toLowerCase();
       var n = aantalStuks(), tot = euro(totaal());
+      var geplaatst = { id: j.id, naam: naam, regels: regels, totaal: Math.round(totaal() * 100) / 100, wijze: wijze,
+        adres: wijze === 'bezorgen' ? adres : '', postcode: wijze === 'bezorgen' ? postcode : '',
+        tijdWaarde: select.value, tijdTekst: gekozen.textContent, dag: gekozen.getAttribute('data-dag') || '', tijd: gekozen.getAttribute('data-tijd') || '' };
       document.querySelector('[data-bevestig-nummer]').textContent = (EN ? 'Order ' : 'Bestelling ') + j.id;
       document.querySelector('[data-bevestig-tekst]').textContent = wijze === 'bezorgen'
         ? T.bevestigBezorg(naam, n, tot, tijdTekst, adres)
@@ -450,11 +514,21 @@
       mand = {}; bewaar();
       document.querySelectorAll('.bestel-regel').forEach(toonRegel);
       toonAccount();
+      document.dispatchEvent(new CustomEvent('bestel:geplaatst', { detail: geplaatst }));
     } catch (err) {
       fout('algemeen', T.verstuurFout(err.message));
       knop.disabled = false; knop.textContent = T.plaats;
     }
   });
+
+  /* kleine API voor bestel-plus.js (aanbevelingen, keuzeblad, filters, afhalen of bezorgen) */
+  window.Bestellen = {
+    items: ITEMS, kaart: KAART, euro: euro, en: EN,
+    mand: function () { return mand; }, basis: basis, opties: optiesVan, sleutelMet: sleutelMet,
+    voeg: voeg, filter: filter, toonMand: toonMand, prijs: prijsVan,
+    wijze: function () { return wijze; },
+  };
+  document.dispatchEvent(new CustomEvent('bestel:klaar'));
 
   toonMand();
 })();

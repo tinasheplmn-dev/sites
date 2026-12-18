@@ -190,4 +190,14 @@
     <path d="M3 17.5C9 16 14.5 12.5 20.5 6.5c.6 3.5-.7 7-3.3 9.2-3.2 2.7-8.7 3.3-14.2 1.8z"/>
     <path d="M3 17.5l4.5 3"/>
   </symbol>
+
+  <!-- Bestelsysteem-plus: plus = toevoegen, kalender = zet in je agenda. -->
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <path d="M12 5v14M5 12h14"/>
+  </symbol>
+
+  <symbol id="i-kalender" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>
+    <path d="M3.5 10h17M8 3v4M16 3v4"/>
+  </symbol>
 </svg>

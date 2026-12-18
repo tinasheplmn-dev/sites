@@ -178,7 +178,7 @@
 
     /* gerecht-id -> categorie, en de getoonde (vertaalde) naam uit de kaart */
     var catVan = {};
-    B.kaart.forEach(function (c) { c.items.forEach(function (i) { catVan[i.id] = c.id || c.key; }); });
+    B.kaart.forEach(function (c) { c.items.forEach(function (i) { catVan[i.id] = c.id || c.key || c.slug; }); });
     function regelVan(id) { return document.querySelector('.bestel-regel[data-item="' + id + '"]'); }
     function naamEl(regel) { return regel ? regel.querySelector(DOM.naam || 'h3') : null; }
     function naamVan(id) {
@@ -329,7 +329,7 @@
     function idsIn(cat) {
       var lijst = [].concat(cat);
       var ids = [];
-      B.kaart.forEach(function (k) { if (lijst.indexOf(k.id || k.key) !== -1) k.items.forEach(function (i) { ids.push(i.id); }); });
+      B.kaart.forEach(function (k) { if (lijst.indexOf(k.id || k.key || k.slug) !== -1) k.items.forEach(function (i) { ids.push(i.id); }); });
       return ids;
     }
     function toonCompleet() {
@@ -344,7 +344,7 @@
           var kandidaten = (g.ids ? g.ids.filter(function (id) { return B.items[id]; }) : idsIn(g.categorie));
           if (!kandidaten.length) return;
           if (kandidaten.some(function (id) { return inMand[id]; })) return;
-          if (g.alleenBij && g.alleenBij.indexOf(hoofd) === -1) return;
+          if (g.alleenBij && !g.alleenBij.some(function (c) { return cats.indexOf(c) !== -1; })) return;   /* een van de gerechten in het mandje telt */
           var keuze = (g.bij && g.bij[hoofd] && B.items[g.bij[hoofd]]) ? g.bij[hoofd] : kandidaten[0];
           tips.push({ id: keuze, reden: g.reden ? g.reden[taal] : '' });
         });

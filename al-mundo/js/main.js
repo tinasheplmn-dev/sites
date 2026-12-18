@@ -140,3 +140,85 @@
   var rij = document.querySelector('.tijden-tabel tr[data-dag="' + new Date().getDay() + '"]');
   if (rij) rij.classList.add('vandaag');
 })();
+
+/* impressie: lichtbak voor de foto's (dialog), met pijltjes en toetsenbord.
+   Fail-open: zonder JavaScript of zonder <dialog> blijven de foto's gewoon staan. */
+(function () {
+  'use strict';
+  var dialoog = document.querySelector('[data-lichtbak-dialoog]');
+  var knoppen = [].slice.call(document.querySelectorAll('[data-lichtbak]'));
+  if (!dialoog || !knoppen.length || typeof dialoog.showModal !== 'function') return;
+  var img = dialoog.querySelector('[data-lb-img]');
+  var tekst = dialoog.querySelector('[data-lb-tekst]');
+  var huidig = 0;
+  function toon(i) {
+    huidig = (i + knoppen.length) % knoppen.length;
+    var k = knoppen[huidig];
+    img.src = k.getAttribute('data-lichtbak');
+    img.alt = k.getAttribute('data-lb-alt') || '';
+    tekst.textContent = (huidig + 1) + ' / ' + knoppen.length + ' · ' + img.alt;
+  }
+  knoppen.forEach(function (k, i) {
+    k.addEventListener('click', function () { toon(i); dialoog.showModal(); });
+  });
+  dialoog.querySelector('[data-lb-sluit]').addEventListener('click', function () { dialoog.close(); });
+  dialoog.querySelector('[data-lb-vorige]').addEventListener('click', function () { toon(huidig - 1); });
+  dialoog.querySelector('[data-lb-volgende]').addEventListener('click', function () { toon(huidig + 1); });
+  dialoog.addEventListener('click', function (e) { if (e.target === dialoog) dialoog.close(); });
+  dialoog.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') toon(huidig - 1);
+    if (e.key === 'ArrowRight') toon(huidig + 1);
+  });
+})();
+
+/* gastenboek: de uitgelichte review schuift vanzelf door (pauze bij hover, focus en buiten beeld;
+   geen autoloop bij prefers-reduced-motion). Pijlen en stippen blijven altijd werken. */
+(function () {
+  var wissel = document.querySelector('[data-gb-wissel]');
+  if (!wissel) return;
+  var helden = [].slice.call(wissel.querySelectorAll('[data-gb-held]'));
+  var stippen = [].slice.call(wissel.querySelectorAll('[data-gb-ga]'));
+  if (helden.length < 2) return;
+  var DUUR = 7000, i = 0, timer = null, inBeeld = false, rust = false;
+  var stil = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  wissel.style.setProperty('--gb-duur', DUUR + 'ms');
+
+  function toon(n) {
+    var oud = i;
+    i = (n + helden.length) % helden.length;
+    helden.forEach(function (h, k) {
+      h.classList.toggle('actief', k === i);
+      h.classList.toggle('weg', k === oud && oud !== i);
+      if (k === i) h.removeAttribute('aria-hidden'); else h.setAttribute('aria-hidden', 'true');
+    });
+    stippen.forEach(function (s, k) {
+      if (k === i) s.setAttribute('aria-current', 'true'); else s.removeAttribute('aria-current');
+    });
+    herstart();
+  }
+  function herstart() {
+    clearTimeout(timer);
+    wissel.classList.remove('loopt');
+    if (stil || !inBeeld || rust) return;
+    void wissel.offsetWidth; /* animatie van de voortgang opnieuw laten starten */
+    wissel.classList.add('loopt');
+    timer = setTimeout(function () { toon(i + 1); }, DUUR);
+  }
+  wissel.querySelector('[data-gb-vorige]').addEventListener('click', function () { toon(i - 1); });
+  wissel.querySelector('[data-gb-volgende]').addEventListener('click', function () { toon(i + 1); });
+  stippen.forEach(function (s, k) { s.addEventListener('click', function () { toon(k); }); });
+  wissel.addEventListener('mouseenter', function () { rust = true; herstart(); });
+  wissel.addEventListener('mouseleave', function () { rust = false; herstart(); });
+  wissel.addEventListener('focusin', function () { rust = true; herstart(); });
+  wissel.addEventListener('focusout', function (e) { if (!wissel.contains(e.relatedTarget)) { rust = false; herstart(); } });
+  wissel.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { toon(i - 1); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { toon(i + 1); e.preventDefault(); }
+  });
+  document.addEventListener('visibilitychange', function () { rust = document.hidden; herstart(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (items) {
+      inBeeld = items[0].isIntersecting; herstart();
+    }, { threshold: .35 }).observe(wissel);
+  } else { inBeeld = true; herstart(); }
+})();

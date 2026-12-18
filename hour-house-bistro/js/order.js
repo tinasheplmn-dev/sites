@@ -10,7 +10,10 @@
      details remembered on this device, "order again" in one tap.
    - Fail-open: without JavaScript the menu stays readable and the phone
      number stays visible. Demo agreement: no online payment, pay on
-     collection or at the door. */
+     collection or at the door.
+   - Bestel-plus (js/bestel-plus.js) hooks in through window.Bestellen and the
+     events bestel:klaar, bestel:mand, bestel:tijden, bestel:gefilterd and
+     bestel:geplaatst (see the end of this file); without it nothing changes. */
 (function () {
   'use strict';
 
@@ -243,7 +246,10 @@
       if (badge) { badge.textContent = q; badge.hidden = !q; }
     });
     renderAccount();
+    document.dispatchEvent(new CustomEvent('bestel:mand', { detail: { mand: mandMap() } }));
   }
+  /* basket as { "id|option text": qty }, the shape bestel-plus.js expects */
+  function mandMap() { var m = {}; lines().forEach(function (l) { m[l.id + '|' + l.v] = l.qty; }); return m; }
 
   function renderAccount() {
     var p = load('profile'), last = load('last'), el = $('[data-od-account]');
@@ -261,14 +267,19 @@
   }
 
   /* ---------- time slots inside the real opening hours ---------- */
+  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function slots() {
     var now = new Date(), list = [], prep = (SHOP.prepMinutes || 25) * 60000;
-    windows(2).slice(0, 2).forEach(function (w) {
+    /* bestel-plus shows one day chip per opening window; without it: two windows, as before */
+    var days = (window.BestelPlus && window.BestelPlus.dagen) || 2;
+    var midnight = new Date(now); midnight.setHours(0, 0, 0, 0);
+    windows(days).slice(0, days).forEach(function (w) {
+      var dag = iso(w.day < midnight ? now : w.day);
       var first = new Date(Math.max(w.from.getTime() + 15 * 60000, now.getTime() + prep));
       first.setMinutes(Math.ceil(first.getMinutes() / 15) * 15, 0, 0);
       var last = new Date(w.to.getTime() - 15 * 60000);
       if (first > last) return;
-      if (now >= w.from && now < w.to && !list.length) list.push({ v: 'asap', t: T.asap + ' (± ' + (SHOP.prepMinutes || 25) + ' min)' });
+      if (now >= w.from && now < w.to && !list.length) list.push({ v: 'asap', t: T.asap + ' (± ' + (SHOP.prepMinutes || 25) + ' min)', dag: dag, tijd: '' });
       var isTodayWin = w.from.toDateString() === now.toDateString() || now >= w.from;
       var step = (isTodayWin ? 15 : 30) * 60000;
       if (!isTodayWin) first.setMinutes(Math.ceil(first.getMinutes() / 30) * 30, 0, 0);
@@ -276,7 +287,7 @@
         var hm = hhmm(s.getHours() + s.getMinutes() / 60);
         var isToday = s.toDateString() === now.toDateString();
         var label = isToday ? T.today + ' ' + hm : s.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' }) + ' ' + hm;
-        list.push({ v: s.toISOString(), t: label });
+        list.push({ v: s.toISOString(), t: label, dag: dag, tijd: hm });
       }
     });
     return list;
@@ -284,7 +295,8 @@
   function fillSlots() {
     var sel = $('[data-od-when]');
     var s = slots();
-    sel.innerHTML = s.map(function (o) { return '<option value="' + esc(o.v) + '">' + esc(o.t) + '</option>'; }).join('');
+    sel.innerHTML = s.map(function (o) { return '<option value="' + esc(o.v) + '" data-dag="' + esc(o.dag) + '" data-tijd="' + esc(o.tijd) + '">' + esc(o.t) + '</option>'; }).join('');
+    document.dispatchEvent(new CustomEvent('bestel:tijden', { detail: { select: sel } }));
     return s.length;
   }
 
@@ -425,7 +437,7 @@
       wijze: del ? 'delivery' : 'collection',
       tijd: whenText,
       opmerking: f.note.value.trim(),
-      regels: lines().map(function (l) { return { id: l.id, naam: lineName(l), aantal: l.qty, prijs: linePrice(l) }; }),
+      regels: lines().map(function (l) { var r = { id: l.id, naam: lineName(l), aantal: l.qty, prijs: linePrice(l) }; if (l.v) r.opties = l.v; return r; }),
       totaal: Math.round(sum() * 100) / 100,
     };
     if (del) body.adres = address + ', ' + postcode;
@@ -438,16 +450,90 @@
       $('[data-od-done-nr]').textContent = 'Order ' + j.id;
       $('[data-od-done-title]').textContent = T.thanks + ', ' + name.split(' ')[0] + '!';
       $('[data-od-done-text]').textContent = (del ? T.confirmDeliver : T.confirmCollect)(n, tot, when);
+      var chosen = f.when.selectedOptions[0];
+      var placed = { id: j.id, naam: name, wijze: body.wijze, totaal: body.totaal, tijdWaarde: f.when.value, tijdTekst: whenText,
+        dag: chosen.getAttribute('data-dag') || '', tijd: chosen.getAttribute('data-tijd') || '', moment: f.when.value === 'asap' ? '' : f.when.value,
+        regels: lines().map(function (l) { return { id: l.id, naam: ITEMS[l.id].name, aantal: l.qty, prijs: linePrice(l), opties: l.v }; }) };
       save('last', lines().map(function (l) { return { id: l.id, v: l.v, p: l.p, qty: l.qty }; }));
       if (f.remember.checked) save('profile', { name: name, phone: phone, address: address, postcode: postcode });
       else drop('profile');
       basket = {}; persist();
       show('done'); render();
+      document.dispatchEvent(new CustomEvent('bestel:geplaatst', { detail: placed }));
     } catch (x) {
       err('general', T.sendErr(x.message));
     }
     btn.disabled = false; btn.textContent = T.place;
   });
+
+  /* ---------- small API for bestel-plus.js (suggestions, time picker, filters, receipt) ---------- */
+  /* menu rows get data-item and data-zoektekst, so filters can find them in any layout */
+  var menuCats = [].slice.call(document.querySelectorAll('.menu-cat'));
+  menuCats.forEach(function (cat) {
+    cat.querySelectorAll('[data-add]').forEach(function (b) {
+      var id = b.getAttribute('data-add'), it = ITEMS[id], row = b.closest('li') || b.parentNode;
+      if (!it || row.hasAttribute('data-item')) return;
+      row.setAttribute('data-item', id);
+      row.setAttribute('data-zoektekst', (it.name + ' ' + (it.desc || '') + ' ' + row.textContent).replace(/\s+/g, ' ').toLowerCase());
+    });
+  });
+  var openBefore = null;
+  /* search (if the page has [data-bestel-zoek]) plus the extra filter from bestel-plus; returns the number of hits */
+  function filter() {
+    var zoek = document.querySelector('[data-bestel-zoek]');
+    var q = zoek ? zoek.value.trim().toLowerCase() : '';
+    var extra = window.BestelPlus && window.BestelPlus.filter;
+    var active = !!q || !!extra, hits = 0;
+    if (active && !openBefore) openBefore = menuCats.map(function (c) { return c.open; });
+    menuCats.forEach(function (cat, ci) {
+      var n = 0;
+      cat.querySelectorAll('[data-item]').forEach(function (r) {
+        var hit = (!q || r.getAttribute('data-zoektekst').indexOf(q) !== -1) && (!extra || extra(r, cat));
+        r.hidden = !hit;
+        if (hit) n++;
+      });
+      cat.hidden = active && !n;
+      if (active) cat.open = n > 0;
+      else if (openBefore) cat.open = openBefore[ci];
+      hits += n;
+    });
+    if (!active) openBefore = null;
+    document.dispatchEvent(new CustomEvent('bestel:gefilterd', { detail: { treffers: hits, zoek: q } }));
+    return hits;
+  }
+  function basis(k) { return String(k).split('|')[0]; }
+  function optiesVan(k) { return String(k).split('|').slice(1).join('|'); }
+  function sleutelMet(id, opties) { return id + '|' + (opties || ''); }
+  /* add or remove: voeg('id|option text', +1 / -1, { prijsExtra }); a bare id of a dish with
+     choices opens the option sheet instead of adding it without a choice */
+  function voeg(sleutel, n, extra) {
+    var id = basis(sleutel), v = optiesVan(sleutel), it = ITEMS[id];
+    if (!it) return;
+    n = n || 1;
+    if (!v && extra && extra.labels && extra.labels.length) v = extra.labels.join(', ');
+    var k = id + '|' + v;
+    if (!basket[k]) {
+      if (n < 0) return;
+      if (!v && it.groups && it.groups.length) { openSheet(it); return; }
+      basket[k] = { id: id, v: v, p: Math.round((it.price + ((extra && extra.prijsExtra) || 0)) * 100) / 100, qty: 0 };
+    }
+    basket[k].qty = Math.max(0, Math.min(20, basket[k].qty + n));
+    if (!basket[k].qty) delete basket[k];
+    persist(); render();
+  }
+  var API_ITEMS = {};
+  var API_KAART = MENU.map(function (c) {
+    return { id: c.id, naam: c.name, items: c.items.map(function (i) {
+      API_ITEMS[i.id] = { id: i.id, naam: i.name, prijs: i.price, oms: i.desc || '', categorie: c.id, opties: i.groups || [] };
+      return API_ITEMS[i.id];
+    }) };
+  });
+  window.Bestellen = {
+    items: API_ITEMS, kaart: API_KAART, euro: gbp, en: true,
+    mand: mandMap, basis: basis, opties: optiesVan, sleutelMet: sleutelMet,
+    voeg: voeg, filter: filter, toonMand: render, open: open,
+  };
+  document.dispatchEvent(new CustomEvent('bestel:klaar'));
 
   render();
 })();

@@ -29,4 +29,5 @@
   <symbol id="i-hart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></g></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></g></symbol>
   <symbol id="i-aanhalings" viewBox="0 0 24 24"><path fill="currentColor" d="M4 18.5V13c0-4 2.1-6.8 5.6-7.6l.7 1.6C8.4 7.8 7.4 9.3 7.3 11.5H10v7Zm10 0V13c0-4 2.1-6.8 5.6-7.6l.7 1.6c-1.9.8-2.9 2.3-3 4.5H20v7Z"/></symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g><path fill="currentColor" d="M7 13.2h3v3H7z"/></symbol>
 </svg>

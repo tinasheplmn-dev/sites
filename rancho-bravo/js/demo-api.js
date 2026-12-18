@@ -1,12 +1,12 @@
 /* Demomodus voor statische hosting (bijv. GitHub Pages), powered by Mettafel.
    Draait de site zonder server.js, dan beantwoordt dit script de /api-aanroepen
-   zelf, zodat bestellen, reserveren en het contactformulier toch te proberen zijn.
+   zelf, zodat reserveren en het contactformulier toch te proberen zijn.
    Gegevens blijven dan alleen in deze browser (localStorage). Met server.js
    erbij gaat alles gewoon naar de echte backend. */
 (function () {
   'use strict';
   var echt = window.fetch.bind(window);
-  var PREFIX = { bestelling: 'B', reservering: 'R', aanvraag: 'V' };
+  var PREFIX = { reservering: 'R', aanvraag: 'V' };
   var CAPACITEIT = 20;
 
   function lees(soort) { try { return JSON.parse(localStorage.getItem('rancho-demo-' + soort)) || []; } catch (e) { return []; } }

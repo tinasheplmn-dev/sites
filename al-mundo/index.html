@@ -13,6 +13,8 @@
   <meta property="og:description" content="De Middellandse Zee op jouw bord, midden in Den Bosch. Reserveer een tafel of bestel online om af te halen.">
   <meta property="og:image" content="https://www.al-mundo.nl/assets/img/terras.webp">
   <meta property="og:type" content="restaurant.restaurant">
+  <link rel="preload" as="image" href="assets/img/impressie/hero-gevel.webp" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/impressie/hero-gevel-m.webp" media="(max-width: 700px)" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/motion.css">
   <script type="application/ld+json">
@@ -90,33 +92,29 @@
 
   <main id="inhoud">
 
-    <section class="hero" aria-label="Welkom bij Al Mundo">
-      <div class="wrap hero-raster">
-        <div class="hero-tekst" data-rev>
-          <span class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-logo"/></svg> Mediterraan restaurant · Den Bosch</span>
-          <h1 class="hero-kop"><span class="regel">De <span class="accent">Middellandse Zee</span></span> <span class="regel">op jouw bord</span></h1>
-          <ul class="usp-lijst" data-stagger data-rev>
-            <li><span class="bord-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-grill"/></svg></span><span>Precies gegaard van de grill</span></li>
-            <li><span class="bord-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></span><span>4,5 uit 636 Google-reviews</span></li>
-            <li><span class="bord-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender-vink"/></svg></span><span>Je tafel direct online bevestigd</span></li>
-            <li><span class="bord-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas-klok"/></svg></span><span>Afhalen op de tijd die jij kiest</span></li>
+    <section class="hero hero-vol" aria-label="Welkom bij Al Mundo" data-hero>
+      <div class="hero-foto" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/img/impressie/hero-gevel-m.webp">
+          <img src="assets/img/impressie/hero-gevel.webp" alt="" width="2048" height="1365" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+      <div class="wrap hero-vol-raster">
+        <div class="hero-tekst">
+          <span class="eyebrow" data-hero-item><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-logo"/></svg> Mediterraan restaurant · Orthenstraat, Den Bosch</span>
+          <h1 class="hero-kop" data-hero-item>De <span class="accent">Middellandse Zee</span> op jouw bord</h1>
+          <ul class="hero-punten" data-hero-item>
+            <li><span class="punt-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-golf-vlam"/></svg></span><span>Van de grill én uit de zee</span></li>
+            <li><span class="punt-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-markies"/></svg></span><span>Vader en zoon ontvangen je onder de markies</span></li>
+            <li><span class="punt-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-gewelf"/></svg></span><span>Boven aan de straat, beneden onder de gewelven</span></li>
           </ul>
-          <div class="knoppen">
+          <div class="knoppen" data-hero-item>
             <button class="knop knop-vol" type="button" data-reserveer-open>Reserveer een tafel</button>
             <a class="knop knop-lijn" href="bestellen.html">Bestel online</a>
           </div>
-          <span class="chip hero-status" data-open-status><span class="stip" aria-hidden="true" style="background:#1d7a4a"></span> Di t/m zo open van 17.00 tot 22.00 uur</span>
+          <span class="chip hero-status" data-open-status data-hero-item><span class="stip" aria-hidden="true" style="background:#1d7a4a"></span> Di t/m zo open van 17.00 tot 22.00 uur</span>
         </div>
-        <div class="hero-collage" data-rev>
-          <figure class="collage-foto">
-            <div class="luifel" aria-hidden="true"></div>
-            <div class="kader"><img src="assets/img/terras-hero.webp" alt="Gasten proosten aan de tafels bij de openslaande pui van Al Mundo" width="1200" height="960" fetchpriority="high"></div>
-          </figure>
-          <figure class="collage-video">
-            <video data-sfeer autoplay muted loop playsinline preload="metadata" poster="assets/video/avond-aan-tafel.webp" aria-label="Een avond bij Al Mundo: wijn, grillgerechten en bediening aan tafel">
-              <source src="assets/video/avond-aan-tafel.mp4" type="video/mp4">
-            </video>
-          </figure>
+        <div class="hero-zijde" data-hero-item>
           <a class="collage-badge" href="https://www.google.com/maps/search/Al+Mundo+Orthenstraat+284+%27s-Hertogenbosch" rel="noopener" target="_blank" aria-label="4,5 uit 636 Google-reviews, bekijk ze op Google">
             <span class="gezichten" aria-hidden="true">
               <img src="assets/img/gast-2.webp" alt="" width="700" height="1004">
@@ -128,6 +126,15 @@
         </div>
       </div>
     </section>
+
+    <div class="wrap">
+      <ul class="hero-bordjes" data-stagger data-rev aria-label="Waarom gasten terugkomen">
+          <li><span class="bord-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-grill"/></svg></span><span>Precies gegaard van de grill<small>Biefstuk, entrecote, spareribs, vis</small></span></li>
+          <li><span class="bord-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg></span><span>4,5 uit 636 Google-reviews<small>Gasten noemen Osman en Kamil bij naam</small></span></li>
+          <li><span class="bord-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender-vink"/></svg></span><span>Je tafel direct online bevestigd<small>Live beschikbaarheid, geen belletje</small></span></li>
+          <li><span class="bord-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas-klok"/></svg></span><span>Afhalen op de tijd die jij kiest<small>Di t/m zo tussen 16.00 en 20.00 uur</small></span></li>
+      </ul>
+    </div>
 
     <div class="actieband" role="note" aria-label="Actie: drie gangen voor de prijs van twee">
       <div class="wrap">
@@ -146,43 +153,6 @@
         </div>
       </div>
     </div>
-
-    <section class="sectie krap usp-sectie" aria-label="Waarom gasten terugkomen">
-      <div class="wrap">
-        <div class="kop-rij" data-rev>
-          <div>
-            <span class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-logo"/></svg> Goed om te weten</span>
-            <h2 class="kop-regel" style="margin-top:.5rem">Waarom gasten terugkomen</h2>
-          </div>
-        </div>
-        <div class="usp-kaarten" data-stagger data-rev>
-          <article class="usp-kaart" data-rev>
-            <div class="usp-beeld"><img src="assets/img/stock/tafel-gasten.webp" alt="" loading="lazy" width="1200" height="900" style="object-position:50% 55%"></div>
-            <span class="bord-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender-vink"/></svg></span>
-            <h3>Je tafel in een minuut geregeld</h3>
-            <p>Direct online bevestigd, dus je wacht nooit op een belletje terug.</p>
-          </article>
-          <article class="usp-kaart" data-rev>
-            <div class="usp-beeld"><img src="assets/img/stock/afhaaltas.webp" alt="" loading="lazy" width="1200" height="900" style="object-position:50% 50%"></div>
-            <span class="bord-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas-klok"/></svg></span>
-            <h3>Je eten klaar wanneer jij wil</h3>
-            <p>Afhalen tussen 16.00 en 20.00 uur, op het kwartier dat jij kiest.</p>
-          </article>
-          <article class="usp-kaart" data-rev>
-            <div class="usp-beeld"><img src="assets/img/stock/interieur.webp" alt="" loading="lazy" width="1200" height="900" style="object-position:50% 45%"></div>
-            <span class="bord-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg></span>
-            <h3>Ook zonder reservering welkom</h3>
-            <p>Loop gewoon binnen: reserveren hoeft nooit, ook niet om af te halen.</p>
-          </article>
-          <article class="usp-kaart" data-rev>
-            <div class="usp-beeld"><img src="assets/img/stock/dessert-ijs.webp" alt="" loading="lazy" width="1200" height="900" style="object-position:50% 55%"></div>
-            <span class="bord-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-munt"/></svg></span>
-            <h3>Cadeaukaarten gewoon welkom</h3>
-            <p>Diner Card, VVV-kaart en Dinercheque nemen we aan, per tafel.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
     <section class="sectie" aria-label="De kaart in het kort">
       <div class="wrap">
@@ -232,7 +202,7 @@
       <div class="wrap avond-raster">
         <div class="avond-beelden" data-diepte data-rev>
           <div class="groot"><img src="assets/img/kelder.webp" alt="De gewelfde kelderzaal met gedekte tafels en rieten wanddecoratie" loading="lazy" width="1200" height="1600"></div>
-          <div class="klein"><img src="assets/img/osman-bier.webp" alt="Gastheer Osman achter de bar met een dienblad" loading="lazy" width="900" height="1200"></div>
+          <div class="klein"><img src="assets/img/impressie/bar-osman.webp" alt="Gastheer Osman achter de houten bar van Al Mundo" loading="lazy" width="1600" height="1066"></div>
         </div>
         <div class="" data-rev>
           <span class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Aan tafel</span>
@@ -265,62 +235,155 @@
             <span class="gb-aantal">uit 636 Google-reviews</span>
           </div>
         </div>
-        <figure class="gb-held" data-rev>
+        <div class="gb-wissel" data-gb-wissel data-rev aria-roledescription="carrousel" aria-label="Uitgelichte reviews">
           <span class="quote-teken" aria-hidden="true">&ldquo;</span>
-          <blockquote>Een plek waar de eigenaar de deur nog voor je openhoudt. Heel vriendelijke ontvangst en bediening, heerlijk eten, en niet te duur.</blockquote>
-          <figcaption class="wie">
-            <span class="avatar" aria-hidden="true">MS</span>
-            <span class="naam-sterren"><strong>Marie-José Smedeman</strong><span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span></span>
-          </figcaption>
-        </figure>
+          <div class="gb-spoor">
+            <figure class="gb-held actief" data-gb-held>
+              <blockquote>Een plek waar de eigenaar de deur nog voor je openhoudt. Heel vriendelijke ontvangst en bediening, heerlijk eten, en niet te duur.</blockquote>
+              <figcaption class="wie">
+                <span class="avatar" aria-hidden="true">MS</span>
+                <span class="naam-sterren"><strong>Marie-José Smedeman</strong><span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span></span>
+                <span class="via">via Google</span>
+              </figcaption>
+            </figure>
+            <figure class="gb-held" data-gb-held aria-hidden="true">
+              <blockquote>Gezellig, niet te groot restaurant met vriendelijk personeel. Met name Kamil is een goede gastheer. Alles was precies goed gegaard.</blockquote>
+              <figcaption class="wie">
+                <span class="avatar" aria-hidden="true">WL</span>
+                <span class="naam-sterren"><strong>Wilton van de Langenberg</strong><span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span></span>
+                <span class="via">via Google</span>
+              </figcaption>
+            </figure>
+            <figure class="gb-held" data-gb-held aria-hidden="true">
+              <blockquote>Gezellig, zeer lekker en verfijnd eten, goede wijnen per glas en sympathieke bediening. We komen zeker terug vanuit België!</blockquote>
+              <figcaption class="wie">
+                <span class="avatar" aria-hidden="true">A</span>
+                <span class="naam-sterren"><strong>Anoniem</strong><span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span></span>
+                <span class="via">via Google</span>
+              </figcaption>
+            </figure>
+            <figure class="gb-held" data-gb-held aria-hidden="true">
+              <blockquote>Fantastische zaak om te eten. Vriendelijk en correct personeel, en de prijs-kwaliteitverhouding is goed. Zeker een aanrader.</blockquote>
+              <figcaption class="wie">
+                <span class="avatar" aria-hidden="true">ME</span>
+                <span class="naam-sterren"><strong>Marlies van Eyck</strong><span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span></span>
+                <span class="via">via Google</span>
+              </figcaption>
+            </figure>
+            <figure class="gb-held" data-gb-held aria-hidden="true">
+              <blockquote>Zowel het voor-, hoofd- als nagerecht waren heerlijk. Dat alles ook nog eens voor een betaalbare prijs.</blockquote>
+              <figcaption class="wie">
+                <span class="avatar" aria-hidden="true">EV</span>
+                <span class="naam-sterren"><strong>Ester Valentijn</strong><span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span></span>
+                <span class="via">via Google</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="gb-wissel-nav">
+            <button class="gb-pijl" type="button" data-gb-vorige aria-label="Vorige review"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl-links"/></svg></button>
+            <span class="gb-voortgang" aria-hidden="true"><i></i></span>
+            <ol class="gb-stippen" aria-label="Uitgelichte reviews">
+              <li><button type="button" data-gb-ga="0" aria-label="Review 1" aria-current="true"></button></li>
+              <li><button type="button" data-gb-ga="1" aria-label="Review 2"></button></li>
+              <li><button type="button" data-gb-ga="2" aria-label="Review 3"></button></li>
+              <li><button type="button" data-gb-ga="3" aria-label="Review 4"></button></li>
+              <li><button type="button" data-gb-ga="4" aria-label="Review 5"></button></li>
+            </ol>
+            <button class="gb-pijl" type="button" data-gb-volgende aria-label="Volgende review"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></button>
+          </div>
+        </div>
         <p class="gb-label" data-rev>Wat gasten het vaakst noemen</p>
         <ul class="gb-tags" data-rev><li>Vriendelijke gastheren</li><li>Nette prijzen</li><li>Gezellige sfeer</li><li>Royale mosselen</li><li>Smaakvolle ossenhaas</li><li>Gegrilde ananas</li></ul>
         <div class="gb-tafel" data-gb-rij tabindex="0" aria-roledescription="carrousel" aria-label="Reviews van onze gasten" data-stagger data-rev>
           <article class="gb-kaart">
             <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
             <p>Gezellig, niet te groot restaurant met vriendelijk personeel. Met name Kamil is een goede gastheer. Alles was precies goed gegaard en heerlijk van smaak.</p>
-            <div class="wie"><span class="avatar" aria-hidden="true">WL</span><strong>Wilton van de Langenberg</strong></div>
+            <div class="wie"><span><span class="avatar" aria-hidden="true">WL</span><strong>Wilton van de Langenberg</strong></span><span class="via">via Google</span></div>
           </article>
           <article class="gb-kaart">
             <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
             <p>Mosselen als voorgerecht, een royale portie. Als hoofdgerecht ossenhaas, lekker smaakvol. Het personeel is zeer vriendelijk en vakkundig.</p>
-            <div class="wie"><span class="avatar" aria-hidden="true">L</span><strong>Luuk</strong></div>
-          </article>
-          <article class="gb-kaart">
-            <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
-            <p>Zowel het voor-, hoofd- als nagerecht waren heerlijk. Dat alles ook nog eens voor een betaalbare prijs, dus een absolute aanrader.</p>
-            <div class="wie"><span class="avatar" aria-hidden="true">EV</span><strong>Ester Valentijn</strong></div>
-          </article>
-          <article class="gb-kaart">
-            <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
-            <p>Gezellig, zeer lekker en verfijnd eten, goede wijnen per glas en sympathieke bediening. We komen zeker terug vanuit België!</p>
-            <div class="wie"><span class="avatar" aria-hidden="true">A</span><strong>Anoniem</strong></div>
-          </article>
-          <article class="gb-kaart">
-            <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
-            <p>Fantastische zaak om te eten. Vriendelijk en correct personeel, en de prijs-kwaliteitverhouding is goed. Zeker een aanrader.</p>
-            <div class="wie"><span class="avatar" aria-hidden="true">ME</span><strong>Marlies van Eyck</strong></div>
-          </article>
-          <article class="gb-kaart">
-            <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
-            <p>Heerlijk gegeten, heel vriendelijk en attent personeel. Wij komen graag terug.</p>
-            <div class="wie"><span class="avatar" aria-hidden="true">LC</span><strong>Lianne Coppens</strong></div>
+            <div class="wie"><span><span class="avatar" aria-hidden="true">L</span><strong>Luuk</strong></span><span class="via">via Google</span></div>
           </article>
           <article class="gb-kaart">
             <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
             <p>Leuk restaurantje met voortreffelijke gerechten en supervriendelijke bediening.</p>
-            <div class="wie"><span class="avatar" aria-hidden="true">TM</span><strong>Tim Melis</strong></div>
+            <div class="wie"><span><span class="avatar" aria-hidden="true">TM</span><strong>Tim Melis</strong></span><span class="via">via Google</span></div>
+          </article>
+          <article class="gb-kaart">
+            <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
+            <p>Gezellig, zeer lekker en verfijnd eten, goede wijnen per glas en sympathieke bediening. We komen zeker terug vanuit België!</p>
+            <div class="wie"><span><span class="avatar" aria-hidden="true">A</span><strong>Anoniem</strong></span><span class="via">via Google</span></div>
           </article>
           <article class="gb-kaart">
             <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
             <p>Attent personeel en heerlijk eten voor een nette prijs!</p>
-            <div class="wie"><span class="avatar" aria-hidden="true">YB</span><strong>Yolanda Barends</strong></div>
+            <div class="wie"><span><span class="avatar" aria-hidden="true">YB</span><strong>Yolanda Barends</strong></span><span class="via">via Google</span></div>
+          </article>
+          <article class="gb-kaart">
+            <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
+            <p>Fantastische zaak om te eten. Vriendelijk en correct personeel, en de prijs-kwaliteitverhouding is goed. Zeker een aanrader.</p>
+            <div class="wie"><span><span class="avatar" aria-hidden="true">ME</span><strong>Marlies van Eyck</strong></span><span class="via">via Google</span></div>
+          </article>
+          <article class="gb-kaart">
+            <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
+            <p>Zowel het voor-, hoofd- als nagerecht waren heerlijk. Dat alles ook nog eens voor een betaalbare prijs, dus een absolute aanrader.</p>
+            <div class="wie"><span><span class="avatar" aria-hidden="true">EV</span><strong>Ester Valentijn</strong></span><span class="via">via Google</span></div>
+          </article>
+          <article class="gb-kaart">
+            <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
+            <p>Heerlijk gegeten, heel vriendelijk en attent personeel. Wij komen graag terug.</p>
+            <div class="wie"><span><span class="avatar" aria-hidden="true">LC</span><strong>Lianne Coppens</strong></span><span class="via">via Google</span></div>
+          </article>
+          <article class="gb-kaart">
+            <span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span>
+            <p>Zeer vriendelijke eigenaar. Bijzonder lekker gegeten!</p>
+            <div class="wie"><span><span class="avatar" aria-hidden="true">TV</span><strong>Theo Vastenburg</strong></span><span class="via">via Google</span></div>
           </article>
         </div>
         <div class="gb-slot" data-rev>
           <a class="knop knop-goud" href="https://www.google.com/maps/search/Al+Mundo+Orthenstraat+284+%27s-Hertogenbosch" rel="noopener" target="_blank">Bekijk alle 636 reviews op Google</a>
         </div>
       </div>
+    </section>
+    <section class="sectie krap impressie" id="impressie" aria-label="Kijk alvast even binnen">
+      <div class="wrap">
+        <div class="kop-rij" data-rev>
+          <div>
+            <span class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg> Impressie</span>
+            <h2 class="kop-regel" style="margin-top:.5rem">Kijk alvast even binnen</h2>
+            <p class="intro dim" style="margin-top:.6rem">Boven zit je aan de straatkant, met de deuren open naar het terras. Beneden eet je onder de eeuwenoude gewelven.</p>
+          </div>
+        </div>
+        <div class="impressie-mozaiek" data-stagger="schaal" data-rev>
+          <figure class="t-a"><div class="luifel" aria-hidden="true"></div><button class="tegel" type="button" data-lichtbak="assets/img/impressie/zaal-gasten.webp" data-lb-alt="De zaal aan de straatkant, met gasten aan de gedekte tafels" aria-label="De zaal aan de straatkant, met gasten aan de gedekte tafels"><img src="assets/img/impressie/zaal-gasten.webp" alt="De zaal aan de straatkant, met gasten aan de gedekte tafels" loading="lazy" width="1600" height="1066"></button><figcaption><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-logo"/></svg> Boven: aan de straat</figcaption></figure>
+          <figure class="t-b"><button class="tegel" type="button" data-lichtbak="assets/img/impressie/borden-muur.webp" data-lb-alt="Beschilderde borden aan de muur" aria-label="Beschilderde borden aan de muur"><img src="assets/img/impressie/borden-muur.webp" alt="Beschilderde borden aan de muur" loading="lazy" width="1600" height="1066"></button></figure>
+          <figure class="t-c"><button class="tegel" type="button" data-lichtbak="assets/img/impressie/tafel-glazen.webp" data-lb-alt="Gedekte tafel met wijnglazen en wit linnen" aria-label="Gedekte tafel met wijnglazen en wit linnen"><img src="assets/img/impressie/tafel-glazen.webp" alt="Gedekte tafel met wijnglazen en wit linnen" loading="lazy" width="1200" height="799"></button></figure>
+          <figure class="t-d t-video">
+            <video data-sfeer autoplay muted loop playsinline preload="metadata" poster="assets/video/avond-aan-tafel.webp" aria-label="Een avond bij Al Mundo: wijn, grillgerechten en bediening aan tafel">
+              <source src="assets/video/avond-aan-tafel.mp4" type="video/mp4">
+            </video>
+            <span class="reel-label" aria-hidden="true"><span class="stip"></span> Een avond bij ons</span>
+          </figure>
+          <figure class="t-e"><button class="tegel" type="button" data-lichtbak="assets/img/impressie/terras-straat.webp" data-lb-alt="Het terras onder de parasols aan de Orthenstraat" aria-label="Het terras onder de parasols aan de Orthenstraat"><img src="assets/img/impressie/terras-straat.webp" alt="Het terras onder de parasols aan de Orthenstraat" loading="lazy" width="1600" height="1066"></button></figure>
+          <figure class="t-f"><button class="tegel" type="button" data-lichtbak="assets/img/impressie/gewelf-zaal.webp" data-lb-alt="De gewelfde kelderzaal met gedekte tafels" aria-label="De gewelfde kelderzaal met gedekte tafels"><img src="assets/img/impressie/gewelf-zaal.webp" alt="De gewelfde kelderzaal met gedekte tafels" loading="lazy" width="640" height="426"></button><figcaption><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bestek"/></svg> Beneden: onder de gewelven</figcaption></figure>
+        </div>
+        <div class="impressie-noot" data-rev>
+          <span class="chip"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-zoek"/></svg> Tik op een foto om hem groot te zien</span>
+          <a class="pijl-link" href="verhaal.html">Meer over het pand en de familie <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+        </div>
+      </div>
+      <dialog class="lichtbak" data-lichtbak-dialoog aria-label="Kijk alvast even binnen">
+        <img src="" alt="" data-lb-img>
+        <div class="lb-balk">
+          <span data-lb-tekst></span>
+          <span class="knoppen">
+            <button class="lb-knop" type="button" data-lb-vorige aria-label="Vorige foto"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl-links"/></svg></button>
+            <button class="lb-knop" type="button" data-lb-volgende aria-label="Volgende foto"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></button>
+            <button class="lb-knop" type="button" data-lb-sluit aria-label="Sluiten"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg></button>
+          </span>
+        </div>
+      </dialog>
     </section>
 
     <section class="sectie krap overons" aria-label="Het verhaal van Al Mundo">
@@ -339,8 +402,8 @@
           </figure>
           <figure class="verhaal-citaat">
             <span class="quote-teken" aria-hidden="true">&ldquo;</span>
-            <blockquote>Zeer vriendelijke eigenaar. Bijzonder lekker gegeten!</blockquote>
-            <figcaption><span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span> Theo Vastenburg</figcaption>
+            <blockquote>Met name Kamil is een goede gastheer. Een goede, niet te grote kaart, en toch genoeg keuze.</blockquote>
+            <figcaption><span class="sterren" role="img" aria-label="5 van 5 sterren"><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg><svg class="ikoon"><use href="assets/iconen.svg#i-ster"/></svg></span> Wilton van de Langenberg</figcaption>
           </figure>
         </div>
       </div>
@@ -348,24 +411,27 @@
 
     <section class="sectie bestelband" aria-label="Zo werkt online bestellen">
       <div class="wrap bestel-raster">
-        <div data-rev>
-          <span class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas-klok"/></svg> Zo werkt het</span>
-          <h2 class="kop-regel" style="margin-top:.5rem">Online bestellen doe je zo</h2>
+        <div class="bestel-tekst">
+          <div data-rev>
+            <span class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas-klok"/></svg> Zo werkt het</span>
+            <h2 class="kop-regel" style="margin-top:.5rem">Online bestellen doe je zo</h2>
+            <p class="bestel-intro">Eigen afhaalkaart, lagere prijzen dan in het restaurant. Kies je kwartier, wij zetten het klaar.</p>
+          </div>
           <ol class="stap-lijst" data-stagger data-rev>
-            <li class="stap-rij" data-rev>
+            <li class="stap-kaart" data-rev>
               <span class="stap-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bestek"/></svg></span>
-              <div><h3>Kies van de afhaalkaart</h3><p>Eigen afhaalprijzen, lager dan in het restaurant, met alle prijzen erbij.</p></div>
+              <div><h3>Kies van de afhaalkaart</h3><p>Met opties per gerecht: bakwijze, saus, bijgerecht.</p></div>
             </li>
-            <li class="stap-rij" data-rev>
+            <li class="stap-kaart" data-rev>
               <span class="stap-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span>
-              <div><h3>Kies je afhaaltijd</h3><p>Tussen 16.00 en 20.00 uur, tot op het kwartier.</p></div>
+              <div><h3>Kies je afhaaltijd</h3><p>Per kwartier tussen 16.00 en 20.00 uur, met de drukte in de keuken erbij.</p></div>
             </li>
-            <li class="stap-rij" data-rev>
+            <li class="stap-kaart" data-rev>
               <span class="stap-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg></span>
-              <div><h3>Haal op en reken af</h3><p>Je bestelling staat klaar aan de Orthenstraat 284. Pin of contant.</p></div>
+              <div><h3>Haal op en reken af</h3><p>Je volgt live wanneer het klaarstaat. Pin of contant aan de Orthenstraat 284.</p></div>
             </li>
           </ol>
-          <div style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.9rem">
+          <div class="bestel-acties" data-rev>
             <a class="knop knop-goud" href="bestellen.html"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
             <a class="knop knop-lijn" href="https://www.google.com/maps/dir/?api=1&destination=Al+Mundo+Orthenstraat+284+%27s-Hertogenbosch" rel="noopener" target="_blank"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Bestellen in de zaak</a>
           </div>
@@ -431,7 +497,7 @@
   </footer>
 
   <nav class="actiebalk" data-mobielcta aria-label="Snelle acties">
-    <a href="menukaart.html"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bestek"/></svg> Menukaart</a>
+    <button type="button" data-reserveer-open><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Reserveer</button>
     <a class="vol" href="bestellen.html"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
   </nav>
 

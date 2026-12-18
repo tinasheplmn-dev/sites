@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/motion.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bestel-plus.css">
   <script>document.documentElement.classList.add('js');
     if (new URLSearchParams(location.search).has('foto')) document.documentElement.classList.remove('js');</script>
   <script type="application/ld+json">
@@ -228,12 +229,12 @@
             <summary><div class="categorie-kop"><h2>Lunchdeals</h2><span class="aantal">2</span><span class="klapper" aria-hidden="true"><svg style="width:16px;height:16px;rotate:90deg"><use href="assets/iconen.svg#i-pijl"/></svg></span></div></summary>
             <article class="bestel-regel" data-item="lunch-vega" data-zoektekst="lunchdeal vegetarisch focaccia drankje dessert deal">
               <span class="beeldvak" title="Foto volgt"><svg aria-hidden="true"><use href="assets/iconen.svg#i-blad"/></svg></span>
-              <div><h3>Vegetarische lunchdeal</h3><p class="oms">Vegetarische gevulde focaccia + drankje + dessert. Zet je keuzes in de opmerking.</p><p class="prijs">€ 16,00</p></div>
+              <div><h3>Vegetarische lunchdeal</h3><p class="oms">Vegetarische gevulde focaccia + drankje + dessert, je kiest ze bij het toevoegen.</p><p class="prijs">€ 16,00</p></div>
               <span class="bestel-knopjes"><button data-min hidden aria-label="Eén vegetarische lunchdeal minder">−</button><span data-aantal hidden>0</span><button data-plus aria-label="Vegetarische lunchdeal toevoegen">+</button></span>
             </article>
             <article class="bestel-regel" data-item="lunch-vlees" data-zoektekst="lunchdeal vleeswaren focaccia drankje dessert deal">
               <span class="beeldvak" title="Foto volgt"><svg aria-hidden="true"><use href="assets/iconen.svg#i-focaccia"/></svg></span>
-              <div><h3>Lunchdeal met vleeswaren</h3><p class="oms">Gevulde focaccia naar keuze + drankje + dessert. Zet je keuzes in de opmerking.</p><p class="prijs">€ 17,50</p></div>
+              <div><h3>Lunchdeal met vleeswaren</h3><p class="oms">Gevulde focaccia naar keuze + drankje + dessert, je kiest ze bij het toevoegen.</p><p class="prijs">€ 17,50</p></div>
               <span class="bestel-knopjes"><button data-min hidden aria-label="Eén lunchdeal met vleeswaren minder">−</button><span data-aantal hidden>0</span><button data-plus aria-label="Lunchdeal met vleeswaren toevoegen">+</button></span>
             </article>
           </details>
@@ -270,7 +271,7 @@
             </div>
             <div class="veld">
               <label for="bestel-opmerking">Opmerking (niet verplicht)</label>
-              <textarea id="bestel-opmerking" name="opmerking" placeholder="Bijvoorbeeld: lunchdeal met Bari, Limonata en tiramisù"></textarea>
+              <textarea id="bestel-opmerking" name="opmerking" placeholder="Bijvoorbeeld: graag zonder rucola, of een allergie"></textarea>
             </div>
             <p class="mandje-totaal"><span>Totaal</span><span data-totaal>€ 0,00</span></p>
             <p class="foutje" data-fout="algemeen" hidden></p>
@@ -413,5 +414,6 @@ window.KAART = [
 <script src="js/motion.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/bestellen.js" defer></script>
+<script src="js/bestel-plus.js" defer></script>
 </body>
 </html>

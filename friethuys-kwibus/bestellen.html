@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/motion.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FastFoodRestaurant","name":"Friethuys Kwibus","url":"https://friethuyskwibus.nl/","telephone":"+31736908014","email":"info@friethuyskwibus.nl","servesCuisine":"Friet, snacks, burgers, softijs","priceRange":"€","address":{"@type":"PostalAddress","streetAddress":"Onderwijsboulevard 416","postalCode":"5223 DP","addressLocality":"'s-Hertogenbosch","addressCountry":"NL"},"geo":{"@type":"GeoCoordinates","latitude":51.68854,"longitude":5.28746},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"11:30","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"16:30","closes":"20:30"}]}</script>
+  <link rel="stylesheet" href="css/bestel-plus.css">
 </head>
 <body>
 
@@ -2682,7 +2683,7 @@
             </div>
           </div>
           <div class="veld">
-            <label for="afhaaltijd">Klaar om</label>
+            <label for="afhaaltijd" data-tijd-label>Klaar om</label>
             <select id="afhaaltijd" name="tijd" required></select>
             <p class="fout" data-fout="tijd" hidden></p>
           </div>
@@ -2806,6 +2807,7 @@
 <script src="js/main.js" defer></script>
 <script src="js/kaartdata.js" defer></script>
 <script src="js/bestellen.js" defer></script>
+<script src="js/bestel-plus.js" defer></script>
 <script src="js/demo-api.js" defer></script>
 </body>
 </html>
