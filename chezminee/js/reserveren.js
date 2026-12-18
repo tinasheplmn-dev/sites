@@ -98,7 +98,7 @@
       '    <p class="fout" data-fout hidden style="color:#b3261e;font-weight:600;font-size:.93rem"></p>' +
       '    <button class="knop knop-vol" type="submit">Bevestig de reservering</button>' +
       '    <p class="noot">Je krijgt direct een bevestiging op je scherm en het team neemt contact op als er iets niet past.</p>' +
-      '    <p class="mettafel-noot">Reserveringssysteem powered by <a href="https://mettafel.nl" target="_blank" rel="noopener">Mettafel</a></p>' +
+      '    <p class="mettafel-noot">Reserveringssysteem powered by <a href="https://servemore.nl" target="_blank" rel="noopener">ServeMore.nl</a></p>' +
       '  </div>' +
       '</form>';
 
@@ -246,7 +246,7 @@
       '  <h2 style="font-size:1.4rem">À bientôt!</h2>' +
       '  <p>Je reservering <strong>' + nummer + '</strong> voor <strong>' + keuze.gasten + '</strong> ' + (keuze.gasten === 1 ? 'persoon' : 'personen') + ' op <strong>' + datumNaam(new Date(keuze.datum + 'T12:00')).toLowerCase() + ' om ' + keuze.tijd + '</strong> staat genoteerd. Het team van Chez Minée neemt alleen contact op als er iets niet past.</p>' +
       '  <a class="knop knop-lijn" style="width:auto" download="chez-minee.ics" href="' + agenda + '">Zet in je agenda</a>' +
-      '  <p class="mettafel-noot">Reserveringssysteem powered by <a href="https://mettafel.nl" target="_blank" rel="noopener">Mettafel</a></p>' +
+      '  <p class="mettafel-noot">Reserveringssysteem powered by <a href="https://servemore.nl" target="_blank" rel="noopener">ServeMore.nl</a></p>' +
       '</div></div>';
   }
 

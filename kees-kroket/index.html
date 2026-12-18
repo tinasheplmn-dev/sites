@@ -15,6 +15,8 @@
   <link rel="icon" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="icon" sizes="192x192" href="assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" as="image" href="assets/img/hero-kees-mobiel.webp" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="assets/img/hero-kees-1800.webp" imagesrcset="assets/img/hero-kees-1800.webp 1800w, assets/img/hero-kees-3600.webp 3600w" imagesizes="100vw" media="(min-width: 761px)">
   <link rel="preload" href="assets/fonts/Oswald-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/Figtree-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
@@ -49,7 +51,7 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
 
 <div class="topbalk" role="region" aria-label="Snel bereikbaar">
   <div class="wrap">
@@ -110,33 +112,27 @@
 
 <main id="inhoud">
 
-  <section class="hero" aria-label="Welkom" data-hero data-rev>
+  <section class="hero fotohero" aria-label="Welkom bij Kees Kroket" data-hero data-rev>
+    <picture class="hero-achter">
+      <source media="(max-width: 760px)" srcset="assets/img/hero-kees-mobiel.webp" width="1000" height="845">
+      <img src="assets/img/hero-kees-1800.webp" srcset="assets/img/hero-kees-1800.webp 1800w, assets/img/hero-kees-3600.webp 3600w" sizes="100vw" width="1800" height="889" alt="Burger met verse frites op een houten terrastafel in de late zon" fetchpriority="high">
+    </picture>
+    <div class="hero-sluier" aria-hidden="true"></div>
     <div class="wrap">
-      <div>
+      <div class="hero-tekst">
         <span class="krijtje">sinds 1983 aan de Visstraat</span>
-        <h1>Vers van het bord, <span class="geel">tot diep in de nacht</span></h1>
-        <ul class="hero-chips">
-          <li class="chip"><svg aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg>7 dagen per week open</li>
-          <li class="chip"><svg aria-hidden="true"><use href="assets/iconen.svg#i-groep"/></svg>Zitplaatsen binnen en terras</li>
-          <li class="chip"><svg aria-hidden="true"><use href="assets/iconen.svg#i-frietje"/></svg>Ruim 150 gerechten en snacks</li>
-          <li class="chip"><svg aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>Halal en vega op de kaart</li>
+        <h1>De lekkerste stop <span class="geel">van de dag</span></h1>
+        <ul class="hero-punten">
+          <li><span class="punt-ring" aria-hidden="true"><svg><use href="assets/iconen.svg#i-usp-open"/></svg></span>7 dagen open, do t/m za tot 01:30</li>
+          <li><span class="punt-ring" aria-hidden="true"><svg><use href="assets/iconen.svg#i-usp-bank"/></svg></span>Zitplaatsen binnen en een terras aan de Visstraat</li>
+          <li><span class="punt-ring" aria-hidden="true"><svg><use href="assets/iconen.svg#i-usp-kroket"/></svg></span>Ruim 150 gerechten en snacks</li>
+          <li><span class="punt-ring" aria-hidden="true"><svg><use href="assets/iconen.svg#i-usp-blad"/></svg></span>Halal en vega op de kaart</li>
         </ul>
         <div class="hero-knoppen">
           <a class="knop knop-vol" href="bestellen.html"><svg aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg>Bestel online</a>
           <a class="knop knop-lijn" href="menukaart.html">Bekijk de menukaart</a>
         </div>
         <p class="hero-status" data-status><span class="bol" aria-hidden="true"></span><span class="status-tekst">Do t/m za open tot 01:30, zie de openingstijden onderaan</span></p>
-      </div>
-      <div class="menubord" aria-label="De vijf kaarten met vanafprijzen">
-        <span class="krijtje">de kaart van Kees</span>
-        <ul>
-          <li><a href="menukaart.html#frites"><span class="naam">Frites en snacks</span><span class="stippels" aria-hidden="true"></span><span class="prijs">vanaf 2,50</span></a></li>
-          <li><a href="menukaart.html#burgers"><span class="naam">Burgers</span><span class="stippels" aria-hidden="true"></span><span class="prijs">vanaf 6,50</span></a></li>
-          <li><a href="menukaart.html#broodjes"><span class="naam">Broodjes</span><span class="stippels" aria-hidden="true"></span><span class="prijs">vanaf 5,75</span></a></li>
-          <li><a href="menukaart.html#gerechten"><span class="naam">Schotels</span><span class="stippels" aria-hidden="true"></span><span class="prijs">vanaf 4,00</span></a></li>
-          <li><a href="menukaart.html#desserts"><span class="naam">IJs en shakes</span><span class="stippels" aria-hidden="true"></span><span class="prijs">vanaf 1,50</span></a></li>
-        </ul>
-        <p class="menubord-voet">De hele kaart staat gewoon online, met alle prijzen. <a href="menukaart.html">Bekijk de menukaart</a></p>
       </div>
     </div>
   </section>
@@ -227,7 +223,7 @@
         </div>
         <div class="zo-beeld" data-rev>
           <figure class="boog">
-            <img src="assets/img/afhalen-420.webp" srcset="assets/img/afhalen-420.webp 420w, assets/img/afhalen-760.webp 760w" sizes="(max-width: 860px) 100vw, 42vw" width="760" height="859" alt="Een bakje verse frites wordt over de toonbank aangereikt" loading="lazy">
+            <img src="assets/img/afhalen-420.webp" srcset="assets/img/afhalen-420.webp 420w, assets/img/afhalen-760.webp 760w" sizes="(max-width: 860px) 100vw, 42vw" width="760" height="859" alt="Drie krokante kroketten op een houten plankje, in warm licht" loading="lazy">
           </figure>
           <div class="balie-kaart">
             <span class="balie-icoon" aria-hidden="true"><svg><use href="assets/iconen.svg#i-pin"/></svg></span>
@@ -275,21 +271,21 @@
       </div>
       <div class="pijlers">
         <article class="pijler pijler-foto" data-rev>
-          <figure><img src="assets/img/kaart-burger-800.webp" width="800" height="533" alt="Burger met bacon en gesmolten kaas op een donkere ondergrond" loading="lazy"></figure>
+          <figure><img src="assets/img/kaart-burger-800.webp" width="800" height="533" alt="Drie burgers met frites op een houten plank" loading="lazy"></figure>
           <div class="pijler-tekst">
             <h3>Vlees met een verhaal</h3>
             <p>De burgers zijn van Hereford, 100% scharrelrundvlees. Waar het kan kiezen we Beter Leven-producten zonder dat jij meer betaalt, en we werken met lokale leveranciers.</p>
           </div>
         </article>
         <article class="pijler pijler-foto" data-rev>
-          <figure><img src="assets/img/kaart-frites-800.webp" width="800" height="1067" alt="Goudgele frites van bovenaf op een donker vlak" loading="lazy"></figure>
+          <figure><img src="assets/img/kaart-frites-800.webp" width="800" height="1067" alt="Dikke goudgele frites met geraspte kaas" loading="lazy"></figure>
           <div class="pijler-tekst">
             <h3>Verantwoord gefrituurd</h3>
             <p>We frituren volgens het keurmerk Verantwoord Frituren en verpakken duurzaam. Op de MVO-scorekaart van de Restaria-formule scoren we daar de volle punten op.</p>
           </div>
         </article>
         <article class="pijler pijler-foto" data-rev>
-          <figure><img src="assets/img/kaart-kidsbox-800.webp" width="800" height="533" alt="Een bakje verse frites wordt overhandigd tegen een donkere achtergrond" loading="lazy"></figure>
+          <figure><img src="assets/img/kaart-kidsbox-800.webp" width="800" height="533" alt="Snacks met frites en een bakje saus" loading="lazy"></figure>
           <div class="pijler-tekst">
             <h3>Kidsmenu voor KiKa</h3>
             <p>Het kidsmenu (8,00) komt met frites, een snack naar keuze, een ijsje en een verrassing. Van elk verkocht kidsmenu gaat 0,50 naar KiKa.</p>

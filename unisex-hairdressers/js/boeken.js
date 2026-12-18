@@ -317,7 +317,7 @@
 
   function ics(b, naam) {
     var a = b.datum.replace(/-/g, ''), s = b.tijd.replace(':', '') + '00', e = b.eind.replace(':', '') + '00';
-    var tekst = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mettafel//Unisex Hairdressers//EN', 'BEGIN:VEVENT',
+    var tekst = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ServeMore.nl//Unisex Hairdressers//EN', 'BEGIN:VEVENT',
       'UID:' + b.id + '@unisexhairdressers.london', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
       'DTSTART;TZID=Europe/London:' + a + 'T' + s, 'DTEND;TZID=Europe/London:' + a + 'T' + e,
       'SUMMARY:Hair appointment at Unisex Hairdressers', 'LOCATION:639 Commercial Road\\, London E14 7NT',

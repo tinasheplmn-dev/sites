@@ -146,7 +146,7 @@
   var balk = document.createElement('div');
   balk.className = 'bestelbalk';
   balk.setAttribute('aria-live', 'polite');
-  balk.innerHTML = '<span class="info"><span data-samenvatting></span><small>Bestellen powered by Mettafel</small></span><button type="button" class="knop" data-open>Bestellen' + ic('i-pijl') + '</button>';
+  balk.innerHTML = '<span class="info"><span data-samenvatting></span><small>Bestellen powered by ServeMore.nl</small></span><button type="button" class="knop" data-open>Bestellen' + ic('i-pijl') + '</button>';
   document.body.appendChild(balk);
   var balkInfo = balk.querySelector('[data-samenvatting]');
 
@@ -266,7 +266,7 @@
       '<div class="melding algemeen" data-fout="algemeen" role="alert" hidden></div>' +
       '<div class="knoppen">' +
       '<button type="submit" class="knop knop-vol" data-plaats>Plaats je bestelling · ' + euro(t.totaal) + '</button>' +
-      '<span class="mettafel">Betalen in de zaak. Bestellen powered by Mettafel.</span>' +
+      '<span class="mettafel">Betalen in de zaak. Bestellen powered by ServeMore.nl.</span>' +
       '<button type="button" class="terug" data-terug>' + ic('i-pijl') + 'Terug naar je mandje</button>' +
       '</div>' +
       '</form>'
@@ -448,7 +448,7 @@
       '<a class="knop knop-vol" href="' + agendaHref(antwoord, dag, bestelling) + '" download="broodje-beekveld-' + ontsmet(antwoord.id) + '.ics">' + ic('i-agenda') + 'Zet in je agenda</a>' +
       '<a class="knop knop-lijn" href="' + ROUTE_HREF + '" target="_blank" rel="noopener">' + ic('i-route') + 'Route</a>' +
       '<a class="knop knop-lijn" href="' + APP_HREF + '" target="_blank" rel="noopener">' + ic('i-app') + 'Vraag stellen</a>' +
-      '<span class="mettafel">Bestellen powered by Mettafel</span>' +
+      '<span class="mettafel">Bestellen powered by ServeMore.nl</span>' +
       '</div>'
     );
     /* mandje leeg: de bestelling is binnen */

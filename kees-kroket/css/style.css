@@ -857,3 +857,78 @@ details.bestelgroep[open] .groepkop::before { transform: rotate(-135deg) transla
   .stapbadge { width: 48px; height: 48px; }
   .stapbadge svg { width: 21px; height: 21px; }
 }
+
+/* ---------- fotohero homepage (18-12-2026, v2: beeldvullend, zonder menukaart) ----------
+   Warme foto over het hele vlak, kopbalk transparant tot je scrolt.
+   Kop op één regel, punten onder elkaar met eigen iconen. */
+.home header.balk:not(.zweeft) { background: transparent; border-bottom-color: transparent; }
+.home header.balk { transition: background var(--duur) var(--vlot), box-shadow var(--duur) var(--vlot); }
+
+.hero.fotohero {
+  margin-top: -77px;
+  padding-block: calc(77px + clamp(3.5rem, 8vw, 7rem)) clamp(4rem, 9vw, 8rem);
+  min-height: clamp(640px, 94svh, 960px);
+  display: grid; align-items: center;
+  overflow: hidden;
+  background: #0d0a08;
+  isolation: isolate;
+}
+.fotohero .hero-achter { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.fotohero .hero-achter img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 100% 45%;
+}
+.fotohero .hero-sluier {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(13, 10, 8, .86) 0%, rgba(13, 10, 8, .66) 30%, rgba(13, 10, 8, .2) 58%, rgba(13, 10, 8, 0) 74%),
+    linear-gradient(180deg, rgba(13, 10, 8, .6) 0%, rgba(13, 10, 8, 0) 20%),
+    linear-gradient(0deg, rgba(13, 10, 8, .55) 0%, rgba(13, 10, 8, 0) 22%);
+}
+.fotohero .wrap { display: block; }
+.fotohero h1 {
+  font-size: clamp(2.6rem, 4.6vw, 4.25rem);
+  line-height: 1.02;
+  white-space: nowrap;
+  margin: .5rem 0 2rem;
+  text-shadow: 0 2px 28px rgba(0, 0, 0, .6);
+}
+.fotohero .krijtje { font-size: var(--fs-hand); }
+.fotohero .hero-punten li, .fotohero .hero-status { text-shadow: 0 1px 14px rgba(0, 0, 0, .6); }
+
+.hero-punten { list-style: none; display: grid; gap: .85rem; margin: 0 0 2.2rem; }
+.hero-punten li {
+  display: flex; align-items: center; gap: .9rem;
+  font-weight: 600; font-size: 1.06rem; color: var(--krijt);
+}
+.punt-ring {
+  width: 2.6rem; height: 2.6rem; flex: none;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid rgba(233, 178, 19, .6);
+  background: rgba(13, 10, 8, .45);
+  color: var(--merk);
+}
+.punt-ring svg { width: 1.3rem; height: 1.3rem; }
+
+@media (max-width: 1180px) {
+  .fotohero h1 { font-size: clamp(2.4rem, 4.4vw, 3.4rem); }
+}
+@media (max-width: 1020px) {
+  .fotohero h1 { white-space: normal; }
+  .fotohero .hero-sluier { background: linear-gradient(90deg, rgba(13, 10, 8, .88) 0%, rgba(13, 10, 8, .62) 50%, rgba(13, 10, 8, .2) 85%), linear-gradient(0deg, rgba(13, 10, 8, .6) 0%, rgba(13, 10, 8, 0) 20%); }
+}
+@media (max-width: 860px) {
+  .hero.fotohero { margin-top: -69px; padding-top: calc(69px + 3rem); }
+}
+@media (max-width: 760px) {
+  .hero.fotohero {
+    min-height: 0; display: block;
+    padding-bottom: calc(84.5vw + 1.25rem);
+  }
+  .fotohero .hero-achter { inset: auto 0 0 0; aspect-ratio: 1000 / 845; }
+  .fotohero .hero-achter img { object-position: 50% 100%; }
+  .fotohero .hero-sluier { background: linear-gradient(180deg, rgba(13, 10, 8, .35) 0%, rgba(13, 10, 8, 0) 30%); }
+  .fotohero h1 { font-size: clamp(2.3rem, 10.5vw, 3rem); }
+  .hero-punten li { font-size: 1rem; }
+}

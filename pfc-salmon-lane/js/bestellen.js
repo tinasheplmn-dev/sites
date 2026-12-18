@@ -160,7 +160,7 @@
     '    <div data-account-klaar></div>' +
     '    <button type="button" class="knop knop-lijn lade-knop" data-sluit-lade>' + T.nogmaals + '</button>' +
     '  </div>' +
-    '  <p class="mettafel-noot">' + T.powered + ' <a href="https://mettafel.nl" rel="noopener" target="_blank">Mettafel</a></p>' +
+    '  <p class="mettafel-noot">' + T.powered + ' <a href="https://servemore.nl" rel="noopener" target="_blank">ServeMore.nl</a></p>' +
     '</aside>';
   document.body.appendChild(lade);
 

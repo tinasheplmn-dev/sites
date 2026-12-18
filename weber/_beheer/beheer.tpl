@@ -89,7 +89,7 @@
     <div class="tellers" data-tellers></div>
     <div class="zoek"><input type="search" data-zoek placeholder="Zoek op naam, plaats of nummer"><span class="dim" data-aantal></span></div>
     <div class="lijst" data-lijst></div>
-    <p class="mettafel">Beheer powered by Mettafel · vernieuwt elke 30 seconden · nieuwe aanvragen staan bovenaan met een rode rand</p>
+    <p class="mettafel">Beheer powered by ServeMore.nl · vernieuwt elke 30 seconden · nieuwe aanvragen staan bovenaan met een rode rand</p>
   </div>
 </main>
 

@@ -574,7 +574,7 @@
       function stamp(d) { return d.getFullYear() + twee(d.getMonth() + 1) + twee(d.getDate()) + 'T' + twee(d.getHours()) + twee(d.getMinutes()) + '00'; }
       function veilig(s) { return String(s).replace(/\\/g, '\\\\').replace(/[,;]/g, function (c) { return '\\' + c; }); }
       var regels = t.regels.map(function (r) { return r.aantal + 'x ' + r.naam + (r.opties ? ' (' + r.opties + ')' : ''); });
-      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mettafel//' + CONFIG.zaak.naam + '//NL', 'BEGIN:VEVENT',
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ServeMore.nl//' + CONFIG.zaak.naam + '//NL', 'BEGIN:VEVENT',
         'UID:' + t.id + '@' + CONFIG.zaak.domein,
         'DTSTART:' + stamp(m), 'DTEND:' + stamp(eind),
         'SUMMARY:' + veilig(w.agendaTitel + ' (' + t.id + ')'),

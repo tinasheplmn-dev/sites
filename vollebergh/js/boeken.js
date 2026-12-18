@@ -73,7 +73,7 @@
       (isWidget ? '<button type="button" class="bk-rond" data-bk-sluit aria-label="Venster sluiten">' + ico('sluit') + '</button>' : '') + '</div>' +
       '<div class="bk-voortgang" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' +
       '<div class="bk-inhoud" data-bk-inhoud tabindex="-1"><p class="bk-noot">Even geduld, de behandelingen laden.</p></div>' +
-      '<div class="bk-voet"><span class="bk-keuze" data-bk-keuze>Nog niets gekozen</span><span class="bk-prijs" data-bk-prijs></span><span class="bk-powered">Powered by Mettafel</span></div>';
+      '<div class="bk-voet"><span class="bk-keuze" data-bk-keuze>Nog niets gekozen</span><span class="bk-prijs" data-bk-prijs></span><span class="bk-powered">Powered by ServeMore.nl</span></div>';
     var inhoud = root.querySelector('[data-bk-inhoud]');
     var elTitel = root.querySelector('[data-bk-titel]'), elNr = root.querySelector('[data-bk-nr]');
     var elTerug = root.querySelector('[data-bk-terug]'), elKeuze = root.querySelector('[data-bk-keuze]'), elPrijs = root.querySelector('[data-bk-prijs]');
@@ -254,7 +254,7 @@
       var start = body.datum.replace(/-/g, '') + 'T' + body.tijd.replace(':', '') + '00';
       var e = new Date(body.datum + 'T' + body.tijd + ':00'); e.setMinutes(e.getMinutes() + body.duur);
       var eind = isoVan(e).replace(/-/g, '') + 'T' + String(e.getHours()).padStart(2, '0') + String(e.getMinutes()).padStart(2, '0') + '00';
-      return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vollebergh Kappers//Mettafel//NL', 'BEGIN:VEVENT', 'UID:' + id + '@volleberghkappers.nl', 'DTSTART:' + start, 'DTEND:' + eind,
+      return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vollebergh Kappers//ServeMore.nl//NL', 'BEGIN:VEVENT', 'UID:' + id + '@volleberghkappers.nl', 'DTSTART:' + start, 'DTEND:' + eind,
         'SUMMARY:Kapper: ' + kaleNaam(body.behandeling) + ' bij ' + naamVan(body.medewerker), 'LOCATION:Vollebergh Kappers, Brede Haven 8, 5211 TL \'s-Hertogenbosch',
         'DESCRIPTION:Verzetten of annuleren tot twee werkdagen vooraf via 073 613 6458.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     }
