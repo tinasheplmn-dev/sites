@@ -1,5 +1,0 @@
-.env*
-!env.voorbeeld
-.data/
-node_modules/
-.vercel
