@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Eigen iconenset Tandoori: stroke 1.7, ronde uiteinden, getekend op 24x24.
+       Vormen naar Lucide/Phosphor-conventies, aangepast aan het blokdruk-merk. -->
+
+  <!-- merkteken: lotus in stempelkader -->
+  <symbol id="i-lotus" viewBox="0 0 48 48">
+    <rect x="3.5" y="3.5" width="41" height="41" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+    <rect x="7.5" y="7.5" width="33" height="33" rx="1.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+    <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+      d="M24 14c2.6 3 3.8 6 3.8 9.2 0 3.8-1.7 6.6-3.8 8.3-2.1-1.7-3.8-4.5-3.8-8.3 0-3.2 1.2-6.2 3.8-9.2Z
+         M24 31.5c-3.3 1.5-6.6 1.6-9.8-.4 1-3.6 3.1-6.1 6.3-7.6
+         M24 31.5c3.3 1.5 6.6 1.6 9.8-.4-1-3.6-3.1-6.1-6.3-7.6
+         M14.5 34.5h19"/>
+  </symbol>
+
+  <!-- vinkje als stempeltje: voor bullets -->
+  <symbol id="i-vink" viewBox="0 0 24 24">
+    <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="2.5"/>
+    <path d="m7.6 12.2 3 3.2 5.8-6.8"/>
+  </symbol>
+
+  <!-- chilipeper: pittigheid -->
+  <symbol id="i-chili" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M16.3 6.4c.4-1.5 1.6-2.6 3.2-2.9.5-.1.9.3.8.8-.1.6-.4 1.2-.8 1.7 1 .5 1.7 1.4 1.9 2.6.1.5-.3.9-.8.9-1.9.1-3.5-.7-4.4-2.1Z"/>
+    <path d="M16.5 7.6c1 1.2 1.4 2.9.9 4.9-1 4.2-5.2 7.6-10.6 8.4-2 .3-3.6-.2-4.2-1 1.7-.4 3-1.2 3.7-2.3"/>
+    <path d="M6.3 17.6c3.4-.6 6.4-3 7.6-6.2.5-1.5 1.3-2.9 2.6-3.8"/>
+  </symbol>
+
+  <!-- vlam: de tandoor -->
+  <symbol id="i-vlam" viewBox="0 0 24 24">
+    <path d="M12 3c1 2.6 2.8 4.3 4.6 6.1 1.6 1.7 2.4 3.4 2.4 5.2A7 7 0 0 1 5 14.3c0-2.4 1.2-4.2 2.6-5.8-.1 1.5.3 2.6 1.2 3.4C9 9 10 5.8 12 3Z"/>
+    <path d="M12 20.5a3.4 3.4 0 0 1-3.4-3.4c0-1.5 1-2.6 2-3.7.3 1 .9 1.6 1.7 1.9.6-.7 1-1.6 1.1-2.6 1.2 1.3 2 2.7 2 4.4a3.4 3.4 0 0 1-3.4 3.4Z" opacity=".55"/>
+  </symbol>
+
+  <!-- ster: reviews -->
+  <symbol id="i-ster" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="m12 2.6 2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 16.9 6.3 20l1.2-6.3L2.8 9.3l6.4-.8L12 2.6Z"/>
+  </symbol>
+
+  <!-- bestek: reserveren -->
+  <symbol id="i-bestek" viewBox="0 0 24 24">
+    <path d="M7 3v7.5M4.5 3v4.7c0 1.5 1.1 2.7 2.5 2.8M9.5 3v4.7c0 1.5-1.1 2.7-2.5 2.8M7 10.5V21"/>
+    <path d="M17.5 3c-1.9 1.2-3 3.4-3 6.2 0 2 .9 3.3 3 3.3V21M17.5 3V12.5"/>
+  </symbol>
+
+  <!-- tas: afhalen -->
+  <symbol id="i-tas" viewBox="0 0 24 24">
+    <path d="M5.5 8h13l-1 12.2a1.8 1.8 0 0 1-1.8 1.6H8.3a1.8 1.8 0 0 1-1.8-1.6L5.5 8Z"/>
+    <path d="M9 10.5V6.3a3 3 0 0 1 6 0v4.2"/>
+  </symbol>
+
+  <!-- scooter: bezorgen -->
+  <symbol id="i-scooter" viewBox="0 0 24 24">
+    <circle cx="6" cy="17.5" r="2.6"/>
+    <circle cx="18.5" cy="17.5" r="2.6"/>
+    <path d="M8.6 17.5h5.2l1.7-7.2a3 3 0 0 1 2.9-2.3h1.1M13 5h2.6l.9 3"/>
+    <path d="M3.5 13.5h5l1.4 2.4"/>
+  </symbol>
+
+  <!-- locatiespeld -->
+  <symbol id="i-pin" viewBox="0 0 24 24">
+    <path d="M12 21.5c4-4.2 7-7.9 7-11.4a7 7 0 1 0-14 0c0 3.5 3 7.2 7 11.4Z"/>
+    <circle cx="12" cy="9.8" r="2.6"/>
+  </symbol>
+
+  <!-- klok: openingstijden -->
+  <symbol id="i-klok" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M12 7v5l3.4 2"/>
+  </symbol>
+
+  <!-- envelop: mail -->
+  <symbol id="i-mail" viewBox="0 0 24 24">
+    <rect x="3" y="5.5" width="18" height="13" rx="2"/>
+    <path d="m3.8 7 8.2 6 8.2-6"/>
+  </symbol>
+
+  <!-- kalender: agenda-bestand -->
+  <symbol id="i-kalender" viewBox="0 0 24 24">
+    <rect x="3.5" y="5" width="17" height="16" rx="2"/>
+    <path d="M8 3v4M16 3v4M3.5 10.5h17"/>
+  </symbol>
+
+  <!-- kruis: sluiten -->
+  <symbol id="i-kruis" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+
+  <!-- plus: uitklappen faq -->
+  <symbol id="i-plus" viewBox="0 0 24 24">
+    <path d="M12 5v14M5 12h14"/>
+  </symbol>
+
+  <!-- hamburger: mobiel menu -->
+  <symbol id="i-menu" viewBox="0 0 24 24">
+    <path d="M4 7h16M4 12h16M4 17h16"/>
+  </symbol>
+
+  <!-- chevron omlaag: inklappers -->
+  <symbol id="i-chevron" viewBox="0 0 24 24">
+    <path d="m6 9.5 6 6 6-6"/>
+  </symbol>
+
+  <!-- camera: foto volgt -->
+  <symbol id="i-camera" viewBox="0 0 24 24">
+    <path d="M4 8.5h3l1.5-2.5h7L17 8.5h3a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5Z"/>
+    <circle cx="12" cy="13.5" r="3.2"/>
+  </symbol>
+
+  <!-- blaadje: vegetarisch -->
+  <symbol id="i-blad" viewBox="0 0 24 24">
+    <path d="M5 19c0-8 4.5-13.5 14-14-.3 9.6-5.4 14.2-12 14"/>
+    <path d="M5 19c3-4.5 6.5-7.8 10.5-10"/>
+  </symbol>
+
+  <!-- kom met stoom: curry -->
+  <symbol id="i-kom" viewBox="0 0 24 24">
+    <path d="M3.5 12.5h17c0 3.6-2.2 6.4-5.4 7.6l.4 1.4H8.5l.4-1.4c-3.2-1.2-5.4-4-5.4-7.6Z"/>
+    <path d="M9.5 9.3c-.8-1.2-.7-2.3.2-3.3.7-.8.8-1.6.4-2.5M14 9.3c-.8-1.2-.7-2.3.2-3.3.7-.8.8-1.6.4-2.5"/>
+  </symbol>
+
+  <!-- zoeken -->
+  <symbol id="i-zoek" viewBox="0 0 24 24">
+    <circle cx="10.5" cy="10.5" r="6.5"/>
+    <path d="m15.5 15.5 5 5"/>
+  </symbol>
+
+  <!-- pijl rechts -->
+  <symbol id="i-pijl" viewBox="0 0 24 24">
+    <path d="M4 12h16M14 6l6 6-6 6"/>
+  </symbol>
+
+  <!-- naan/brood op plank -->
+  <symbol id="i-naan" viewBox="0 0 24 24">
+    <path d="M8.5 3.5c5.5 0 10 3.8 10 8.8 0 4.6-3.6 8.2-8 8.2-4.6 0-7-3.2-7-7.2 0-2.1.8-3.5 2-4.9 1.4-1.6 3-2.7 3-4.9Z"/>
+    <path d="M10.5 10.5h.01M13.8 13.2h.01M9.6 14.8h.01" stroke-width="2.4"/>
+  </symbol>
+</svg>

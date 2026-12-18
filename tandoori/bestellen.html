@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online bestellen · Tandoori Den Bosch</title>
+  <meta name="description" content="Bestel online bij Tandoori Den Bosch: afhalen of bezorgen, elke avond tot 22.00 uur. Stel je curry samen met je eigen basis, stijl en pittigheid. Betalen bij ontvangst.">
+  <link rel="canonical" href="https://www.tandooridenbosch.nl/bestellen.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/eczar-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/bestel-plus.css">
+  <meta property="og:title" content="Online bestellen · Tandoori Den Bosch">
+  <meta property="og:description" content="Bestel online bij Tandoori Den Bosch: afhalen of bezorgen, elke avond tot 22.00 uur. Stel je curry samen met je eigen basis, stijl en pittigheid. Betalen bij ontvangst.">
+  <meta property="og:image" content="https://www.tandooridenbosch.nl/assets/img/hero-interieur.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "Restaurant", "name": "Tandoori Indiaas Restaurant",
+    "servesCuisine": "Indiaas", "url": "https://www.tandooridenbosch.nl/", "telephone": "+31736895660",
+    "address": { "@type": "PostalAddress", "streetAddress": "Molenstraat 23", "postalCode": "5211 DR", "addressLocality": "'s-Hertogenbosch", "addressCountry": "NL" },
+    "hasMenu": "https://www.tandooridenbosch.nl/menukaart", "acceptsReservations": "https://www.tandooridenbosch.nl/reserveren" }
+  </script>
+<script src="js/demo-api.js"></script>
+</head>
+<body class="bestellen licht" style="background:var(--papier);color:var(--inkt)">
+
+<div class="topregel">
+  <div class="wrap">
+    <span class="adres">Molenstraat 23, hartje 's-Hertogenbosch · 073 689 56 60</span>
+    <span class="rechts">
+      <span class="score"><span class="ster">★</span> 4,1 · 442 reviews</span>
+      <span data-open-status><span class="stip"></span> Elke dag geopend van 17.00 tot 23.00 uur</span>
+    </span>
+  </div>
+</div>
+
+<header class="hoofdbalk" data-balk>
+  <div class="wrap">
+    <a class="merk" href="index.html" aria-label="Tandoori, naar de homepage">
+      <svg class="ikoon merkteken" aria-hidden="true"><use href="assets/iconen.svg#i-lotus"/></svg>
+      <span class="naam">Tandoori<span class="sub">Indiaas restaurant · Den Bosch</span></span>
+    </a>
+    <nav class="hoofdnav" aria-label="Hoofdnavigatie">
+      <a href="menukaart.html">Menukaart</a>
+      <a href="bestellen.html" aria-current="page">Bestellen</a>
+      <a href="contact.html">Contact</a>
+      <a class="taal" href="bestellen-en.html" lang="en">EN</a>
+      <a class="knop knop-vol" href="reserveren.html">Reserveer een tafel</a>
+    </nav>
+    <button class="menuknop" data-menu-knop aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-menu"/></svg></button>
+  </div>
+</header>
+<div class="mobiel-menu" id="mobiel-menu">
+  <button class="sluit" data-menu-sluit aria-label="Menu sluiten"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg></button>
+  <a href="index.html">Home</a>
+  <a href="menukaart.html">Menukaart</a>
+  <a href="bestellen.html" aria-current="page">Bestellen</a>
+  <a href="contact.html">Contact</a>
+  <a href="bestellen-en.html" lang="en">English</a>
+  <a class="knop knop-vol" href="reserveren.html">Reserveer een tafel</a>
+</div>
+<main class="licht">
+  <div class="wrap kaart-intro">
+    <p class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Afhalen en bezorgen</p>
+    <h1>Bestel online, klaar op <span class="goud">jouw tijd</span></h1>
+    <p style="margin-top:.6rem">Dit is de aparte afhaal- en bezorgkaart, voordeliger dan de kaart in het restaurant. Kies je gerechten of stel je eigen curry samen; wij zorgen dat alles vers klaarstaat op de tijd die jij kiest. Betalen doe je bij ontvangst, met pin of contant.</p>
+    <div class="chips">
+      <span class="chip" data-open-status><span class="stip open"></span> Elke dag geopend van 17.00 tot 23.00 uur</span>
+      <span class="chip"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Afhalen: Molenstraat 23</span>
+      <span class="chip"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-scooter"/></svg> Bezorgen tot 22.00 uur</span>
+    </div>
+  </div>
+
+  <section class="sectie licht" style="padding-top:clamp(2.5rem,5vw,4.5rem)" aria-label="Bestellen">
+    <div class="wrap bestel-layout">
+      <div class="bestel-menu">
+        <div class="bestel-zoekbalk" data-rev>
+          <input type="search" data-bestel-zoek placeholder="Zoek een gerecht, bijvoorbeeld korma of nan..." aria-label="Zoek in de kaart">
+          <div class="bestel-chips">
+            <button type="button" class="slot" data-chip="samensteller">Curry samenstellen</button>
+        <button type="button" class="slot" data-chip="soepen">Soepen</button>
+        <button type="button" class="slot" data-chip="gebakken">Gebakken voorgerechten</button>
+        <button type="button" class="slot" data-chip="gegrild-voor">Gegrilde voorgerechten uit de tandoor</button>
+        <button type="button" class="slot" data-chip="gegrild-hoofd">Gegrilde hoofdgerechten uit de tandoor</button>
+        <button type="button" class="slot" data-chip="bijgerechten">Bijgerechten</button>
+        <button type="button" class="slot" data-chip="nan">Nan uit de tandoor</button>
+        <button type="button" class="slot" data-chip="dranken">Dranken</button>
+          </div>
+        </div>
+        <p data-zoek-leeg hidden class="dim">Niets gevonden. Probeer een ander woord, of kies hierboven een categorie.</p>
+
+        <!-- de curry-samensteller: basis, stijl, pittigheid -->
+        <div class="etiket samensteller" id="bestel-samensteller" role="region" aria-label="Curry samenstellen" data-rev>
+          <p class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kom"/></svg> Currygerechten (nrs. 20-34)</p>
+          <h2 style="font-size:1.5rem">Stel je curry samen</h2>
+          <div class="stap-label"><span class="nr">1.</span> Kies je basis</div>
+          <div class="slot-raster" role="group" aria-label="Basis">
+            <button type="button" class="slot" data-sam-basis="vegetarisch" aria-pressed="false">Vegetarisch · € 15,95</button>
+            <button type="button" class="slot" data-sam-basis="kip" aria-pressed="true">Kip · € 16,95</button>
+            <button type="button" class="slot" data-sam-basis="lam" aria-pressed="false">Lamsvlees · € 18,95</button>
+            <button type="button" class="slot" data-sam-basis="garnalen" aria-pressed="false">Grote garnalen · € 20,95</button>
+          </div>
+          <div class="stap-label"><span class="nr">2.</span> Kies je stijl</div>
+          <div class="slot-raster stijl-raster" role="group" aria-label="Stijl">
+            <button type="button" class="slot stijl-slot" data-sam-stijl="korma" aria-pressed="true" title="Milde curry bereid met rozijnen en cashewnoten in een roomsaus."><span class="stijl-naam">Korma<span class="pit-plek"></span></span><small>Milde curry bereid met rozijnen en cashewnoten in een roomsaus.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="kasmir" aria-pressed="false" title="Zeer geliefd mild gerecht met mango, ananas, lychees, cashewnoten en rozijnen in een roomsaus."><span class="stijl-naam">Kasmir<span class="pit-plek"></span></span><small>Zeer geliefd mild gerecht met mango, ananas, lychees, cashewnoten en rozijnen in een roomsaus.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="curry" aria-pressed="false" title="Gekruid gerecht met verse tomaten en koriander."><span class="stijl-naam">Curry<span class="pit-plek"></span></span><small>Gekruid gerecht met verse tomaten en koriander.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="dopiaza" aria-pressed="false" title="Licht gebakken uien en tomaat in heerlijke verse kruiden."><span class="stijl-naam">Dopiaza<span class="pit-plek"></span></span><small>Licht gebakken uien en tomaat in heerlijke verse kruiden.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="saag" aria-pressed="false" title="Spinazie met kruiden."><span class="stijl-naam">Saag<span class="pit-plek"></span></span><small>Spinazie met kruiden.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="dhansak" aria-pressed="false" title="Bereid in zoet-zure kerriesaus met citroensap, linzen, tomaten en specerijen."><span class="stijl-naam">Dhansak<span class="pit-plek"></span></span><small>Bereid in zoet-zure kerriesaus met citroensap, linzen, tomaten en specerijen.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="balti" aria-pressed="false" title="Bereid met ui, paprika en baltisaus."><span class="stijl-naam">Balti<span class="pit-plek"></span></span><small>Bereid met ui, paprika en baltisaus.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="rogon-josh" aria-pressed="false" title="Bereid met gebakken tomaten en verse kruiden."><span class="stijl-naam">Rogon Josh<span class="pit-plek"></span></span><small>Bereid met gebakken tomaten en verse kruiden.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="madras" aria-pressed="false" title="Bereid met hete Indiase kruiden."><span class="stijl-naam">Madras<span class="pit-plek"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chili"/></svg></span></span><small>Bereid met hete Indiase kruiden.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="vindaloo" aria-pressed="false" title="Het heetste gerecht uit de Indiase keuken."><span class="stijl-naam">Vindaloo<span class="pit-plek"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chili"/></svg><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chili"/></svg></span></span><small>Het heetste gerecht uit de Indiase keuken.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="biryani" aria-pressed="false" title="Een zeer bijzondere rijstschotel, geserveerd met een groentecurry."><span class="stijl-naam">Biryani<span class="pit-plek"></span></span><small>Een zeer bijzondere rijstschotel, geserveerd met een groentecurry.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="massala" aria-pressed="false" title="Mild gerecht bereid met cashewnoten en rozijnen in een romige massalasaus. Gegrild."><span class="stijl-naam">Massala<span class="pit-plek"></span></span><small>Mild gerecht bereid met cashewnoten en rozijnen in een romige massalasaus.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="butter" aria-pressed="false" title="Mild gerecht bereid met cashewnoten en rozijnen in een roomsaus met Indiase roomboter. Gegrild."><span class="stijl-naam">Butter<span class="pit-plek"></span></span><small>Mild gerecht bereid met cashewnoten en rozijnen in een roomsaus met Indiase roomboter.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="zalpiazi" aria-pressed="false" title="Pittig gekruid gerecht bereid met tomaat, uien, paprika en groene peper. Gegrild."><span class="stijl-naam">Zalpiazi<span class="pit-plek"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chili"/></svg></span></span><small>Pittig gekruid gerecht bereid met tomaat, uien, paprika en groene peper.</small></button>
+            <button type="button" class="slot stijl-slot" data-sam-stijl="chilli-fry" aria-pressed="false" title="Een zeer pittig gekruid gerecht bereid met uien en Indiase groene peper."><span class="stijl-naam">Chilli Fry<span class="pit-plek"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chili"/></svg><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chili"/></svg></span></span><small>Een zeer pittig gekruid gerecht bereid met uien en Indiase groene peper.</small></button>
+          </div>
+          <div class="stap-label"><span class="nr">3.</span> Hoe pittig?</div>
+          <div class="slot-raster" role="group" aria-label="Pittigheid">
+            <button type="button" class="slot" data-sam-pit="mild" aria-pressed="true">Mild</button>
+            <button type="button" class="slot" data-sam-pit="medium" aria-pressed="false">Medium</button>
+            <button type="button" class="slot" data-sam-pit="heet" aria-pressed="false">Heet</button>
+            <button type="button" class="slot" data-sam-pit="extra" aria-pressed="false">Extra pittig</button>
+          </div>
+          <div class="samensteller-voet">
+            <span class="totaalprijs" data-sam-prijs>€ 16,95</span>
+            <span class="samensteller-klaar" data-sam-klaar hidden>✓ In je mandje</span>
+            <button type="button" class="knop knop-vol" data-sam-voeg>Voeg toe aan bestelling</button>
+          </div>
+          <p class="nootje">Biryani wordt geserveerd met een groentecurry. Massala, butter en zalpiazi zijn gegrilde gerechten.</p>
+        </div>
+
+
+        <details class="menu-categorie" open id="bestel-soepen">
+          <summary>
+            <h2><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kom"/></svg>Soepen</h2>
+            <span class="aantal">3 <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chevron"/></svg></span>
+          </summary>
+          
+          <div class="gerechten" style="display:block;padding-top:0">
+            <div class="bestel-regel" data-item="a1" data-zoektekst="dall soup linzensoep.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">1</span><span class="naam">Dall Soup</span></span>
+              <span class="actie">
+                <span class="prijs">€ 5,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Dall Soup">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Dall Soup">+</button>
+              </span>
+              <span class="oms">Linzensoep.</span>
+            </div>
+            <div class="bestel-regel" data-item="a2" data-zoektekst="chicken soup mild gekruide kippensoep.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">2</span><span class="naam">Chicken Soup</span></span>
+              <span class="actie">
+                <span class="prijs">€ 5,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Chicken Soup">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Chicken Soup">+</button>
+              </span>
+              <span class="oms">Mild gekruide kippensoep.</span>
+            </div>
+            <div class="bestel-regel" data-item="a3" data-zoektekst="meat soup kerriesoep, specialiteit van de chef.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">3</span><span class="naam">Meat Soup</span></span>
+              <span class="actie">
+                <span class="prijs">€ 6,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Meat Soup">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Meat Soup">+</button>
+              </span>
+              <span class="oms">Kerriesoep, specialiteit van de chef.</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-categorie" id="bestel-gebakken">
+          <summary>
+            <h2><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kom"/></svg>Gebakken voorgerechten</h2>
+            <span class="aantal">5 <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chevron"/></svg></span>
+          </summary>
+          
+          <div class="gerechten" style="display:block;padding-top:0">
+            <div class="bestel-regel" data-item="a4" data-zoektekst="onion bhaji gefrituurde beignets van uien en aardappelen in indiase kruiden.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">4</span><span class="naam">Onion Bhaji</span></span>
+              <span class="actie">
+                <span class="prijs">€ 5,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Onion Bhaji">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Onion Bhaji">+</button>
+              </span>
+              <span class="oms">Gefrituurde beignets van uien en aardappelen in Indiase kruiden.</span>
+            </div>
+            <div class="bestel-regel" data-item="a5" data-zoektekst="vegetable pakora gemengde groenten in indiase kruiden.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">5</span><span class="naam">Vegetable Pakora</span></span>
+              <span class="actie">
+                <span class="prijs">€ 5,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Vegetable Pakora">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Vegetable Pakora">+</button>
+              </span>
+              <span class="oms">Gemengde groenten in Indiase kruiden.</span>
+            </div>
+            <div class="bestel-regel" data-item="a6" data-zoektekst="vegetable samosa licht gekruide groentepastei.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">6</span><span class="naam">Vegetable Samosa</span></span>
+              <span class="actie">
+                <span class="prijs">€ 6,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Vegetable Samosa">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Vegetable Samosa">+</button>
+              </span>
+              <span class="oms">Licht gekruide groentepastei.</span>
+            </div>
+            <div class="bestel-regel" data-item="a7" data-zoektekst="meat samosa licht gekruide pastei gevuld met lamsgehakt en groenten.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">7</span><span class="naam">Meat Samosa</span></span>
+              <span class="actie">
+                <span class="prijs">€ 6,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Meat Samosa">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Meat Samosa">+</button>
+              </span>
+              <span class="oms">Licht gekruide pastei gevuld met lamsgehakt en groenten.</span>
+            </div>
+            <div class="bestel-regel" data-item="a8" data-zoektekst="mix starter mix van onion bhaji, pakora, vegetable samosa en meat samosa.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">8</span><span class="naam">Mix Starter</span></span>
+              <span class="actie">
+                <span class="prijs">€ 10,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Mix Starter">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Mix Starter">+</button>
+              </span>
+              <span class="oms">Mix van onion bhaji, pakora, vegetable samosa en meat samosa.</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-categorie" id="bestel-gegrild-voor">
+          <summary>
+            <h2><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vlam"/></svg>Gegrilde voorgerechten uit de tandoor</h2>
+            <span class="aantal">6 <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chevron"/></svg></span>
+          </summary>
+          
+          <div class="gerechten" style="display:block;padding-top:0">
+            <div class="bestel-regel" data-item="a9" data-zoektekst="hot wings kippenvleugels gemarineerd in een pittige saus, bereid in de tandoori oven.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">9</span><span class="naam">Hot Wings</span><span class="pit" role="img" aria-label="pittig" title="pittig"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chili"/></svg><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chili"/></svg></span></span>
+              <span class="actie">
+                <span class="prijs">€ 6,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Hot Wings">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Hot Wings">+</button>
+              </span>
+              <span class="oms">Kippenvleugels gemarineerd in een pittige saus, bereid in de tandoori oven.</span>
+            </div>
+            <div class="bestel-regel" data-item="a10" data-zoektekst="tandoori chicken (kwart kip) kip gekruid en geroosterd in indiase tandoori kruiden.">
+              <span class="beeldplek echt"><img src="assets/img/tandoori-chicken.webp" alt="Tandoori Chicken (kwart kip)" loading="lazy" width="58" height="58"></span>
+              <span class="kop"><span class="nr">10</span><span class="naam">Tandoori Chicken (kwart kip)</span></span>
+              <span class="actie">
+                <span class="prijs">€ 7,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Tandoori Chicken (kwart kip)">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Tandoori Chicken (kwart kip)">+</button>
+              </span>
+              <span class="oms">Kip gekruid en geroosterd in Indiase tandoori kruiden.</span>
+            </div>
+            <div class="bestel-regel" data-item="a11" data-zoektekst="chicken tikka kipfilet, gekruid en geroosterd in indiase tandoori kruiden.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">11</span><span class="naam">Chicken Tikka</span></span>
+              <span class="actie">
+                <span class="prijs">€ 7,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Chicken Tikka">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Chicken Tikka">+</button>
+              </span>
+              <span class="oms">Kipfilet, gekruid en geroosterd in Indiase tandoori kruiden.</span>
+            </div>
+            <div class="bestel-regel" data-item="a12" data-zoektekst="lamb tikka in tandoori kruiden met kerrie geroosterde stukjes lamsvlees.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">12</span><span class="naam">Lamb Tikka</span></span>
+              <span class="actie">
+                <span class="prijs">€ 8,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Lamb Tikka">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Lamb Tikka">+</button>
+              </span>
+              <span class="oms">In tandoori kruiden met kerrie geroosterde stukjes lamsvlees.</span>
+            </div>
+            <div class="bestel-regel" data-item="a13" data-zoektekst="shees kebab geroosterd lamsgehakt in tandoori kruiden.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">13</span><span class="naam">Shees Kebab</span></span>
+              <span class="actie">
+                <span class="prijs">€ 7,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Shees Kebab">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Shees Kebab">+</button>
+              </span>
+              <span class="oms">Geroosterd lamsgehakt in tandoori kruiden.</span>
+            </div>
+            <div class="bestel-regel" data-item="a14" data-zoektekst="butterfly prawn gemarineerde en gekruide grote garnalen, geroosterd in de oven.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">14</span><span class="naam">Butterfly Prawn</span></span>
+              <span class="actie">
+                <span class="prijs">€ 9,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Butterfly Prawn">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Butterfly Prawn">+</button>
+              </span>
+              <span class="oms">Gemarineerde en gekruide grote garnalen, geroosterd in de oven.</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-categorie" id="bestel-gegrild-hoofd">
+          <summary>
+            <h2><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vlam"/></svg>Gegrilde hoofdgerechten uit de tandoor</h2>
+            <span class="aantal">5 <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chevron"/></svg></span>
+          </summary>
+          <p class="cat-noot">Met rijst en een groentecurry.</p>
+          <div class="gerechten" style="display:block;padding-top:0">
+            <div class="bestel-regel" data-item="a15" data-zoektekst="tandoori chicken (halve kip) kip gekruid en geroosterd in indiase tandoori kruiden.">
+              <span class="beeldplek echt"><img src="assets/img/tandoori-chicken.webp" alt="Tandoori Chicken (halve kip)" loading="lazy" width="58" height="58"></span>
+              <span class="kop"><span class="nr">15</span><span class="naam">Tandoori Chicken (halve kip)</span></span>
+              <span class="actie">
+                <span class="prijs">€ 16,95</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Tandoori Chicken (halve kip)">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Tandoori Chicken (halve kip)">+</button>
+              </span>
+              <span class="oms">Kip gekruid en geroosterd in Indiase tandoori kruiden.</span>
+            </div>
+            <div class="bestel-regel" data-item="a16" data-zoektekst="chicken tikka kipfilet, gekruid en geroosterd in indiase tandoori kruiden.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">16</span><span class="naam">Chicken Tikka</span></span>
+              <span class="actie">
+                <span class="prijs">€ 16,95</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Chicken Tikka">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Chicken Tikka">+</button>
+              </span>
+              <span class="oms">Kipfilet, gekruid en geroosterd in Indiase tandoori kruiden.</span>
+            </div>
+            <div class="bestel-regel" data-item="a17" data-zoektekst="lamb tikka in tandoori kruiden met kerrie geroosterde stukjes lamsvlees.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">17</span><span class="naam">Lamb Tikka</span></span>
+              <span class="actie">
+                <span class="prijs">€ 18,95</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Lamb Tikka">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Lamb Tikka">+</button>
+              </span>
+              <span class="oms">In tandoori kruiden met kerrie geroosterde stukjes lamsvlees.</span>
+            </div>
+            <div class="bestel-regel" data-item="a18" data-zoektekst="tandoori mixed grill gemarineerd lamsvlees, kip en gehaktrolletjes uit de klei-oven.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">18</span><span class="naam">Tandoori Mixed Grill</span></span>
+              <span class="actie">
+                <span class="prijs">€ 20,95</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Tandoori Mixed Grill">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Tandoori Mixed Grill">+</button>
+              </span>
+              <span class="oms">Gemarineerd lamsvlees, kip en gehaktrolletjes uit de klei-oven.</span>
+            </div>
+            <div class="bestel-regel" data-item="a19" data-zoektekst="tandoori king prawn gemarineerde en gekruide grote garnalen, geroosterd in de oven.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">19</span><span class="naam">Tandoori King Prawn</span></span>
+              <span class="actie">
+                <span class="prijs">€ 22,95</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Tandoori King Prawn">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Tandoori King Prawn">+</button>
+              </span>
+              <span class="oms">Gemarineerde en gekruide grote garnalen, geroosterd in de oven.</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-categorie" id="bestel-bijgerechten">
+          <summary>
+            <h2><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-blad"/></svg>Bijgerechten</h2>
+            <span class="aantal">15 <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chevron"/></svg></span>
+          </summary>
+          
+          <div class="gerechten" style="display:block;padding-top:0">
+            <div class="bestel-regel" data-item="a35" data-zoektekst="vegetable curry gemengde groenten bereid in milde kerriesaus.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">35</span><span class="naam">Vegetable Curry</span></span>
+              <span class="actie">
+                <span class="prijs">€ 7,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Vegetable Curry">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Vegetable Curry">+</button>
+              </span>
+              <span class="oms">Gemengde groenten bereid in milde kerriesaus.</span>
+            </div>
+            <div class="bestel-regel" data-item="a36" data-zoektekst="bombay potatoes aardappelen bereid in kerriesaus.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">36</span><span class="naam">Bombay Potatoes</span></span>
+              <span class="actie">
+                <span class="prijs">€ 7,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Bombay Potatoes">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Bombay Potatoes">+</button>
+              </span>
+              <span class="oms">Aardappelen bereid in kerriesaus.</span>
+            </div>
+            <div class="bestel-regel" data-item="a37" data-zoektekst="saag potato aardappelen met spinazie en kruiden.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">37</span><span class="naam">Saag Potato</span></span>
+              <span class="actie">
+                <span class="prijs">€ 7,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Saag Potato">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Saag Potato">+</button>
+              </span>
+              <span class="oms">Aardappelen met spinazie en kruiden.</span>
+            </div>
+            <div class="bestel-regel" data-item="a38" data-zoektekst="mushroom bhajee champignons bereid in milde kerriesaus.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">38</span><span class="naam">Mushroom Bhajee</span></span>
+              <span class="actie">
+                <span class="prijs">€ 7,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Mushroom Bhajee">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Mushroom Bhajee">+</button>
+              </span>
+              <span class="oms">Champignons bereid in milde kerriesaus.</span>
+            </div>
+            <div class="bestel-regel" data-item="a39" data-zoektekst="saag paneer spinazie bereid met huisgemaakte kaas in milde indiase kruiden.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">39</span><span class="naam">Saag Paneer</span></span>
+              <span class="actie">
+                <span class="prijs">€ 9,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Saag Paneer">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Saag Paneer">+</button>
+              </span>
+              <span class="oms">Spinazie bereid met huisgemaakte kaas in milde Indiase kruiden.</span>
+            </div>
+            <div class="bestel-regel" data-item="a40" data-zoektekst="saag bhaji gekruide gebakken spinazie en knoflook.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">40</span><span class="naam">Saag Bhaji</span></span>
+              <span class="actie">
+                <span class="prijs">€ 8,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Saag Bhaji">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Saag Bhaji">+</button>
+              </span>
+              <span class="oms">Gekruide gebakken spinazie en knoflook.</span>
+            </div>
+            <div class="bestel-regel" data-item="a41" data-zoektekst="saag dall gebakken spinazie met linzen en knoflook.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">41</span><span class="naam">Saag Dall</span></span>
+              <span class="actie">
+                <span class="prijs">€ 7,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Saag Dall">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Saag Dall">+</button>
+              </span>
+              <span class="oms">Gebakken spinazie met linzen en knoflook.</span>
+            </div>
+            <div class="bestel-regel" data-item="a42" data-zoektekst="bhuna dall linzen in een kruidenmengsel met knoflook.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">42</span><span class="naam">Bhuna Dall</span></span>
+              <span class="actie">
+                <span class="prijs">€ 7,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Bhuna Dall">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Bhuna Dall">+</button>
+              </span>
+              <span class="oms">Linzen in een kruidenmengsel met knoflook.</span>
+            </div>
+            <div class="bestel-regel" data-item="a43" data-zoektekst="bhindee bhajee okra in speciale kruiden.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">43</span><span class="naam">Bhindee Bhajee</span></span>
+              <span class="actie">
+                <span class="prijs">€ 8,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Bhindee Bhajee">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Bhindee Bhajee">+</button>
+              </span>
+              <span class="oms">Okra in speciale kruiden.</span>
+            </div>
+            <div class="bestel-regel" data-item="a44" data-zoektekst="mushroom rice indiase nasi met champignons.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">44</span><span class="naam">Mushroom Rice</span></span>
+              <span class="actie">
+                <span class="prijs">€ 6,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Mushroom Rice">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Mushroom Rice">+</button>
+              </span>
+              <span class="oms">Indiase nasi met champignons.</span>
+            </div>
+            <div class="bestel-regel" data-item="a45" data-zoektekst="pilau rijst ">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">45</span><span class="naam">Pilau Rijst</span></span>
+              <span class="actie">
+                <span class="prijs">€ 4,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Pilau Rijst">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Pilau Rijst">+</button>
+              </span>
+              
+            </div>
+            <div class="bestel-regel" data-item="a46" data-zoektekst="sweet mango chutney zoete saus van mango.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">46</span><span class="naam">Sweet Mango Chutney</span></span>
+              <span class="actie">
+                <span class="prijs">€ 2,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Sweet Mango Chutney">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Sweet Mango Chutney">+</button>
+              </span>
+              <span class="oms">Zoete saus van mango.</span>
+            </div>
+            <div class="bestel-regel" data-item="a47" data-zoektekst="pickles keuze uit mango of lime.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">47</span><span class="naam">Pickles</span></span>
+              <span class="actie">
+                <span class="prijs">€ 2,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Pickles">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Pickles">+</button>
+              </span>
+              <span class="oms">Keuze uit mango of lime.</span>
+            </div>
+            <div class="bestel-regel" data-item="a48" data-zoektekst="papadam indiase linzenkroepoek.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">48</span><span class="naam">Papadam</span></span>
+              <span class="actie">
+                <span class="prijs">€ 2,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Papadam">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Papadam">+</button>
+              </span>
+              <span class="oms">Indiase linzenkroepoek.</span>
+            </div>
+            <div class="bestel-regel" data-item="a49" data-zoektekst="raita yoghurtsaus met tomaten en komkommer.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">49</span><span class="naam">Raita</span></span>
+              <span class="actie">
+                <span class="prijs">€ 3,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Raita">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Raita">+</button>
+              </span>
+              <span class="oms">Yoghurtsaus met tomaten en komkommer.</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-categorie" id="bestel-nan">
+          <summary>
+            <h2><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-naan"/></svg>Nan uit de tandoor</h2>
+            <span class="aantal">4 <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chevron"/></svg></span>
+          </summary>
+          
+          <div class="gerechten" style="display:block;padding-top:0">
+            <div class="bestel-regel" data-item="a50" data-zoektekst="nan indiaas brood bereid in de tandoori oven.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">50</span><span class="naam">Nan</span></span>
+              <span class="actie">
+                <span class="prijs">€ 4,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Nan">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Nan">+</button>
+              </span>
+              <span class="oms">Indiaas brood bereid in de tandoori oven.</span>
+            </div>
+            <div class="bestel-regel" data-item="a51" data-zoektekst="garlic nan indiaas brood met knoflook.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">51</span><span class="naam">Garlic Nan</span></span>
+              <span class="actie">
+                <span class="prijs">€ 5,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Garlic Nan">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Garlic Nan">+</button>
+              </span>
+              <span class="oms">Indiaas brood met knoflook.</span>
+            </div>
+            <div class="bestel-regel" data-item="a52" data-zoektekst="paswari nan indiaas brood met kokos, rozijnen en amandelen (zoet).">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">52</span><span class="naam">Paswari Nan</span></span>
+              <span class="actie">
+                <span class="prijs">€ 5,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Paswari Nan">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Paswari Nan">+</button>
+              </span>
+              <span class="oms">Indiaas brood met kokos, rozijnen en amandelen (zoet).</span>
+            </div>
+            <div class="bestel-regel" data-item="a53" data-zoektekst="cheese nan indiaas brood met kaas.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">53</span><span class="naam">Cheese Nan</span></span>
+              <span class="actie">
+                <span class="prijs">€ 5,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Cheese Nan">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Cheese Nan">+</button>
+              </span>
+              <span class="oms">Indiaas brood met kaas.</span>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-categorie" id="bestel-dranken">
+          <summary>
+            <h2>Dranken</h2>
+            <span class="aantal">3 <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chevron"/></svg></span>
+          </summary>
+          
+          <div class="gerechten" style="display:block;padding-top:0">
+            <div class="bestel-regel" data-item="a54" data-zoektekst="indiaas bier kingfisher of cobra.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">54</span><span class="naam">Indiaas bier</span></span>
+              <span class="actie">
+                <span class="prijs">€ 4,00</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Indiaas bier">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Indiaas bier">+</button>
+              </span>
+              <span class="oms">Kingfisher of Cobra.</span>
+            </div>
+            <div class="bestel-regel" data-item="a55" data-zoektekst="lassi indiase milkshake met mango.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">55</span><span class="naam">Lassi</span></span>
+              <span class="actie">
+                <span class="prijs">€ 3,50</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Lassi">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Lassi">+</button>
+              </span>
+              <span class="oms">Indiase milkshake met mango.</span>
+            </div>
+            <div class="bestel-regel" data-item="a56" data-zoektekst="frisdrank of bier cola (ook light of zero), fanta of bier.">
+              <span class="beeldplek" title="foto volgt"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-camera"/></svg></span>
+              <span class="kop"><span class="nr">56</span><span class="naam">Frisdrank of bier</span></span>
+              <span class="actie">
+                <span class="prijs">€ 2,90</span>
+                <button type="button" class="telknop" data-min hidden aria-label="Eén minder Frisdrank of bier">−</button>
+                <span class="aantal-teller" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Voeg toe Frisdrank of bier">+</button>
+              </span>
+              <span class="oms">Cola (ook light of zero), Fanta of bier.</span>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- het mandje -->
+      <aside class="etiket mandje" id="mandje" aria-label="Je bestelling">
+        <div id="mandje-stap-kiezen">
+          <h2><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Je bestelling</h2>
+          <div class="mandje-regels" data-mandje-regels><p class="mandje-leeg">Nog leeg. Kies iets lekkers van de kaart.</p></div>
+          <div class="mandje-totaal" data-mandje-totaal hidden><span>Totaal</span><span data-totaal>€ 0,00</span></div>
+          <button type="button" class="knop knop-vol" data-naar-afronden disabled>Afronden <span class="pijl">→</span></button>
+          <div data-account-plek></div>
+          <p class="nootje">Betalen bij ontvangst, met pin of contant. Liever aan de balie bestellen? Binnenlopen kan altijd.</p>
+        </div>
+
+        <form id="mandje-stap-afronden" hidden novalidate>
+          <h2><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bijna klaar</h2>
+          <div class="veld" style="margin-top:1rem">
+            <span style="font-weight:700;font-size:var(--fs-klein)">Afhalen of bezorgen?</span>
+            <div class="slot-raster" id="wijze" role="group" aria-label="Afhalen of bezorgen" style="margin-top:.4rem">
+              <button type="button" class="slot" data-wijze="afhalen" aria-pressed="true"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Afhalen</button>
+              <button type="button" class="slot" data-wijze="bezorgen" aria-pressed="false"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-scooter"/></svg> Bezorgen</button>
+            </div>
+          </div>
+          <div id="bezorg-velden" hidden>
+            <div class="veld"><label>Straat en huisnummer<input name="adres" autocomplete="street-address"></label><p class="fout" data-fout="adres" hidden></p></div>
+            <div class="veld"><label>Postcode en plaats<input name="postcode" autocomplete="postal-code"></label><p class="fout" data-fout="postcode" hidden></p></div>
+            <p class="nootje">Valt je adres buiten ons bezorggebied, dan bellen we je even.</p>
+          </div>
+          <div class="veld"><label><span data-tijd-label>Afhaaltijd</span><select id="afhaaltijd" name="tijd"></select></label><p class="fout" data-fout="tijd" hidden></p></div>
+          <div class="veld"><label>Je naam<input name="naam" autocomplete="name" required></label><p class="fout" data-fout="naam" hidden></p></div>
+          <div class="veld"><label>Telefoonnummer<input name="telefoon" type="tel" autocomplete="tel" inputmode="tel" required></label><p class="fout" data-fout="telefoon" hidden></p></div>
+          <div class="veld"><label>Opmerking <span class="rw-optioneel dim">(niet verplicht)</span><textarea name="opmerking" rows="2" placeholder="Bijvoorbeeld: allergie, of graag extra pittig"></textarea></label></div>
+          <div class="mandje-totaal"><span>Totaal</span><span data-totaal>€ 0,00</span></div>
+          <button class="knop knop-vol" type="submit" data-verstuur>Plaats bestelling</button>
+          <button class="knop knop-lijn" type="button" data-terug style="width:100%;margin-top:.6rem">Terug naar de kaart</button>
+          <p class="fout" data-fout="algemeen" hidden></p>
+          <p class="mettafel-noot" style="color:var(--dim)">Bestelsysteem powered by <a href="https://mettafel.nl" rel="noopener" target="_blank" style="color:var(--merk-op-licht)">Mettafel</a></p>
+        </form>
+
+        <div id="mandje-stap-klaar" class="bevestiging" hidden>
+          <p class="eyebrow"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg> Gelukt!</p>
+          <p class="nummer" data-bevestig-nummer></p>
+          <p data-bevestig-tekst style="font-size:var(--fs-klein)"></p>
+          <div data-account-plek-klaar></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<button type="button" class="knop knop-vol mandje-zwever" data-mandje-zwever hidden onclick="document.getElementById('mandje').scrollIntoView({behavior:'smooth'})">
+  <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> <span data-zwever-tekst></span>
+</button>
+
+<div class="actiebalk" data-mobielcta>
+  <a class="knop knop-lijn" href="menukaart.html">Menukaart</a>
+  <a class="knop knop-vol" href="bestellen.html">Bestel online</a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="kolommen">
+      <div>
+        <a class="merk" href="index.html" style="margin-bottom:.8rem">
+          <svg class="ikoon merkteken" aria-hidden="true"><use href="assets/iconen.svg#i-lotus"/></svg>
+          <span class="naam">Tandoori<span class="sub">Indiaas restaurant</span></span>
+        </a>
+        <p class="dim" style="margin-top:.8rem">Indiase specialiteiten uit diverse culinaire streken van India, vernoemd naar de tandoor klei-oven.</p>
+      </div>
+      <details class="voet-vouw" open>
+        <summary><h3>Bezoek ons</h3><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chevron"/></svg></summary>
+        <ul>
+          <li>Molenstraat 23</li>
+          <li>5211 DR 's-Hertogenbosch</li>
+          <li>Elke dag geopend van 17.00 tot 23.00 uur</li>
+          <li>Bezorgservice tot 22.00 uur</li>
+        </ul>
+      </details>
+      <details class="voet-vouw" open>
+        <summary><h3>De kaart</h3><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chevron"/></svg></summary>
+        <ul>
+          <li><a href="menukaart.html">Menukaart restaurant</a></li>
+          <li><a href="bestellen.html">Afhalen en bezorgen</a></li>
+          <li><a href="reserveren.html">Reserveer een tafel</a></li>
+          <li><a href="contact.html">Contact en catering</a></li>
+        </ul>
+      </details>
+      <details class="voet-vouw" open>
+        <summary><h3>Contact</h3><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chevron"/></svg></summary>
+        <ul>
+          <li>073 689 56 60</li>
+          <li><a href="mailto:info@tandooridenbosch.nl">info@tandooridenbosch.nl</a></li>
+          <li><a href="https://www.facebook.com/tandooridenbosch/" rel="noopener" target="_blank">Facebook</a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="onderregel">
+      <span>© 2026 Tandoori Indiaas Restaurant, 's-Hertogenbosch</span>
+      <span>Website en systemen powered by <a href="https://mettafel.nl" rel="noopener" target="_blank">Mettafel</a></span>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/reserveer-widget.js" defer></script>
+<script src="js/kaartdata.js"></script>
+<script src="js/bestellen.js" defer></script>
+<script src="js/bestel-plus.js" defer></script>
+<script src="js/samensteller.js" defer></script>
+</body>
+</html>
