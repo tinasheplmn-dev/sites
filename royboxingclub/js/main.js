@@ -47,13 +47,20 @@
     var tabel = JSON.parse(calc.getAttribute('data-calc'));
     var bedrag = calc.querySelector('[data-bedrag]');
     var uitleg = calc.querySelector('[data-uitleg]');
-    var namen = { 1: 'Privéles', 2: 'Met z’n tweeën', 3: 'Met z’n drieën' };
+    var EN = document.documentElement.lang === 'en'; /* Engelse homepage: en/index.html */
+    var namen = EN ? { 1: 'Private session', 2: 'The two of you', 3: 'The three of you' } : { 1: 'Privéles', 2: 'Met z’n tweeën', 3: 'Met z’n drieën' };
     var reken = function () {
       var p = calc.querySelector('input[name="personen"]:checked').value;
       var d = calc.querySelector('input[name="duur"]:checked').value;
       var prijs = tabel[p][d];
       bedrag.textContent = '€ ' + prijs;
       bedrag.classList.remove('tik'); void bedrag.offsetWidth; bedrag.classList.add('tik');
+      if (EN) {
+        bedrag.textContent = '€' + prijs;
+        var ppEn = p > 1 ? ' (€' + (prijs / p).toFixed(2).replace('.00', '') + ' per person)' : '';
+        uitleg.textContent = namen[p] + ', ' + d + ' minutes, per session' + ppEn + '. With a 10-session card, valid for 4 months.';
+        return;
+      }
       var pp = p > 1 ? ' (€ ' + (prijs / p).toFixed(2).replace('.', ',').replace(',00', '') + ' per persoon)' : '';
       uitleg.textContent = namen[p] + ', ' + d + ' minuten, per les' + pp + '. Met een 10-rittenkaart, 4 maanden geldig.';
     };

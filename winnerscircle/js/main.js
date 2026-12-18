@@ -6,6 +6,10 @@
   var mobiel = window.matchMedia('(max-width: 860px)').matches;
   var dagen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
   var maanden = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+  /* Engelse homepage (en/index.html): live teksten in het Engels, paden één map hoger */
+  var EN = document.documentElement.lang === 'en';
+  var PAD = EN ? '../' : '';
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
   /* ---------- sluitknop van het mobiele menu (geen inline script, vanwege de CSP) ---------- */
   var sluit = document.querySelector('[data-menusluit]');
@@ -35,8 +39,10 @@
   if (chip && rooster.length) {
     var beste = volgende(1)[0];
     if (beste) {
-      var wanneer = beste.i === 0 ? 'vandaag' : beste.i === 1 ? 'morgen' : dagen[beste.r.d];
-      chip.textContent = beste.bezig
+      var wanneer = EN ? (beste.i === 0 ? 'today' : beste.i === 1 ? 'tomorrow' : DAYS[beste.r.d]) : beste.i === 0 ? 'vandaag' : beste.i === 1 ? 'morgen' : dagen[beste.r.d];
+      chip.textContent = EN
+        ? (beste.bezig ? 'On now: ' + beste.r.les + ', until ' + beste.r.e : 'Next class: ' + wanneer + ' ' + beste.r.s + ', ' + beste.r.les.toLowerCase())
+        : beste.bezig
         ? 'Nu bezig: ' + beste.r.les + ', tot ' + beste.r.e
         : 'Volgende les: ' + wanneer + ' ' + beste.r.s + ', ' + beste.r.les.toLowerCase();
     }
@@ -215,8 +221,8 @@
       var link = balk && balk.querySelector('a.actief');
       if (link && mobiel) centreer(balk, link, true);
       if (ctaKnop) {
-        var t = sec.getAttribute('data-cta') || 'Gratis proefles';
-        var h = sec.getAttribute('data-cta-href') || 'proefles.html';
+        var t = sec.getAttribute('data-cta') || (EN ? 'Free trial class' : 'Gratis proefles');
+        var h = sec.getAttribute('data-cta-href') || PAD + 'proefles.html';
         if (ctaKnop.querySelector('span').textContent !== t) {
           ctaKnop.classList.add('wissel');
           setTimeout(function () { ctaKnop.querySelector('span').textContent = t; ctaKnop.href = h; ctaKnop.classList.remove('wissel'); }, 200);

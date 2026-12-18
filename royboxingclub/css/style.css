@@ -730,3 +730,21 @@ footer .slogan { font-family: var(--display); color: #fff; font-size: 1.3rem; ma
   .planner-knoppen .knop, .klaar-acties .knop { width: 100%; }
 }
 .contact-kaart .merk-bol { background: var(--cta); color: #fff; }
+
+/* ---- taalknop NL | EN (homepage, altijd zichtbaar, ook op mobiel) ---- */
+.balk .nav { margin-left: auto; }
+.taal { display: inline-flex; align-items: center; flex: none; padding: 3px; border-radius: 999px; border: 1px solid var(--lijn-op-donker); background: rgba(8, 16, 46, .35); font-weight: 700; font-size: .86rem; letter-spacing: .04em; }
+.taal a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 .55rem; border-radius: 999px; color: #f1f3fa; }
+.taal a:hover { color: var(--goud); }
+.taal a[aria-current="page"] { background: var(--cta); color: #fff; }
+@media (max-width: 860px) {
+  .taal { margin-left: auto; }
+  .balk .wrap { gap: .6rem; }
+}
+.nav a { white-space: nowrap; }
+@media (min-width: 861px) and (max-width: 1100px) {
+  .balk .wrap { gap: .7rem; }
+  .nav a:not(.knop) { padding: .7rem .5rem; }
+  .nav .knop { margin-left: .3rem; padding: .75rem 1rem; }
+  .logo svg { height: 64px; }
+}

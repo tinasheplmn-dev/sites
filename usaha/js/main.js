@@ -3,6 +3,8 @@
   'use strict';
   var kalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var muis = window.matchMedia('(pointer: fine)').matches;
+  /* Engelse homepage (en/index.html): live teksten in het Engels */
+  var EN = document.documentElement.lang === 'en';
 
   /* ---------- H1-regels stempelen na elkaar in ---------- */
   document.querySelectorAll('.hero h1 .regel').forEach(function (r, i) { r.style.setProperty('--d', (0.25 + i * 0.16) + 's'); });
@@ -28,7 +30,7 @@
       if (actief < 0) return;
       if (actief !== huidig) {
         huidig = actief;
-        elRonde.textContent = 'Ronde ' + (actief + 1);
+        elRonde.textContent = (EN ? 'Round ' : 'Ronde ') + (actief + 1);
         elNaam.textContent = rondes[actief].getAttribute('data-ronde');
         if (!kalm) { klok.classList.remove('ding'); void klok.offsetWidth; klok.classList.add('ding'); }
       }
@@ -60,12 +62,13 @@
   if (chip) {
     var les = { 1: [19 * 60, 20 * 60 + 15], 2: [19 * 60], 3: [19 * 60, 20 * 60 + 15], 4: [19 * 60], 6: [9 * 60 + 30] };
     var nu = new Date(), min = nu.getHours() * 60 + nu.getMinutes(), d = nu.getDay();
-    var fmt = function (m) { return Math.floor(m / 60) + '.' + ('0' + (m % 60)).slice(-2); };
+    var fmt = function (m) { return (EN ? ('0' + Math.floor(m / 60)).slice(-2) + ':' : Math.floor(m / 60) + '.') + ('0' + (m % 60)).slice(-2); };
+    var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     var tekst = '';
     var vandaagLes = (les[d] || []).filter(function (m) { return m > min - 5; });
-    if (vandaagLes.length) tekst = (d === 6 ? 'Vanochtend' : 'Vanavond') + ' les om ' + fmt(vandaagLes[0]) + ' uur';
+    if (vandaagLes.length) tekst = EN ? (d === 6 ? 'This morning' : 'Tonight') + ': class at ' + fmt(vandaagLes[0]) : (d === 6 ? 'Vanochtend' : 'Vanavond') + ' les om ' + fmt(vandaagLes[0]) + ' uur';
     else {
-      for (var i = 1; i < 8; i++) { var dd = (d + i) % 7; if (les[dd]) { tekst = (i === 1 ? 'Morgen' : dagen[dd].charAt(0).toUpperCase() + dagen[dd].slice(1)) + ' les om ' + fmt(les[dd][0]) + ' uur'; break; } }
+      for (var i = 1; i < 8; i++) { var dd = (d + i) % 7; if (les[dd]) { tekst = EN ? (i === 1 ? 'Tomorrow' : DAYS[dd]) + ': class at ' + fmt(les[dd][0]) : (i === 1 ? 'Morgen' : dagen[dd].charAt(0).toUpperCase() + dagen[dd].slice(1)) + ' les om ' + fmt(les[dd][0]) + ' uur'; break; } }
     }
     if (tekst) chip.lastChild.textContent = ' ' + tekst;
   }

@@ -151,6 +151,15 @@ html:not(.js) .onderstreep::after, html.klaar .onderstreep::after, .in .onderstr
 .menuknop .ikoon { width: 26px; height: 26px; }
 @media (max-width: 1020px) { .hoofdnav { gap: 1.1rem; } .hoofdnav a:not(.knop) { font-size: .82rem; } }
 @media (max-width: 860px) { .hoofdnav { display: none; } .menuknop { display: grid; } }
+/* taalkeuze NL / EN (alleen op de homepage), altijd zichtbaar, ook op mobiel */
+.kop-balk .hoofdnav { margin-left: auto; }
+.taal { flex: none; display: flex; gap: 0; padding: 0; border: 1px solid var(--lijn); border-radius: var(--radius); }
+.taal a { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: var(--radius); font-weight: 700; font-size: .88rem; letter-spacing: .08em; color: var(--papier); transition: background .2s, color .2s; }
+.taal a:hover { color: var(--geel); }
+.taal a[aria-current] { background: var(--geel); color: var(--cta-inkt); }
+@media (max-width: 860px) { .kop-balk .taal { margin-left: auto; } }
+@media (max-width: 480px) { .taal a[aria-current] { display: none; } .kop-balk .wrap:has(.taal) { gap: .6rem; } .kop-balk .wrap:has(.taal) .logo { gap: .55rem; } .kop-balk .wrap:has(.taal) .logo span b { font-size: 1.15rem; } .kop-balk .wrap:has(.taal) .logo small { font-size: .6rem; letter-spacing: .1em; white-space: nowrap; } }
+@media (min-width: 861px) and (max-width: 1140px) { .kop-balk .wrap:has(.taal) { gap: 1rem; } .kop-balk .wrap:has(.taal) .hoofdnav { gap: .85rem; } .kop-balk .wrap:has(.taal) .hoofdnav a:not(.knop) { font-size: .78rem; letter-spacing: .05em; } .kop-balk .wrap:has(.taal) .hoofdnav .knop { padding-inline: .9rem; } .kop-balk .wrap:has(.taal) .logo span b { font-size: 1.3rem; } .kop-balk .wrap:has(.taal) .logo small { font-size: .64rem; letter-spacing: .1em; white-space: nowrap; } }
 
 .mobiel-menu { position: fixed; inset: 0; z-index: 300; background: var(--inkt); padding: 1.2rem 1.25rem 2rem; display: grid; grid-template-rows: auto 1fr auto; gap: 1.5rem; clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .5s cubic-bezier(.7, 0, .2, 1), visibility 0s .5s; }
 .mobiel-menu.open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .5s cubic-bezier(.7, 0, .2, 1); }

@@ -45,10 +45,14 @@
     var lessen = R.filter(function (l) { return l.d === vandaag; });
     var naamEl = strook.querySelector('[data-vandaag-dag]');
     var lijst = strook.querySelector('[data-vandaag-lessen]');
-    if (naamEl) naamEl.textContent = DAGEN[vandaag];
+    /* Engelse homepage (en/): zelfde rooster, Engelse woorden */
+    var EN = document.documentElement.lang === 'en';
+    var DAG_EN = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    var lesEn = function (n) { return n.replace('Kickboksen', 'Kickboxing').replace('Zaktraining', 'Bag training').replace('Pads-training', 'Pad training').replace('Kracht en uithouding', 'Strength and endurance').replace('Sparren', 'Sparring').replace('Hardlopen Drunense Duinen', 'Running in the Drunense Duinen').replace(' jaar', ' years'); };
+    if (naamEl) naamEl.textContent = EN ? DAG_EN[vandaag] : DAGEN[vandaag];
     if (lijst) lijst.innerHTML = lessen.length
-      ? lessen.map(function (l) { return '<span><b>' + l.van.replace(':', '.') + '</b>' + l.les + '</span>'; }).join('')
-      : '<span>Vandaag geen les. Morgen weer.</span>';
+      ? lessen.map(function (l) { return EN ? '<span><b>' + l.van + '</b>' + lesEn(l.les) + '</span>' : '<span><b>' + l.van.replace(':', '.') + '</b>' + l.les + '</span>'; }).join('')
+      : (EN ? '<span>No classes today. Back tomorrow.</span>' : '<span>Vandaag geen les. Morgen weer.</span>');
   }
 })();
 

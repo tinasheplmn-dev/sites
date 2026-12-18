@@ -604,3 +604,21 @@ html:not(.js) .ronde-tabs { display: none; }
   .trainer::after { animation: none; }
   .trainer img, .trainer .voornaam, .uitspraak, .uitspraak mark, .cijfer .cirkelrand { transition: none; }
 }
+
+/* ---------- taalknop NL | EN (alleen op de homepage) ---------- */
+.taalknop { display: inline-flex; align-items: center; flex: none; padding: 2px; border: 1px solid var(--lijn); border-radius: 999px; }
+.taalknop a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 .55rem; border-radius: 999px; font-weight: 600; font-size: .85rem; letter-spacing: .06em; color: var(--dim-op-donker); transition: color .2s, background-color .2s; }
+.taalknop a:hover { color: var(--tekst); }
+.taalknop a[aria-current] { background: linear-gradient(100deg, var(--cta-van), var(--cta-naar)); color: var(--inkt); font-weight: 700; }
+.taalknop a:focus-visible { outline: 2px solid var(--oranje); outline-offset: 2px; }
+.kop .wrap:has(.taalknop) .nav { margin-left: auto; }
+@media (max-width: 1180px) { .kop .wrap:has(.taalknop) { gap: 1rem; } .kop .wrap:has(.taalknop) .nav { gap: 1rem; } .kop .wrap:has(.taalknop) .nav ul { gap: 1rem; } .kop .wrap:has(.taalknop) .nav ul a { white-space: nowrap; } }
+/* smalle desktop: de inlogknop alleen als icoon, zodat menu, knoppen en taalknop op één regel passen */
+@media (min-width: 861px) and (max-width: 1020px) { .kop .wrap:has(.taalknop) .nav .knop.rand { font-size: 0; gap: 0; padding-inline: .8rem; min-width: 48px; } .kop .wrap:has(.taalknop) .nav .knop.rand .icoon { width: 20px; height: 20px; } }
+@media (max-width: 860px) {
+  .kop .taalknop { margin-left: auto; }
+  .kop .wrap:has(.taalknop) { gap: .6rem; }
+}
+/* Engelse homepage: teksten uit CSS */
+html[lang="en"] .kolom.vandaag .dagnaam::after { content: " · today"; }
+html[lang="en"] .tarief.past::before { content: "Right for you"; }
