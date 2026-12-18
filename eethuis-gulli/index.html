@@ -13,7 +13,8 @@
   <meta property="og:image" content="https://eethuisgulli.nl/assets/img/broodje-doner-1400.webp">
   <meta property="og:url" content="https://eethuisgulli.nl/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="assets/img/broodje-doner-800.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/img/hero-gulli-1600.webp" as="image" imagesrcset="assets/img/hero-gulli-1600.webp 1600w, assets/img/hero-gulli-2400.webp 2400w" imagesizes="100vw" media="(min-width: 721px)" fetchpriority="high">
+  <link rel="preload" href="assets/img/hero-gulli-mobiel.webp" as="image" media="(max-width: 720px)" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/motion.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -47,7 +48,7 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
 <a class="skiplink" href="#inhoud">Direct naar de inhoud</a>
 
 <div class="topbalk">
@@ -102,36 +103,49 @@
 
 <main id="inhoud">
 
-  <!-- HERO: fris wit met fotocluster -->
-  <section class="hero" data-hero aria-label="Welkom bij Eethuis GULLI">
-    <div class="wrap">
-      <div class="hero-tekst">
-        <p class="eyebrow" data-hero-item>Halal eethuis · Christiaan Huygensweg, Den Bosch</p>
-        <h1 data-hero-item><span class="regel">Grote happen,</span> <span class="regel"><span class="smile-woord">kleine<svg viewBox="0 0 100 14" aria-hidden="true"><path d="M4 3c14 8.5 28 12 46 12s32-3.5 46-12"/></svg></span> prijzen</span></h1>
-        <ul class="hero-bullets" data-hero-item>
-          <li><svg class="merk-bullet" aria-hidden="true"><use href="assets/iconen.svg#i-bullet"/></svg> Turks, Mexicaans en Frans op één kaart</li>
-          <li><svg class="merk-bullet" aria-hidden="true"><use href="assets/iconen.svg#i-bullet"/></svg> Goed gevuld, vers van het spit</li>
-          <li><svg class="merk-bullet" aria-hidden="true"><use href="assets/iconen.svg#i-bullet"/></svg> Klaar op de tijd die jij kiest</li>
-        </ul>
-        <div class="hero-knoppen" data-hero-item>
-          <a class="knop knop-vol" href="bestellen.html">Bestel online <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
-          <a class="knop knop-lijn" href="menukaart.html">Bekijk de menukaart</a>
-        </div>
-        <div class="hero-chips" data-hero-item>
-          <a class="chip" href="https://www.google.com/maps/search/?api=1&amp;query=GULLI+Christiaan+Huygensweg+137+%27s-Hertogenbosch" target="_blank" rel="noopener"><span class="sterren" aria-hidden="true">★★★★★</span> 4,5 uit 160 reviews</a>
-          <span class="chip" data-open-status>Ma t/m za open van 11.00 tot 19.30 uur</span>
+  <!-- HERO: full-bleed foto, tekst links, feitenrail onderin -->
+  <section class="hero fotohero" data-hero aria-label="Welkom bij Eethuis GULLI">
+    <div class="hero-vlak">
+      <picture class="hero-achter">
+        <source media="(max-width: 720px)" srcset="assets/img/hero-gulli-mobiel.webp" width="1000" height="1862">
+        <img data-hero-beeld src="assets/img/hero-gulli-1600.webp" srcset="assets/img/hero-gulli-1600.webp 1600w, assets/img/hero-gulli-2400.webp 2400w" sizes="100vw" width="2400" height="1198" alt="Gegrilde, goed gevulde wraps met gekruide aardappelpartjes op een houten plank" fetchpriority="high">
+      </picture>
+      <div class="hero-sluier" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-tekst">
+          <p class="eyebrow" data-hero-item>Halal eethuis · Christiaan Huygensweg, Den Bosch</p>
+          <h1 data-hero-item><span class="regel">Grote happen,</span> <span class="regel accent">kleine prijzen</span></h1>
+          <ul class="hero-bullets" data-hero-item>
+            <li><span class="usp-ring" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-usp-keukens"/></svg></span> Turks, Mexicaans en Frans op één kaart</li>
+            <li><span class="usp-ring" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-usp-spit"/></svg></span> Goed gevuld, vers van het spit</li>
+            <li><span class="usp-ring" aria-hidden="true"><svg class="ikoon"><use href="assets/iconen.svg#i-usp-tijd"/></svg></span> Klaar op de tijd die jij kiest</li>
+          </ul>
+          <div class="hero-knoppen" data-hero-item>
+            <a class="knop knop-vol" href="bestellen.html">Bestel online <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+            <a class="knop knop-lijn" href="menukaart.html">Bekijk de menukaart</a>
+          </div>
         </div>
       </div>
-      <div class="hero-cluster" data-parallax>
-        <figure class="hoofdfoto diepte-kader">
-          <img data-hero-beeld src="assets/img/broodje-doner-800.webp" srcset="assets/img/broodje-doner-800.webp 800w, assets/img/broodje-doner-1400.webp 1400w" sizes="(max-width: 920px) 90vw, 44vw" width="800" height="816" alt="Goed gevuld broodje kipdöner met sla, tomaat en twee sauzen" fetchpriority="high">
-        </figure>
-        <figure class="bijfoto" data-laag style="--laag: 10">
-          <img src="assets/img/donerspit-mes.webp" width="300" height="400" alt="Döner wordt vers van het draaiende spit gesneden" loading="lazy">
-        </figure>
-        <p class="prijs-plakker een" data-laag style="--laag: 20" data-zweef="6"><strong>€ 8,00</strong><span>Broodje döner</span></p>
-        <p class="prijs-plakker twee" data-laag style="--laag: 14"><strong>€ 5,50</strong><span>Dürüm falafel</span></p>
-      </div>
+    </div>
+    <div class="hero-rail" data-hero-item>
+      <ul class="wrap">
+        <li>
+          <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-ster"/></svg>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=GULLI+Christiaan+Huygensweg+137+%27s-Hertogenbosch" target="_blank" rel="noopener"><strong>4,5 uit 5 sterren</strong><small>160 reviews op Google</small></a>
+        </li>
+        <li>
+          <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg>
+          <span><strong data-open-status>Open van 11.00 tot 19.30 uur</strong><small>Maandag t/m zaterdag</small></span>
+        </li>
+        <li>
+          <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg>
+          <span><strong>Afhalen of bezorgen</strong><small>Betalen bij ontvangst</small></span>
+        </li>
+        <li>
+          <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vink"/></svg>
+          <span><strong>100% halal</strong><small>Alles op de kaart</small></span>
+        </li>
+      </ul>
     </div>
   </section>
 
