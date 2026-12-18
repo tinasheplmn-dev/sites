@@ -827,3 +827,50 @@ a.rand:hover .rand-foto img, .rand.lift:hover .rand-foto img { transform: scale(
   .loper-band { animation: none; flex-wrap: wrap; width: auto; }
   .venster.parallax img { transform: none; height: 100%; }
 }
+
+/* =====================================================================
+   Fotohero homepage (18-12-2026): het eigen interieur over de volle
+   breedte, tekst links op een warme donkere sluier, kopbalk
+   transparant tot je scrolt.
+   ===================================================================== */
+body:has(.fotohero) .kop-balk { transition: background-color .3s, border-color .3s, box-shadow .3s; }
+body:has(.fotohero) .kop-balk:not(.zweeft) { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+body:has(.fotohero) .kop-balk:not(.zweeft) .logo img { filter: brightness(0) invert(.96) sepia(.12) drop-shadow(0 2px 8px rgba(0, 0, 0, .4)); }
+body:has(.fotohero) .kop-balk:not(.zweeft) .hoofdnav a:not(.knop) { color: var(--papier); }
+body:has(.fotohero) .kop-balk:not(.zweeft) .taal { border-color: rgba(251, 244, 232, .45); }
+body:has(.fotohero) .kop-balk:not(.zweeft) .menuknop { color: var(--papier); border-color: var(--papier); }
+body:has(.fotohero) .kop-balk:not(.zweeft) .hoofdnav .knop-vol { background: var(--papier); color: var(--merk-diep); }
+
+.hero.fotohero {
+  margin-top: -73px;
+  background: #1a0f0b;
+  isolation: isolate;
+  min-height: clamp(640px, 92svh, 920px);
+  display: grid; align-items: center;
+}
+.fotohero .hero-achter { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.fotohero .hero-achter img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.fotohero .hero-sluier {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(26, 12, 9, .88) 0%, rgba(26, 12, 9, .68) 30%, rgba(26, 12, 9, .24) 50%, rgba(26, 12, 9, 0) 70%),
+    linear-gradient(180deg, rgba(26, 12, 9, .7) 0%, rgba(26, 12, 9, 0) 26%),
+    linear-gradient(0deg, rgba(26, 12, 9, .6) 0%, rgba(26, 12, 9, 0) 24%);
+}
+.fotohero .wrap {
+  width: var(--wrap);
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: calc(73px + clamp(2.5rem, 6vw, 5rem)) clamp(3rem, 7vw, 6rem);
+}
+.fotohero h1, .fotohero .hero-punten li { text-shadow: 0 2px 22px rgba(0, 0, 0, .5); }
+.fotohero .punt-ikoon { background: rgba(26, 12, 9, .45); }
+@media (min-width: 861px) { .fotohero .eyebrow { white-space: nowrap; } }
+
+@media (max-width: 860px) {
+  .hero.fotohero { align-items: start; min-height: 0; }
+  .fotohero .wrap { padding-block: calc(73px + 2rem) 3.2rem; }
+  .fotohero .hero-achter img { object-position: 68% 50%; }
+  .fotohero .hero-sluier {
+    background: linear-gradient(180deg, rgba(26, 12, 9, .9) 0%, rgba(26, 12, 9, .74) 35%, rgba(26, 12, 9, .55) 70%, rgba(26, 12, 9, .7) 100%);
+  }
+}
