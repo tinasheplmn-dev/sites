@@ -117,14 +117,45 @@
     q.querySelectorAll('span').forEach(function (s) { s.classList.add('aan'); });
   }
 
-  /* ---------- reviewcarrousel ---------- */
-  var car = document.querySelector('[data-carrousel]');
-  if (car) {
-    var stap = function (r) { var k = car.firstElementChild; car.scrollBy({ left: r * (k ? k.getBoundingClientRect().width + 16 : 300), behavior: 'smooth' }); };
-    var v = document.querySelector('[data-vorige]'), n2 = document.querySelector('[data-volgende]');
-    if (v) v.addEventListener('click', function () { stap(-1); });
-    if (n2) n2.addEventListener('click', function () { stap(1); });
+  /* ---------- reviews als rondes: elke 7 seconden de volgende, pauze bij hover ---------- */
+  var ronde = document.querySelector('[data-ronde]');
+  if (ronde) {
+    var rTabs = [].slice.call(ronde.querySelectorAll('[role="tab"]'));
+    var rPanelen = [].slice.call(ronde.querySelectorAll('.uitspraak'));
+    var rNu = 0;
+    var rKies = function (i, focus) {
+      rNu = (i + rTabs.length) % rTabs.length;
+      rTabs.forEach(function (t, j) { var aan = j === rNu; t.setAttribute('aria-selected', aan ? 'true' : 'false'); t.tabIndex = aan ? 0 : -1; });
+      rPanelen.forEach(function (p, j) { p.classList.toggle('actief', j === rNu); p.setAttribute('aria-hidden', j === rNu ? 'false' : 'true'); });
+      if (focus) rTabs[rNu].focus();
+    };
+    rKies(0);
+    if (kalm) ronde.classList.add('stil');
+    rTabs.forEach(function (t, j) {
+      t.addEventListener('click', function () { rKies(j); });
+      var balk = t.querySelector('.balk i');
+      if (balk) balk.addEventListener('animationend', function () { if (j === rNu) rKies(j + 1); });
+    });
+    ronde.querySelector('[role="tablist"]').addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); rKies(rNu + 1, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); rKies(rNu - 1, true); }
+    });
+    ronde.addEventListener('mouseenter', function () { ronde.classList.add('pauze'); });
+    ronde.addEventListener('mouseleave', function () { ronde.classList.remove('pauze'); });
+    ronde.addEventListener('focusin', function () { ronde.classList.add('pauze'); });
+    ronde.addEventListener('focusout', function () { ronde.classList.remove('pauze'); });
+    var rX = null, rBak = ronde.querySelector('.uitspraken');
+    rBak.addEventListener('touchstart', function (e) { rX = e.touches[0].clientX; }, { passive: true });
+    rBak.addEventListener('touchend', function (e) {
+      if (rX === null) return;
+      var dx = e.changedTouches[0].clientX - rX; rX = null;
+      if (Math.abs(dx) > 45) rKies(rNu + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { es.forEach(function (e) { ronde.classList.toggle('loopt', e.isIntersecting); }); }, { threshold: .35 }).observe(ronde);
+    } else ronde.classList.add('loopt');
   }
+
 
   /* ---------- tarievenschuif: welk plan past bij hoe vaak je traint ---------- */
   var schuif = document.querySelector('[data-tariefschuif]');

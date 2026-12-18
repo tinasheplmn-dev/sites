@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mijn Winners Circle</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08070d">
+<link rel="manifest" href="/sites/winnerscircle/app/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/sites/winnerscircle/favicon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/sites/winnerscircle/app/app.css?v=4">
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-thuis" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></symbol>
+  <symbol id="i-kalender" viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm-1 7v11h12V9zm2 2h3v3H8z"/></symbol>
+  <symbol id="i-prive" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-8 2-8 5v2h16v-2c0-3-4-5-8-5z"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M7 4h10l3 5v11H4V9zm1.2 2L7 8h10l-1.2-2zM6 10v8h12v-8z"/></symbol>
+  <symbol id="i-mij" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 13a7 7 0 0 1-5.5-2.7c.1-1.8 3.7-2.8 5.5-2.8s5.4 1 5.5 2.8A7 7 0 0 1 12 19z"/></symbol>
+</svg>
+<header class="top">
+  <a class="logo" href="/sites/winnerscircle/">WINNERS <b>CIRCLE</b></a>
+  <div class="wie" data-wie><a class="knop klein stil" href="/sites/winnerscircle/app/inloggen">Inloggen</a></div>
+</header>
+<nav class="tabs" data-tabs>
+  <a href="#vandaag" data-tab="vandaag"><svg class="icoon"><use href="#i-thuis"/></svg>Vandaag</a>
+  <a href="#rooster" data-tab="rooster"><svg class="icoon"><use href="#i-kalender"/></svg>Rooster</a>
+  <a href="#prive" data-tab="prive"><svg class="icoon"><use href="#i-prive"/></svg>Privé</a>
+  <a href="#shop" data-tab="shop"><svg class="icoon"><use href="#i-shop"/></svg>Shop</a>
+  <a href="#mij" data-tab="mij"><svg class="icoon"><use href="#i-mij"/></svg>Mijn</a>
+</nav>
+<main class="wrap">
+  <section class="paneel" data-paneel="vandaag"><div class="laden"></div></section>
+  <section class="paneel" data-paneel="rooster" hidden><div class="laden"></div></section>
+  <section class="paneel" data-paneel="prive" hidden><div class="laden"></div></section>
+  <section class="paneel" data-paneel="shop" hidden><div class="laden"></div></section>
+  <section class="paneel" data-paneel="mij" hidden><div class="laden"></div></section>
+</main>
+
+<dialog data-dialoog>
+  <h2 data-d-kop></h2>
+  <div data-d-inhoud></div>
+  <div class="dialoog-knoppen" data-d-knoppen></div>
+</dialog>
+<script src="/sites/winnerscircle/app/app.js?v=4"></script>
+</body>
+</html>

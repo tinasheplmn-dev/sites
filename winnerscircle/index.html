@@ -18,7 +18,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="assets/fonts/unbounded-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero-poster.webp" as="image">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=1218">
 <link rel="stylesheet" href="css/motion.css">
 <script type="application/ld+json">
 {
@@ -153,7 +153,7 @@
     </div>
     <div class="raster" data-rev data-stagger>
       <article class="spoor" id="prive">
-        <div class="kop-beeld"><img src="assets/img/ig-12.webp" alt="Trainer houdt de pads vast voor een bokser in de studio" width="640" height="800" loading="lazy" style="object-position:50% 30%"><span class="label">Privétraining</span></div>
+        <div class="kop-beeld"><img src="assets/img/prive-pads.webp" alt="Sjoerd houdt de pads vast voor een bokser in de studio" width="940" height="600" loading="lazy" style="object-position:50% 15%"><span class="label">Privétraining</span></div>
         <div class="inhoud">
           <h3>Zonder pottenkijkers</h3>
           <ul class="kenmerken">
@@ -231,52 +231,78 @@
 </section>
 
 <section class="sectie team" id="trainers" aria-labelledby="trainers-kop">
-  <div class="wrap raster">
-    <div class="collage" data-rev="schaal">
-      <figure class="a"><img src="assets/img/team-1286.webp" alt="Trainer van Winners Circle met rode bokshandschoenen" width="900" height="1184" loading="lazy"></figure>
-      <figure class="b"><img src="assets/img/team-1287.webp" alt="Twee trainers van Winners Circle in de studio" width="900" height="1170" loading="lazy" style="object-position:50% 25%"></figure>
-      <figure class="c"><img src="assets/img/team-1290.webp" alt="Portret van een trainer in rood licht" width="900" height="1150" loading="lazy" style="object-position:50% 30%"></figure>
-      <figure class="d"><img src="assets/img/team-1289.webp" alt="Bokser achter witte handschoenen in blauw licht" width="900" height="1167" loading="lazy" style="object-position:50% 35%"></figure>
-    </div>
-    <div data-rev>
-      <p class="eyebrow">De trainers</p>
-      <h2 id="trainers-kop">Ze kijken mee, elke ronde</h2>
-      <p style="color:var(--dim-op-donker);margin-top:1rem;max-width:52ch">De trainers geven les met enthousiasme en kennis, en dagen je uit om net dat beetje extra te geven. Van je eerste stoot tot je eerste wedstrijd.</p>
-      <div class="namen"><span>Sjoerd</span><span>Luca</span><span>Jim</span></div>
+  <div class="wrap">
+    <div class="team-kop" data-rev>
+      <div class="sectie-kop">
+        <p class="eyebrow">De trainers</p>
+        <h2 id="trainers-kop">Ze kijken mee, elke ronde</h2>
+        <p>De trainers geven les met enthousiasme en kennis, en dagen je uit om net dat beetje extra te geven. Van je eerste stoot tot je eerste wedstrijd.</p>
+      </div>
       <p class="citaat">"Ze letten op je techniek, dagen je uit om het maximale uit jezelf te halen en zorgen ervoor dat iedere training energie geeft."<strong>Brian Meesters, lid</strong></p>
+    </div>
+    <div class="trainers" data-rev data-stagger>
+      <article class="trainer">
+        <img src="assets/img/trainer-sjoerd.webp" alt="Sjoerd von den Hoff met rode bokshandschoenen om zijn nek" width="1000" height="1250" loading="lazy" style="object-position:50% 20%">
+        <span class="nr" aria-hidden="true">01</span>
+        <div class="plaat">
+          <p class="rol">Oprichter en trainer</p>
+          <h3><span class="voornaam">Sjoerd</span><span class="achternaam">von den Hoff</span></h3>
+          <!-- tekst over Sjoerd volgt: <p class="bio">…</p> -->
+        </div>
+      </article>
+      <article class="trainer">
+        <img src="assets/img/trainer-luca.webp" alt="Luca van Densen achter een witte bokshandschoen in rood licht" width="1000" height="1246" loading="lazy" style="object-position:50% 25%">
+        <span class="nr" aria-hidden="true">02</span>
+        <div class="plaat">
+          <p class="rol">Trainer</p>
+          <h3><span class="voornaam">Luca</span><span class="achternaam">van Densen</span></h3>
+          <!-- tekst over Luca volgt: <p class="bio">…</p> -->
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="sectie reviews licht" id="reviews" aria-labelledby="reviews-kop">
-  <div class="wrap">
-    <div class="kopregel" data-rev>
-      <div class="sectie-kop">
-        <p class="eyebrow">Reviews</p>
-        <h2 id="reviews-kop">Wat leden zeggen</h2>
-        <p class="score"><span class="sterren" aria-hidden="true"><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg></span><strong>5,0 / 5</strong> uit 14 Google-reviews</p>
+  <div class="wrap review-opzet">
+    <div class="review-score" data-rev>
+      <p class="eyebrow">Reviews</p>
+      <h2 id="reviews-kop">Wat leden zeggen</h2>
+      <div class="embleem">
+        <div class="cijfer" role="img" aria-label="Gemiddeld 5,0 van de 5 sterren"><span class="cirkelrand" aria-hidden="true"></span><strong aria-hidden="true">5,0</strong><small aria-hidden="true">van 5</small></div>
+        <div class="embleem-tekst">
+          <span class="sterren" aria-hidden="true"><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg></span>
+          <p>Uit 14 Google-reviews</p>
+          <a class="knop donker" href="https://www.google.com/maps/search/?api=1&amp;query=Winners%20Circle%20Bilderdijkstraat%2020%20Den%20Bosch" target="_blank" rel="noopener">Alle reviews op Google</a>
+        </div>
       </div>
-      <a class="knop donker" href="https://www.google.com/maps/search/?api=1&amp;query=Winners%20Circle%20Bilderdijkstraat%2020%20Den%20Bosch" target="_blank" rel="noopener">Alle reviews op Google</a>
     </div>
-    <div class="review-raster" data-rev data-stagger data-carrousel aria-roledescription="carrousel">
-      <article class="review">
-        <div class="wie"><span class="avatar" aria-hidden="true">B</span><div><span class="naam">Brian Meesters</span><span class="sterren" aria-label="5 sterren"><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg></span></div></div>
-        <p>Je wordt niet alleen fitter, je ontwikkelt jezelf ook technisch en mentaal. Een plek waar je een betere bokser wordt, en een betere versie van jezelf.</p>
-      </article>
-      <article class="review">
-        <div class="wie"><span class="avatar" aria-hidden="true">R</span><div><span class="naam">Rolf du Puy</span><span class="sterren" aria-label="5 sterren"><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg></span></div></div>
-        <p>Ik train hier al een aantal jaar, van personal trainingen tot groepstrainingen. Iedere keer voelt het weer als thuiskomen.</p>
-      </article>
-      <article class="review">
-        <div class="wie"><span class="avatar" aria-hidden="true">F</span><div><span class="naam">Fabian G.</span><span class="sterren" aria-label="5 sterren"><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg></span></div></div>
-        <p>Na drie jaar train ik hier nog steeds met veel plezier. Sjoerd legt de bokstechnieken uitstekend uit, en de gym is altijd netjes.</p>
-      </article>
-      <article class="review">
-        <div class="wie"><span class="avatar" aria-hidden="true">L</span><div><span class="naam">Luuk Quaadvliet</span><span class="sterren" aria-label="5 sterren"><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg><svg class="icoon"><use href="assets/iconen.svg?v=3#i-ster"/></svg></span></div></div>
-        <p>De trainers luisteren naar je wensen en passen de training daarop aan. En ze dagen je uit om net dat beetje extra te geven.</p>
-      </article>
+    <div class="review-ronde" data-rev data-ronde>
+      <div class="uitspraken">
+        <figure class="uitspraak actief" id="rv-1" role="tabpanel" aria-labelledby="rv-tab-1">
+          <blockquote><p>Je wordt niet alleen fitter, je ontwikkelt jezelf ook technisch en mentaal. Een plek waar je een betere bokser wordt, en <mark>een betere versie van jezelf</mark>.</p></blockquote>
+          <figcaption><strong>Brian Meesters</strong><span>Google-review, 5 sterren</span></figcaption>
+        </figure>
+        <figure class="uitspraak" id="rv-2" role="tabpanel" aria-labelledby="rv-tab-2">
+          <blockquote><p>Ik train hier al een aantal jaar, van personal trainingen tot groepstrainingen. Iedere keer voelt het weer als <mark>thuiskomen</mark>.</p></blockquote>
+          <figcaption><strong>Rolf du Puy</strong><span>Google-review, 5 sterren</span></figcaption>
+        </figure>
+        <figure class="uitspraak" id="rv-3" role="tabpanel" aria-labelledby="rv-tab-3">
+          <blockquote><p>Na drie jaar train ik hier nog steeds met veel plezier. Sjoerd <mark>legt de bokstechnieken uitstekend uit</mark>, en de gym is altijd netjes.</p></blockquote>
+          <figcaption><strong>Fabian G.</strong><span>Google-review, 5 sterren</span></figcaption>
+        </figure>
+        <figure class="uitspraak" id="rv-4" role="tabpanel" aria-labelledby="rv-tab-4">
+          <blockquote><p>De trainers luisteren naar je wensen en passen de training daarop aan. En ze dagen je uit om <mark>net dat beetje extra</mark> te geven.</p></blockquote>
+          <figcaption><strong>Luuk Quaadvliet</strong><span>Google-review, 5 sterren</span></figcaption>
+        </figure>
+      </div>
+      <div class="ronde-tabs" role="tablist" aria-label="Kies een review">
+        <button type="button" role="tab" id="rv-tab-1" aria-controls="rv-1" aria-selected="true" tabindex="0"><span class="r">01</span><span class="n">Brian</span><span class="balk" aria-hidden="true"><i></i></span></button>
+        <button type="button" role="tab" id="rv-tab-2" aria-controls="rv-2" aria-selected="false" tabindex="-1"><span class="r">02</span><span class="n">Rolf</span><span class="balk" aria-hidden="true"><i></i></span></button>
+        <button type="button" role="tab" id="rv-tab-3" aria-controls="rv-3" aria-selected="false" tabindex="-1"><span class="r">03</span><span class="n">Fabian</span><span class="balk" aria-hidden="true"><i></i></span></button>
+        <button type="button" role="tab" id="rv-tab-4" aria-controls="rv-4" aria-selected="false" tabindex="-1"><span class="r">04</span><span class="n">Luuk</span><span class="balk" aria-hidden="true"><i></i></span></button>
+      </div>
     </div>
-    <div class="carrousel-pijlen"><button type="button" aria-label="Vorige review" data-vorige><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg?v=3#i-pijl"/></svg></button><button type="button" aria-label="Volgende review" data-volgende><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg?v=3#i-pijl"/></svg></button></div>
   </div>
 </section>
 
@@ -293,7 +319,7 @@
       <a class="groot" href="https://www.instagram.com/winnerscirclegym/reel/DdwKCsjujAu/" target="_blank" rel="noopener" aria-label="Video op Instagram: bokszaktraining in de studio"><video src="assets/video/ig-bokszak.mp4" poster="assets/img/ig-bokszak-poster.webp" muted loop playsinline preload="none" data-speel width="400" height="712"></video><span class="tag"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg?v=3#i-play"/></svg>Bokszaktraining</span></a>
       <a class="hoog" href="https://www.instagram.com/winnerscirclegym/" target="_blank" rel="noopener" aria-label="Video op Instagram: Reset HIIT-training"><video src="assets/video/ig-reset.mp4" poster="assets/img/ig-reset-poster.webp" muted loop playsinline preload="none" data-speel width="400" height="712"></video><span class="tag"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg?v=3#i-play"/></svg>Reset HIIT</span></a>
       <a href="https://www.instagram.com/p/DakYobyjnRF/" target="_blank" rel="noopener" aria-label="Foto op Instagram: training met trainer"><img src="assets/img/ig-10.webp" alt="Trainer en sporter tijdens een training" width="640" height="800" loading="lazy"></a>
-      <a href="https://www.instagram.com/p/Da0gxTxtkH4/" target="_blank" rel="noopener" aria-label="Foto op Instagram: paarse handschoenen"><img src="assets/img/ig-09.webp" alt="Paarse Winners Circle-bokshandschoenen" width="640" height="640" loading="lazy"></a>
+      <a href="https://www.instagram.com/p/DBO5osHA5p1/?img_index=5" target="_blank" rel="noopener" aria-label="Foto op Instagram: bokser achter witte handschoenen in blauw licht"><img src="assets/img/ig-blauw.webp" alt="Bokser achter witte bokshandschoenen in blauw licht" width="800" height="998" loading="lazy" style="object-position:50% 30%"></a>
     </div>
     <div class="event" data-rev>
       <span class="ring"><svg class="icoon" aria-hidden="true"><use href="assets/iconen.svg?v=3#i-kalender"/></svg></span>
@@ -366,6 +392,6 @@
 </nav>
 
 <script src="js/motion.js" defer></script>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=1218" defer></script>
 </body>
 </html>
