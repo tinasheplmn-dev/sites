@@ -1063,3 +1063,6 @@ h1.een-regel, h2.een-regel { white-space: nowrap !important; text-wrap: nowrap !
   .wijn-regel .stippel { display: none; }
   .wijn-regel .oms { order: 3; flex: 1 1 100%; margin-top: .15rem; }
 }
+
+/* de titel op desktop in twee regels (Tinashe, 20-12-2026) */
+@media (min-width: 1024px) { .hero h1.twee-regels { max-width: none; text-wrap: nowrap; } .hero h1.twee-regels .r2 { display: block; } }
