@@ -1,0 +1,146 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/assortiment/",
+      "destination": "/assortiment",
+      "permanent": true
+    },
+    {
+      "source": "/oranje-pompoen/",
+      "destination": "/assortiment#oranje-pompoen",
+      "permanent": true
+    },
+    {
+      "source": "/gesneden-verpakt/",
+      "destination": "/assortiment#gesneden-verpakt",
+      "permanent": true
+    },
+    {
+      "source": "/specialisten/",
+      "destination": "/werkwijze",
+      "permanent": true
+    },
+    {
+      "source": "/dienstverlening/",
+      "destination": "/werkwijze",
+      "permanent": true
+    },
+    {
+      "source": "/pompoenkeuze/",
+      "destination": "/kwaliteit",
+      "permanent": true
+    },
+    {
+      "source": "/certificering/",
+      "destination": "/certificering",
+      "permanent": true
+    },
+    {
+      "source": "/missie/",
+      "destination": "/over-ons",
+      "permanent": true
+    },
+    {
+      "source": "/duurzaam/",
+      "destination": "/duurzaam",
+      "permanent": true
+    },
+    {
+      "source": "/nieuws/",
+      "destination": "/nieuws",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/solliciteren/",
+      "destination": "/werken-bij",
+      "permanent": true
+    },
+    {
+      "source": "/recepten/",
+      "destination": "/assortiment",
+      "permanent": true
+    },
+    {
+      "source": "/recepten/:pad*",
+      "destination": "/assortiment",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:pad*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/de",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/de/:pad*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/100-00-kg-pompoenen-gedoneerd-aan-voedselbank/",
+      "destination": "/nieuws#100-00-kg-pompoenen-gedoneerd-aan-voedselbank",
+      "permanent": true
+    },
+    {
+      "source": "/ekoland-innovatieprijs-2026-gewonnen/",
+      "destination": "/nieuws#ekoland-innovatieprijs-2026-gewonnen",
+      "permanent": true
+    },
+    {
+      "source": "/waarde-ring-2025-innovatieve-voedselondernemer-gewonnen/",
+      "destination": "/nieuws#waarde-ring-2025-innovatieve-voedselondernemer-gewonnen",
+      "permanent": true
+    },
+    {
+      "source": "/de-terp-sluit-pompoenoogst-in-nederland-en-duitsland-af/",
+      "destination": "/nieuws#de-terp-sluit-pompoenoogst-in-nederland-en-duitsland-af",
+      "permanent": true
+    },
+    {
+      "source": "/mijlpaal-bereikt/",
+      "destination": "/nieuws#mijlpaal-bereikt",
+      "permanent": true
+    },
+    {
+      "source": "/ons-voedselbos-is-gestopt/",
+      "destination": "/nieuws#ons-voedselbos-is-gestopt",
+      "permanent": true
+    },
+    {
+      "source": "/bezoek-bw-buren-bij-de-terp/",
+      "destination": "/nieuws#bezoek-bw-buren-bij-de-terp",
+      "permanent": true
+    },
+    {
+      "source": "/de-terp-op-fruit-logistica-beurs-5-7-februari-in-berlijn/",
+      "destination": "/nieuws#de-terp-op-fruit-logistica-beurs-5-7-februari-in-berlijn",
+      "permanent": true
+    },
+    {
+      "source": "/de-terp-is-winnaar-business-event-buren-2025/",
+      "destination": "/nieuws#de-terp-is-winnaar-business-event-buren-2025",
+      "permanent": true
+    },
+    {
+      "source": "/author/:pad*",
+      "destination": "/nieuws",
+      "permanent": true
+    }
+  ]
+}
