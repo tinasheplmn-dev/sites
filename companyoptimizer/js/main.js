@@ -9,18 +9,9 @@
   // Jaar
   $$('[data-jaar]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  // Mobiel menu
+  // Mobiel menu: openen en sluiten doet motion.js; de sluitknop in het menu klikt de menuknop.
   var menu = $('[data-menu]'), knop = $('[data-menuknop]');
-  function zetMenu(open) {
-    if (!menu || !knop) return;
-    menu.classList.toggle('open', open);
-    knop.setAttribute('aria-expanded', open ? 'true' : 'false');
-    document.documentElement.style.overflow = open ? 'hidden' : '';
-    if (open) { var s = $('[data-menusluit]', menu); if (s) s.focus(); } else knop.focus();
-  }
-  if (knop) knop.addEventListener('click', function () { zetMenu(!menu.classList.contains('open')); });
-  $$('[data-menusluit]').forEach(function (b) { b.addEventListener('click', function () { zetMenu(false); }); });
-  if (menu) $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { if (menu.classList.contains('open')) zetMenu(false); }); });
+  $$('[data-menusluit]').forEach(function (b) { b.addEventListener('click', function () { if (knop) knop.click(); }); });
 
   // Chat
   var chat = $('[data-chat]'), chatKnop = $('[data-chat-knop]'), paneel = $('[data-chat-paneel]');
@@ -35,7 +26,6 @@
   $$('[data-chat-terugbel]').forEach(function (b) { b.addEventListener('click', function () { zetChat(true, true); }); });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (menu && menu.classList.contains('open')) zetMenu(false);
     if (paneel && !paneel.hidden) { zetChat(false); chatKnop.focus(); }
   });
   document.addEventListener('click', function (e) {
