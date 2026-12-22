@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wapenvanrosmalen.nl/sitemap.xml
