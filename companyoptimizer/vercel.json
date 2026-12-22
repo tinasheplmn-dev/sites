@@ -1,0 +1,141 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/coaching",
+      "destination": "/mentoring",
+      "permanent": true
+    },
+    {
+      "source": "/groei-programmas",
+      "destination": "/mentoring",
+      "permanent": true
+    },
+    {
+      "source": "/mijn-werkwijze",
+      "destination": "/mentoring",
+      "permanent": true
+    },
+    {
+      "source": "/doelgroep",
+      "destination": "/wie-is-cor#doelgroep",
+      "permanent": true
+    },
+    {
+      "source": "/groeivisie",
+      "destination": "/wie-is-cor#groeivisie",
+      "permanent": true
+    },
+    {
+      "source": "/recensies",
+      "destination": "/wie-is-cor#recensies",
+      "permanent": true
+    },
+    {
+      "source": "/workshop-training",
+      "destination": "/keynotes#workshops",
+      "permanent": true
+    },
+    {
+      "source": "/ondernemen-kan-ook-anders",
+      "destination": "/boeken",
+      "permanent": true
+    },
+    {
+      "source": "/business-succes-met-een-smile",
+      "destination": "/boeken",
+      "permanent": true
+    },
+    {
+      "source": "/business-succes-met-een",
+      "destination": "/boeken",
+      "permanent": true
+    },
+    {
+      "source": "/ondernemers-zijn-net-mensen",
+      "destination": "/boeken",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "/boeken",
+      "permanent": true
+    },
+    {
+      "source": "/winkelwagen",
+      "destination": "/boeken#bestellen",
+      "permanent": true
+    },
+    {
+      "source": "/afrekenen",
+      "destination": "/boeken#bestellen",
+      "permanent": true
+    },
+    {
+      "source": "/product/:pad*",
+      "destination": "/boeken",
+      "permanent": true
+    },
+    {
+      "source": "/videocast",
+      "destination": "/boeken#podcast",
+      "permanent": true
+    },
+    {
+      "source": "/impact-ondernemers",
+      "destination": "/boeken#podcast",
+      "permanent": true
+    },
+    {
+      "source": "/boeklancering-2025",
+      "destination": "/boeken#lancering",
+      "permanent": true
+    },
+    {
+      "source": "/fotos-boek-lancering",
+      "destination": "/boeken#lancering",
+      "permanent": true
+    },
+    {
+      "source": "/aftermovie-boekpresentatie",
+      "destination": "/boeken#lancering",
+      "permanent": true
+    },
+    {
+      "source": "/aftermovie-business-succes-met-een-smile",
+      "destination": "/boeken#lancering",
+      "permanent": true
+    },
+    {
+      "source": "/coffee-to-walk-special-offer",
+      "destination": "/coffee-to-walk",
+      "permanent": true
+    },
+    {
+      "source": "/strategie-sessie",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/aanmelden-podcast-gast-2",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/submit-your-testimonial",
+      "destination": "/wie-is-cor#ervaringen",
+      "permanent": true
+    },
+    {
+      "source": "/weekly-cor",
+      "destination": "https://cordegraag.nl/weekly/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "https://cordegraag.nl/weekly/",
+      "permanent": true
+    }
+  ]
+}
