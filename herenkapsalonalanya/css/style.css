@@ -100,7 +100,8 @@ h3 { font-size: var(--fs-h3); line-height: 1.1; }
 .nav { display: flex; align-items: center; gap: .3rem; }
 .nav > a:not(.knop) { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .85rem; font-weight: 500; color: var(--tekst); border-radius: 999px; transition: background .2s, color .2s; }
 .nav > a:not(.knop):hover { background: rgba(246, 239, 228, .08); color: var(--geel); }
-.nav .knop { margin-left: .6rem; min-height: 48px; }
+.nav .knop { margin-left: .6rem; min-height: 48px; white-space: nowrap; }
+.logo-plaats { white-space: nowrap; }
 .menuknop { display: none; flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--lijn); position: relative; }
 .menuknop span, .menuknop span::before, .menuknop span::after { position: absolute; left: 50%; width: 20px; height: 2px; background: var(--tekst); border-radius: 2px; transform: translateX(-50%); transition: transform .3s var(--vlot), opacity .2s; }
 .menuknop span { top: 50%; }
@@ -345,6 +346,10 @@ h3 { font-size: var(--fs-h3); line-height: 1.1; }
 /* ---------- mobiele actiebalk ---------- */
 .actiebalk { display: none; }
 
+@media (max-width: 1180px) {
+  .logo-plaats { display: none; }
+  .nav > a:not(.knop) { padding-inline: .7rem; }
+}
 @media (max-width: 1080px) {
   .behandelingen, .stappen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .voet-raster { grid-template-columns: 1fr 1fr; }
