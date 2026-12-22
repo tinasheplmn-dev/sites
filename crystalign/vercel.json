@@ -1,0 +1,61 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/mijn-afspraak",
+      "destination": "/contact#wijzigen",
+      "permanent": true
+    },
+    {
+      "source": "/afspraak-wijzigen",
+      "destination": "/contact#wijzigen",
+      "permanent": true
+    },
+    {
+      "source": "/inschrijven",
+      "destination": "/contact#inschrijven",
+      "permanent": true
+    },
+    {
+      "source": "/openingstijden",
+      "destination": "/contact#tijden",
+      "permanent": true
+    },
+    {
+      "source": "/veelgestelde-vragen",
+      "destination": "/contact#vragen",
+      "permanent": true
+    },
+    {
+      "source": "/team",
+      "destination": "/praktijk#team",
+      "permanent": true
+    },
+    {
+      "source": "/team/:pad*",
+      "destination": "/praktijk#team",
+      "permanent": true
+    },
+    {
+      "source": "/betaling-en-verzekering",
+      "destination": "/tarieven#betalen",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/kennisbank",
+      "permanent": true
+    },
+    {
+      "source": "/richtlijnen-bezoek-tandartspraktijk",
+      "destination": "/praktijk#huisreglement",
+      "permanent": true
+    },
+    {
+      "source": "/tanden-bleken",
+      "destination": "/esthetische-tandheelkunde",
+      "permanent": true
+    }
+  ]
+}
