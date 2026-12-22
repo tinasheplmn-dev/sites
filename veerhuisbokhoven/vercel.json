@@ -1,0 +1,50 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/menu",
+      "destination": "/menukaart.html",
+      "permanent": true
+    },
+    {
+      "source": "/kopie-van-menu",
+      "destination": "/menukaart.html",
+      "permanent": true
+    },
+    {
+      "source": "/event",
+      "destination": "/groepen.html",
+      "permanent": true
+    },
+    {
+      "source": "/de-reis",
+      "destination": "/verhaal.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/reserveren",
+      "destination": "/reserveren.html",
+      "permanent": true
+    },
+    {
+      "source": "/vacature",
+      "destination": "/contact.html#werken",
+      "permanent": true
+    },
+    {
+      "source": "/cadeaukaart",
+      "destination": "/contact.html#cadeaukaart",
+      "permanent": true
+    },
+    {
+      "source": "/vriend-van-het-veerhuis",
+      "destination": "/contact.html#vriend",
+      "permanent": true
+    }
+  ]
+}
