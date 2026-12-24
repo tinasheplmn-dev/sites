@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fornace | Napolitaanse pizza uit de houtoven</title>
+  <meta name="description" content="Napolitaanse pizza uit de houtoven: deeg dat 48 uur rijst, 90 seconden op 450 graden. Bestel online om af te halen of te laten bezorgen, of reserveer een tafel.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2B1510">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="Fornace: Napolitaanse pizza, rechtstreeks uit het vuur">
+  <meta property="og:description" content="Deeg dat 48 uur rijst, 90 seconden in de houtoven. Bestel direct bij ons of reserveer een tafel.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:locale" content="nl_NL">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/hero-oven.webp" as="image" imagesrcset="assets/img/hero-oven-klein.webp 760w, assets/img/hero-oven.webp 1800w" imagesizes="100vw">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script>if (!/[?&]foto=1/.test(location.search)) document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<div class="topbalk">
+  <div class="wrap">
+    <p class="topbalk-links"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vlam"/></svg> Napolitaanse pizza uit de houtoven · deeg dat 48 uur rijst</p>
+    <p class="topbalk-rechts">
+      <a href="bestellen.html" class="topbalk-score"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-scooter"/></svg> <strong>Afhalen of bezorgen</strong> <span class="lang">· bestel direct bij ons</span></a>
+      <a href="#bestellen" class="topbalk-ig"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pizza"/></svg> Spaarkaart: 8e pizza cadeau</a>
+    </p>
+  </div>
+</div>
+
+<header class="kop" data-balk>
+  <div class="wrap kop-in">
+    <a href="#top" class="logo" aria-label="Fornace, terug naar boven">
+      <span class="logo-merk" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5.5 33V20a14.5 14.5 0 0 1 29 0v13Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 33V21a10.5 10.5 0 0 1 21 0v12" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.2 2.6"/><text x="20" y="30.4" text-anchor="middle" font-family="Gloock, serif" font-size="17" fill="currentColor">F</text></svg></span>
+      <span class="logo-tekst"><strong>Fornace</strong><small>Pizza dal forno a legna</small></span>
+    </a>
+    <nav class="nav" aria-label="Hoofdmenu">
+      <a href="#pizzas" class="streep">Pizza's</a>
+      <a href="#menu" class="streep">Menukaart</a>
+      <a href="#bestellen" class="streep">Bestellen</a>
+      <a href="#verhaal" class="streep">Ons verhaal</a>
+      <a href="#bezoek" class="streep">Bezoek</a>
+    </nav>
+    <div class="kop-knoppen">
+      <a href="#reserveren" class="knop knop-lijn kop-reserveer" data-reserveer-open><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bestek"/></svg> Reserveer</a>
+      <a href="bestellen.html" class="knop knop-vol knop-vul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
+      <button class="menuknop" type="button" aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen" data-menuknop><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobiel-menu" id="mobiel-menu" data-menu>
+  <div class="mobiel-menu-kop">
+    <span class="logo-tekst"><strong>Fornace</strong><small>Pizza dal forno a legna</small></span>
+    <button type="button" class="menuknop menuknop-dicht" aria-label="Menu sluiten" data-menu-sluit><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg></button>
+  </div>
+  <nav aria-label="Mobiel menu">
+    <a href="#pizzas" data-menu-sluit>Pizza's</a>
+    <a href="#menu" data-menu-sluit>Menukaart</a>
+    <a href="bestellen.html">Bestellen</a>
+    <a href="#verhaal" data-menu-sluit>Ons verhaal</a>
+    <a href="#reserveren" data-menu-sluit>Reserveren</a>
+    <a href="#bezoek" data-menu-sluit>Bezoek</a>
+  </nav>
+  <div class="mobiel-menu-voet">
+    <a href="bestellen.html" class="knop knop-vol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
+    <a href="#reserveren" class="knop knop-lijn" data-menu-sluit data-reserveer-open><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bestek"/></svg> Reserveer een tafel</a>
+  </div>
+</div>
+
+<main id="inhoud">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-label="Welkom bij Fornace" data-hero>
+  <picture class="hero-beeld">
+    <img src="assets/img/hero-oven.webp" srcset="assets/img/hero-oven-klein.webp 760w, assets/img/hero-oven.webp 1800w" sizes="100vw" width="1800" height="1202" alt="Een Napolitaanse margherita op een houten plank voor de brandende houtoven" fetchpriority="high">
+  </picture>
+  <div class="wrap hero-in">
+    <p class="eyebrow" data-hero-item>Ovenhof 7 · 's-Hertogenbosch</p>
+    <h1 data-hero-item><span class="regel">Napolitaanse pizza,</span> <span class="regel">rechtstreeks uit het vuur</span></h1>
+    <ul class="hero-bullets" data-hero-item>
+      <li><span class="medaille"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span>Deeg dat 48 uur rijst, licht en luchtig</li>
+      <li><span class="medaille"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vlam"/></svg></span>90 seconden in de houtoven, op 450 graden</li>
+      <li><span class="medaille"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-scooter"/></svg></span>Bestel direct bij ons, afhalen of bezorgen</li>
+      <li><span class="medaille"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bestek"/></svg></span>Reserveer je tafel online, in een minuut</li>
+    </ul>
+    <div class="hero-status" data-hero-item>
+      <span class="chip chip-status" data-openstatus><span class="stip" aria-hidden="true"></span><span data-openstatus-tekst>Wo t/m zo vanaf 17:00</span></span>
+      <a href="#bestellen" class="chip"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Afhalen in ± 25 min</a>
+    </div>
+    <div class="hero-knoppen" data-hero-item>
+      <a href="bestellen.html" class="knop knop-vol knop-groot knop-vul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
+      <a href="#reserveren" class="knop knop-lijn knop-groot" data-reserveer-open><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bestek"/></svg> Reserveer een tafel</a>
+    </div>
+  </div>
+  <div class="schulp schulp-onder" aria-hidden="true"></div>
+</section>
+
+<!-- ============ BAND ============ -->
+<section class="pers" aria-label="Zo maken wij pizza">
+  <div class="loper" aria-hidden="true">
+    <div class="loper-band">
+      <span><b>48 uur</b> gerezen deeg</span><span class="pers-ster"><svg class="ikoon"><use href="assets/iconen.svg#i-vlam"/></svg></span>
+      <span><b>450 °C</b> in de houtoven</span><span class="pers-ster"><svg class="ikoon"><use href="assets/iconen.svg#i-klaver"/></svg></span>
+      <span><b>San Marzano</b> tomaten uit Campanië</span><span class="pers-ster"><svg class="ikoon"><use href="assets/iconen.svg#i-vlam"/></svg></span>
+      <span><b>Fior di latte</b> elke ochtend vers</span><span class="pers-ster"><svg class="ikoon"><use href="assets/iconen.svg#i-klaver"/></svg></span>
+      <span><b>Afhalen of bezorgen</b> direct bij ons besteld</span><span class="pers-ster"><svg class="ikoon"><use href="assets/iconen.svg#i-vlam"/></svg></span>
+    </div>
+    <div class="loper-band">
+      <span><b>48 uur</b> gerezen deeg</span><span class="pers-ster"><svg class="ikoon"><use href="assets/iconen.svg#i-vlam"/></svg></span>
+      <span><b>450 °C</b> in de houtoven</span><span class="pers-ster"><svg class="ikoon"><use href="assets/iconen.svg#i-klaver"/></svg></span>
+      <span><b>San Marzano</b> tomaten uit Campanië</span><span class="pers-ster"><svg class="ikoon"><use href="assets/iconen.svg#i-vlam"/></svg></span>
+      <span><b>Fior di latte</b> elke ochtend vers</span><span class="pers-ster"><svg class="ikoon"><use href="assets/iconen.svg#i-klaver"/></svg></span>
+      <span><b>Afhalen of bezorgen</b> direct bij ons besteld</span><span class="pers-ster"><svg class="ikoon"><use href="assets/iconen.svg#i-vlam"/></svg></span>
+    </div>
+  </div>
+  <ul class="sr-only">
+    <li>Deeg dat 48 uur rijst</li>
+    <li>Gebakken op 450 graden in de houtoven</li>
+    <li>San Marzano-tomaten uit Campanië</li>
+    <li>Fior di latte, elke ochtend vers</li>
+    <li>Afhalen of bezorgen, direct bij ons besteld</li>
+  </ul>
+</section>
+
+<!-- ============ PIZZA'S ============ -->
+<section class="sectie plates" id="pizzas" aria-labelledby="pizzas-kop">
+  <div class="wrap">
+    <div class="sectie-kop" data-rev>
+      <p class="eyebrow">Waar het om draait</p>
+      <h2 id="pizzas-kop">Vier die altijd op tafel komen</h2>
+    </div>
+    <div class="borden" data-rev data-stagger>
+      <article class="bord-kaart" data-rev data-sectie-p>
+        <div class="bord"><div class="bord-rand" aria-hidden="true"></div><img src="assets/img/margherita-boven-klein.webp" alt="Een margherita van bovenaf met basilicum en gesmolten fior di latte" loading="lazy" width="760" height="1140"></div>
+        <div class="bord-tekst">
+          <span class="bord-label"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-klaver"/></svg> De graadmeter</span>
+          <h3>Margherita</h3>
+          <p>San Marzano-tomaat, fior di latte, basilicum en olijfolie. Als deze klopt, klopt alles.</p>
+          <span class="prijs">€ 12,50</span>
+        </div>
+      </article>
+      <article class="bord-kaart" data-rev data-sectie-p>
+        <div class="bord"><div class="bord-rand" aria-hidden="true"></div><img src="assets/img/diavola-klein.webp" alt="Close-up van een diavola met pittige salame en gesmolten kaas" loading="lazy" width="760" height="1140"></div>
+        <div class="bord-tekst">
+          <span class="bord-label"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-chili"/></svg> Voor wie het warm wil</span>
+          <h3>Diavola</h3>
+          <p>Pittige salame uit Calabrië, fior di latte en een scheut chili-olie uit eigen keuken.</p>
+          <span class="prijs">€ 15,50</span>
+        </div>
+      </article>
+      <article class="bord-kaart" data-rev data-sectie-p>
+        <div class="bord"><div class="bord-rand" aria-hidden="true"></div><img src="assets/img/burrata-klein.webp" alt="Burrata op een bedje van tomaat met balsamico en basilicum" loading="lazy" width="760" height="540"></div>
+        <div class="bord-tekst">
+          <span class="bord-label"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-groep"/></svg> Om te delen, vooraf</span>
+          <h3>Burrata e pomodori</h3>
+          <p>Een hele burrata op rijpe tomaat, met basilicumolie. Scheur er ons ovenbrood doorheen.</p>
+          <span class="prijs">€ 12,50</span>
+        </div>
+      </article>
+      <article class="bord-kaart" data-rev data-sectie-p>
+        <div class="bord"><div class="bord-rand" aria-hidden="true"></div><img src="assets/img/tiramisu-3-klein.webp" alt="Tiramisù met lange vingers en een dikke laag cacao" loading="lazy" width="760" height="983"></div>
+        <div class="bord-tekst">
+          <span class="bord-label"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bord"/></svg> Bewaar hier ruimte voor</span>
+          <h3>Tiramisù della casa</h3>
+          <p>Elke ochtend gemaakt, met mascarpone, espresso en een dikke laag cacao.</p>
+          <span class="prijs">€ 7,50</span>
+        </div>
+      </article>
+    </div>
+    <p class="plates-noot" data-rev><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vlam"/></svg> Alle pizza's kun je ook met een glutenvrije bodem bestellen, voor € 3 extra.</p>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="sectie menu" id="menu" aria-labelledby="menu-kop">
+  <div class="schulp schulp-boven" aria-hidden="true"></div>
+  <div class="wrap menu-lay">
+    <div class="menu-intro" data-rev>
+      <p class="eyebrow">Menukaart</p>
+      <h2 id="menu-kop">Vanavond uit de oven</h2>
+      <ul class="menu-tips">
+        <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-groep"/></svg><span><b>Met z'n tweeën:</b> een antipasto om te delen, dan ieder een pizza</span></li>
+        <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg><span><b>Snel klaar:</b> een pizza staat in 90 seconden op tafel</span></li>
+        <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-klaver"/></svg><span><b>Vegetarisch:</b> de helft van de kaart is zonder vlees of vis</span></li>
+      </ul>
+      <figure class="menu-foto diepte-kader">
+        <img src="assets/img/tafel-pizza-klein.webp" alt="Een tafel met pizza, pasta en een kaarsje" loading="lazy" width="760" height="1014">
+      </figure>
+      <a href="bestellen.html" class="knop knop-vol menu-bestel"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel van deze kaart</a>
+    </div>
+    <div class="kaart" data-rev>
+      <details class="kaart-groep" open>
+        <summary><span><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-groep"/></svg> Antipasti</span><small>4</small><svg class="ikoon plus" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary>
+        <ul class="kaart-lijst">
+          <li><div><h3>Pane della casa <span class="tag">V</span></h3><p>Ovenbrood met rozemarijn, zeezout en olijfolie</p></div><span class="prijs">€ 6,50</span></li>
+          <li><div><h3>Burrata e pomodori <span class="tag">V</span></h3><p>Burrata, rijpe tomaat, basilicumolie</p></div><span class="prijs">€ 12,50</span></li>
+          <li><div><h3>Bruschetta <span class="tag">V</span></h3><p>Geroosterd brood, tomaat, knoflook, basilicum</p></div><span class="prijs">€ 8,00</span></li>
+          <li><div><h3>Arancini</h3><p>Drie gefrituurde rijstballetjes met ragù en mozzarella</p></div><span class="prijs">€ 9,50</span></li>
+        </ul>
+      </details>
+      <details class="kaart-groep" open>
+        <summary><span><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pizza"/></svg> Pizza rossa</span><small>7</small><svg class="ikoon plus" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary>
+        <ul class="kaart-lijst">
+          <li><div><h3>Margherita <span class="tag">V</span></h3><p>San Marzano-tomaat, fior di latte, basilicum</p></div><span class="prijs">€ 12,50</span></li>
+          <li><div><h3>Marinara <span class="tag">V</span></h3><p>Tomaat, knoflook, oregano, olijfolie</p></div><span class="prijs">€ 10,00</span></li>
+          <li><div><h3>Diavola</h3><p>Tomaat, fior di latte, pittige salame, chili-olie</p></div><span class="prijs">€ 15,50</span></li>
+          <li><div><h3>Bufala <span class="tag">V</span></h3><p>Tomaat, buffelmozzarella, basilicum</p></div><span class="prijs">€ 16,50</span></li>
+          <li><div><h3>Pomodorini</h3><p>Kerstomaatjes, salame, fior di latte, basilicum</p></div><span class="prijs">€ 16,00</span></li>
+          <li><div><h3>Crudo e rucola</h3><p>Tomaat, fior di latte, prosciutto crudo, rucola, Grana</p></div><span class="prijs">€ 17,50</span></li>
+          <li><div><h3>Capricciosa</h3><p>Ham, champignons, artisjok, olijven</p></div><span class="prijs">€ 16,50</span></li>
+        </ul>
+      </details>
+      <details class="kaart-groep" open>
+        <summary><span><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vlam"/></svg> Pizza bianca</span><small>3</small><svg class="ikoon plus" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary>
+        <ul class="kaart-lijst">
+          <li><div><h3>Quattro formaggi <span class="tag">V</span></h3><p>Fior di latte, gorgonzola, taleggio, Grana</p></div><span class="prijs">€ 16,00</span></li>
+          <li><div><h3>Salsiccia e friarielli</h3><p>Venkelworst, stengelbroccoli, gerookte provola</p></div><span class="prijs">€ 17,00</span></li>
+          <li><div><h3>Funghi e tartufo <span class="tag">V</span></h3><p>Bospaddenstoelen, truffelcrème, fior di latte</p></div><span class="prijs">€ 18,50</span></li>
+        </ul>
+      </details>
+      <details class="kaart-groep" open>
+        <summary><span><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bord"/></svg> Pasta &amp; dolci</span><small>6</small><svg class="ikoon plus" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary>
+        <ul class="kaart-lijst">
+          <li><div><h3>Spaghetti al pomodoro <span class="tag">V</span></h3><p>Tomaat, basilicum, Grana</p></div><span class="prijs">€ 13,50</span></li>
+          <li><div><h3>Rigatoni all'arrabbiata <span class="tag">V</span></h3><p>Pittige tomatensaus met knoflook en peterselie</p></div><span class="prijs">€ 14,00</span></li>
+          <li><div><h3>Tagliatelle al ragù</h3><p>Langzaam gegaarde ragù van rund en varken</p></div><span class="prijs">€ 16,50</span></li>
+          <li><div><h3>Tiramisù della casa <span class="tag">V</span></h3><p>Mascarpone, espresso, cacao</p></div><span class="prijs">€ 7,50</span></li>
+          <li><div><h3>Panna cotta <span class="tag">V</span></h3><p>Met een compote van rood fruit</p></div><span class="prijs">€ 6,50</span></li>
+          <li><div><h3>Cannolo siciliano <span class="tag">V</span></h3><p>Krokante koker met ricotta en pistache</p></div><span class="prijs">€ 5,50</span></li>
+        </ul>
+      </details>
+      <details class="kaart-groep" open>
+        <summary><span><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-coupe"/></svg> Drinken</span><small>6</small><svg class="ikoon plus" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary>
+        <ul class="kaart-lijst">
+          <li><div><h3>Negroni</h3><p>Gin, Italiaanse bitter, rode vermout</p></div><span class="prijs">€ 10,00</span></li>
+          <li><div><h3>Aperol spritz</h3><p>Met prosecco en een schijfje sinaasappel</p></div><span class="prijs">€ 8,50</span></li>
+          <li><div><h3>Huiswijn rood of wit</h3><p>Per glas, uit Puglia</p></div><span class="prijs">€ 5,50</span></li>
+          <li><div><h3>Birra Moretti</h3><p>Van de tap, 0,25 l</p></div><span class="prijs">€ 3,80</span></li>
+          <li><div><h3>Limonata della casa</h3><p>Huisgemaakte citroenlimonade</p></div><span class="prijs">€ 4,00</span></li>
+          <li><div><h3>Espresso</h3><p>Of een cappuccino, voor € 3,40</p></div><span class="prijs">€ 2,80</span></li>
+        </ul>
+      </details>
+      <p class="kaart-noot">Allergieën? Zet het bij je bestelling of reservering, dan denkt de keuken mee. Prijzen inclusief btw.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BESTELLEN ============ -->
+<section class="sectie drinks donker bestel-promo" id="bestellen" aria-labelledby="bestellen-kop">
+  <div class="schulp schulp-boven schulp-donker" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sectie-kop sectie-kop-licht" data-rev>
+      <p class="eyebrow">Afhalen of bezorgen</p>
+      <h2 id="bestellen-kop">Bestel direct bij ons, niet via een tussenpartij</h2>
+    </div>
+    <div class="glazen" data-rev data-stagger>
+      <article class="glas" data-rev data-kantel>
+        <div class="glas-rand"><div class="glas-in">
+          <img src="assets/img/doos-klein.webp" alt="Een pizzadoos met een verse pizza, net open" loading="lazy" width="760" height="1140">
+          <div class="glas-tekst"><h3>Kies je tijd</h3><p>Zo snel mogelijk of op een vast moment. Je ziet meteen hoe druk de keuken is.</p></div>
+        </div></div>
+      </article>
+      <article class="glas glas-midden" data-rev data-kantel>
+        <div class="glas-rand"><div class="glas-in">
+          <img src="assets/img/oven-schep-klein.webp" alt="Een pizza op de schep in de vlammen van de houtoven" loading="lazy" width="760" height="1014">
+          <div class="glas-tekst"><h3>Volg je pizza live</h3><p>Ontvangen, in de oven, klaar of onderweg: je ziet het op je telefoon.</p></div>
+        </div></div>
+      </article>
+      <article class="glas" data-rev data-kantel>
+        <div class="glas-rand"><div class="glas-in">
+          <img src="assets/img/pepperoni-boven-klein.webp" alt="Een pizza met salame van bovenaf op een donkere houten tafel" loading="lazy" width="760" height="1014">
+          <div class="glas-tekst"><h3>Spaar mee</h3><p>Bij je achtste bestelling krijg je een pizza naar keuze van ons.</p></div>
+        </div></div>
+      </article>
+    </div>
+    <div class="flessen" data-rev>
+      <figure><img src="assets/img/deeg-rekken-klein.webp" alt="Handen die een deegbal uitrekken op een met bloem bestoven werkblad" loading="lazy" width="760" height="507"><figcaption>Met de hand uitgerekt</figcaption></figure>
+      <figure><img src="assets/img/oven-rook-klein.webp" alt="Een pizza komt uit de oven, met rook en een verkoolde rand" loading="lazy" width="760" height="507"><figcaption>90 seconden in het vuur</figcaption></figure>
+      <figure><img src="assets/img/dozen-klein.webp" alt="Twee pizzadozen klaar om mee te nemen" loading="lazy" width="760" height="507"><figcaption>Warm de deur uit</figcaption></figure>
+      <blockquote class="joyce">
+        <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-quote"/></svg>
+        <p>Je bestelt bij ons en je betaalt ons. Zo simpel is het.</p>
+        <cite><a class="knop knop-vol" href="bestellen.html"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a></cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VERHAAL ============ -->
+<section class="sectie story" id="verhaal" aria-labelledby="verhaal-kop">
+  <div class="schulp schulp-boven" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="story-lay">
+      <div class="story-beelden" data-parallax>
+        <figure class="story-groot diepte-kader" data-rev="links"><img src="assets/img/pizzaiolo-klein.webp" alt="De pizzaiolo aan het werk bij de oven in een donkere keuken" loading="lazy" width="760" height="504"></figure>
+        <figure class="story-klein" data-laag="2" data-zweef><img src="assets/img/deeg-bol-klein.webp" alt="Een deegbal wordt op een met bloem bestoven werkblad gevormd" loading="lazy" width="760" height="608"></figure>
+      </div>
+      <div class="story-tekst" data-rev>
+        <p class="eyebrow">Ons verhaal</p>
+        <h2 id="verhaal-kop">Alles draait om de oven</h2>
+        <p class="story-lead">Een pizza bij Fornace heeft maar vier dingen nodig: goed deeg, goede tomaat, verse kaas en een heet vuur. Daar zijn we streng in, de rest houden we simpel.</p>
+        <ol class="tijdlijn" data-rev data-stagger>
+          <li data-rev><span class="tijd-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg></span><div><b>Het deeg</b><p>Bloem, water, zout en een snufje gist. Daarna 48 uur rust, zodat het licht wordt en goed verteert.</p></div></li>
+          <li data-rev><span class="tijd-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vlam"/></svg></span><div><b>Het vuur</b><p>Onze oven stoken we met beukenhout tot 450 graden. In 90 seconden krijgt de rand zijn luchtige, gevlekte korst.</p></div></li>
+          <li data-rev><span class="tijd-ikoon"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pizza"/></svg></span><div><b>De tafel</b><p>Aan tafel in de zaal, of thuis uit de doos: we bakken elke pizza pas als jouw bestelling binnen is.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVEREN ============ -->
+<section class="sectie book donker" id="reserveren" aria-labelledby="reserveren-kop">
+  <div class="schulp schulp-boven schulp-donker" aria-hidden="true"></div>
+  <div class="wrap book-lay">
+    <div class="book-tekst" data-rev>
+      <p class="eyebrow">Reserveer een tafel</p>
+      <h2 id="reserveren-kop">Schuif aan bij de oven</h2>
+      <ul class="book-punten">
+        <li><span class="medaille"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg></span><span>Woensdag tot en met zondag, direct bevestigd</span></li>
+        <li><span class="medaille"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-groep"/></svg></span><span>Online voor 1 tot 8 personen; grotere groepen <a href="#groepen">vragen het even aan</a></span></li>
+        <li><span class="medaille"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kaars"/></svg></span><span>Vol? Zet je op de wachtlijst voor jouw tijd</span></li>
+      </ul>
+      <figure class="book-foto diepte-kader"><img src="assets/img/tafel-kaars-klein.webp" alt="Een gedekte tafel met pizza, pasta en een kaarsje in warm avondlicht" loading="lazy" width="760" height="1140"></figure>
+    </div>
+    <div class="book-kaart" data-rev>
+      <div class="book-kaart-in">
+        <div data-reserveer-widget></div>
+        <noscript><p>Online reserveren heeft JavaScript nodig. Je kunt ook hieronder een bericht sturen.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GROEPEN ============ -->
+<section class="sectie private" id="groepen" aria-labelledby="groepen-kop">
+  <div class="wrap private-lay">
+    <div data-rev>
+      <p class="eyebrow">Groepen &amp; feestjes</p>
+      <h2 id="groepen-kop">Met meer dan acht personen?</h2>
+      <ul class="private-punten">
+        <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-groep"/></svg><span>Verjaardagen, teamuitjes en etentjes met de familie</span></li>
+        <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pizza"/></svg><span>Een pizzamenu voor de hele tafel, de oven blijft draaien</span></li>
+        <li><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-mail"/></svg><span>Laat je datum en aantal achter, we bellen je persoonlijk terug</span></li>
+      </ul>
+    </div>
+    <form class="form-kaart" data-contact-form novalidate data-rev>
+      <div class="form-rij">
+        <label class="veld">Je naam<input name="naam" autocomplete="name" required></label>
+        <label class="veld">Telefoon <span class="optioneel">(niet verplicht)</span><input name="telefoon" type="tel" autocomplete="tel"></label>
+      </div>
+      <label class="veld">E-mail<input name="email" type="email" autocomplete="email"></label>
+      <label class="veld">Datum, aantal personen en gelegenheid<textarea name="bericht" required placeholder="Bijvoorbeeld: zaterdag 14 maart, 14 personen, een dertigste verjaardag"></textarea></label>
+      <p class="fout" data-contact-fout hidden role="alert"></p>
+      <button type="submit" class="knop knop-vol knop-vul">Verstuur mijn aanvraag <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ BEZOEK ============ -->
+<section class="sectie visit" id="bezoek" aria-labelledby="bezoek-kop">
+  <div class="schulp schulp-boven" aria-hidden="true"></div>
+  <div class="wrap visit-lay">
+    <div class="visit-info" data-rev>
+      <p class="eyebrow">Kom langs</p>
+      <h2 id="bezoek-kop">Ovenhof 7, 's-Hertogenbosch</h2>
+      <div class="visit-blok">
+        <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg>
+        <div><b>Fornace</b><p>Ovenhof 7, 5211 AB 's-Hertogenbosch</p><p class="dim">Je ruikt het houtvuur al op de hoek. Afhalen doe je bij de balie naast de oven.</p></div>
+      </div>
+      <div class="visit-blok">
+        <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-klok"/></svg>
+        <div><b>Openingstijden</b>
+          <table class="uren">
+            <tr data-dag="1"><th>Maandag</th><td>Gesloten</td></tr>
+            <tr data-dag="2"><th>Dinsdag</th><td>Gesloten</td></tr>
+            <tr data-dag="3"><th>Woensdag</th><td>17:00-22:00</td></tr>
+            <tr data-dag="4"><th>Donderdag</th><td>17:00-22:00</td></tr>
+            <tr data-dag="5"><th>Vrijdag</th><td>17:00-22:00</td></tr>
+            <tr data-dag="6"><th>Zaterdag</th><td>17:00-22:00</td></tr>
+            <tr data-dag="0"><th>Zondag</th><td>17:00-22:00</td></tr>
+          </table>
+          <p class="dim">Bestellen voor afhalen of bezorgen kan tot 21:45.</p>
+        </div>
+      </div>
+    </div>
+    <div class="visit-rechts" data-rev>
+      <figure class="kaartje kaartje-foto"><img src="assets/img/terras-klein.webp" alt="Het terras van Fornace in de avond, met lampjes en planten" loading="lazy" width="760" height="1014"></figure>
+      <div class="faq">
+        <details><summary>Moet ik reserveren? <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary><p>Op vrijdag en zaterdag is dat het veiligst. Online reserveren kan voor 1 tot 8 personen. Zonder reservering ben je ook welkom, als er plek is.</p></details>
+        <details><summary>Bezorgen jullie ook bij mij? <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary><p>Vul je adres in bij je bestelling. Val je buiten ons bezorggebied, dan bellen we je even om samen iets te regelen.</p></details>
+        <details><summary>Kan ik online betalen? <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary><p>Je betaalt bij het afhalen of aan de deur, met pin of contant. Het geld gaat rechtstreeks naar ons, zonder commissie aan een tussenpartij.</p></details>
+        <details><summary>Hebben jullie glutenvrij? <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-plus"/></svg></summary><p>Ja, elke pizza kan op een glutenvrije bodem, voor € 3 extra. Zet allergieën in het opmerkingenveld, dan denkt de keuken mee.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AFSLUITER ============ -->
+<section class="sectie afsluit donker" aria-labelledby="afsluit-kop">
+  <div class="schulp schulp-boven schulp-donker" aria-hidden="true"></div>
+  <div class="wrap afsluit-lay">
+    <div data-rev>
+      <p class="eyebrow">Online bestellen is makkelijk</p>
+      <h2 id="afsluit-kop">Je pizza in drie stappen</h2>
+      <ol class="stappen" data-rev data-stagger>
+        <li data-rev><span class="stap-bord">1</span><div><b>Kies van de kaart</b><p>Met extra's, een glutenvrije bodem of een opmerking voor de keuken.</p></div></li>
+        <li data-rev><span class="stap-bord">2</span><div><b>Kies afhalen of bezorgen</b><p>En het tijdstip dat jou uitkomt. Geen account of app nodig.</p></div></li>
+        <li data-rev><span class="stap-bord">3</span><div><b>Volg je pizza live</b><p>Van de oven tot aan je deur, en je spaart meteen een stempel.</p></div></li>
+      </ol>
+      <div class="afsluit-knoppen">
+        <a href="bestellen.html" class="knop knop-vol knop-groot knop-vul"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
+        <a href="#reserveren" class="knop knop-lijn knop-groot" data-reserveer-open><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bestek"/></svg> Reserveer een tafel</a>
+      </div>
+    </div>
+    <figure class="afsluit-beeld" data-rev="rechts">
+      <div class="bord bord-groot" data-sectie-p><div class="bord-rand" aria-hidden="true"></div><img src="assets/img/margherita-close-klein.webp" alt="Close-up van de luchtige, gevlekte rand van een margherita" loading="lazy" width="760" height="1140"></div>
+      <figcaption class="zweef-kaart" data-zweef><span class="chip-status chip" data-openstatus><span class="stip" aria-hidden="true"></span><span data-openstatus-tekst>Wo t/m zo vanaf 17:00</span></span><b>Trek in pizza?</b><span>Bestel direct bij ons: je pizza gaat pas de oven in als jouw bestelling binnen is.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="voet donker">
+  <div class="wrap">
+    <div class="voet-raster">
+      <div>
+        <span class="logo-tekst voet-logo"><strong>Fornace</strong><small>Pizza dal forno a legna</small></span>
+        <p>Napolitaanse pizza uit de houtoven, aan tafel of bij jou thuis.</p>
+      </div>
+      <div>
+        <b>Bezoek</b>
+        <p>Ovenhof 7<br>5211 AB 's-Hertogenbosch</p>
+      </div>
+      <div>
+        <b>Open</b>
+        <p>Wo t/m zo 17:00-22:00<br>Ma en di gesloten</p>
+      </div>
+      <div>
+        <b>Snel naar</b>
+        <p><a class="streep" href="bestellen.html">Online bestellen</a></p>
+        <p><a class="streep" href="#reserveren" data-reserveer-open>Reserveer een tafel</a></p>
+      </div>
+    </div>
+    <div class="voet-onder">
+      <span>Fornace is een voorbeeldzaak van ServeMore: bestellingen en reserveringen op deze site zijn een demonstratie.</span>
+      <span>Website, bestellen &amp; reserveren powered by <a href="https://servemore.nl" rel="noopener" target="_blank">ServeMore.nl</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/demo-api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/reserveer-widget.js"></script>
+</body>
+</html>

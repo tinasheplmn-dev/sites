@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bestel online | Fornace, pizza uit de houtoven</title>
+  <meta name="description" content="Bestel Napolitaanse pizza direct bij Fornace: afhalen of bezorgen, kies je tijd en volg je bestelling live.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2B1510">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bestellen.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/demo-api.js"></script>
+</head>
+<body class="bestelpagina">
+<a class="skip" href="#inhoud">Naar de inhoud</a>
+
+<div class="topbalk">
+  <div class="wrap">
+    <p class="topbalk-links"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-vlam"/></svg> Napolitaanse pizza uit de houtoven · deeg dat 48 uur rijst</p>
+    <p class="topbalk-rechts">
+      <a href="bestellen.html" class="topbalk-score"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-scooter"/></svg> <strong>Afhalen of bezorgen</strong> <span class="lang">· bestel direct bij ons</span></a>
+      <a href="index.html#bestellen" class="topbalk-ig"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-pizza"/></svg> Spaarkaart: 8e pizza cadeau</a>
+    </p>
+  </div>
+</div>
+
+<header class="kop" data-balk>
+  <div class="wrap kop-in">
+    <a href="index.html" class="logo" aria-label="Fornace, terug naar boven">
+      <span class="logo-merk" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5.5 33V20a14.5 14.5 0 0 1 29 0v13Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9.5 33V21a10.5 10.5 0 0 1 21 0v12" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.2 2.6"/><text x="20" y="30.4" text-anchor="middle" font-family="Gloock, serif" font-size="17" fill="currentColor">F</text></svg></span>
+      <span class="logo-tekst"><strong>Fornace</strong><small>Pizza dal forno a legna</small></span>
+    </a>
+    <nav class="nav" aria-label="Hoofdmenu">
+      <a href="index.html#pizzas" class="streep">Pizza's</a>
+      <a href="index.html#menu" class="streep">Menukaart</a>
+      <a href="index.html#bestellen" class="streep">Bestellen</a>
+      <a href="index.html#verhaal" class="streep">Ons verhaal</a>
+      <a href="index.html#bezoek" class="streep">Bezoek</a>
+    </nav>
+    <div class="kop-knoppen">
+      <a href="index.html#reserveren" class="knop knop-lijn kop-reserveer" data-reserveer-open><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bestek"/></svg> Reserveer</a>
+      <a href="bestellen.html" class="knop knop-vol knop-vul" aria-current="page"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
+      <button class="menuknop" type="button" aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen" data-menuknop><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobiel-menu" id="mobiel-menu" data-menu>
+  <div class="mobiel-menu-kop">
+    <span class="logo-tekst"><strong>Fornace</strong><small>Pizza dal forno a legna</small></span>
+    <button type="button" class="menuknop menuknop-dicht" aria-label="Menu sluiten" data-menu-sluit><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-kruis"/></svg></button>
+  </div>
+  <nav aria-label="Mobiel menu">
+    <a href="index.html#pizzas" data-menu-sluit>Pizza's</a>
+    <a href="index.html#menu" data-menu-sluit>Menukaart</a>
+    <a href="bestellen.html">Bestellen</a>
+    <a href="index.html#verhaal" data-menu-sluit>Ons verhaal</a>
+    <a href="index.html#reserveren" data-menu-sluit>Reserveren</a>
+    <a href="index.html#bezoek" data-menu-sluit>Bezoek</a>
+  </nav>
+  <div class="mobiel-menu-voet">
+    <a href="bestellen.html" class="knop knop-vol"><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> Bestel online</a>
+    <a href="index.html#reserveren" class="knop knop-lijn" data-menu-sluit data-reserveer-open><svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-bestek"/></svg> Reserveer een tafel</a>
+  </div>
+</div>
+
+<main id="inhoud" class="bestel-zone donker">
+  <section class="bestel-kop" aria-label="Bestel online">
+    <div class="wrap bestel-kop-in" data-hero>
+      <div>
+        <p class="eyebrow" data-hero-item>Afhalen of bezorgen</p>
+        <h1 data-hero-item>Bestel online</h1>
+        <p class="bestel-kop-tekst" data-hero-item>Kies van de kaart, kies afhalen of bezorgen en het tijdstip dat jou uitkomt. Je betaalt bij ontvangst, met pin of contant.</p>
+      </div>
+      <figure class="bestel-kop-foto" aria-hidden="true"><img src="assets/img/oven-schep-klein.webp" alt="" width="760" height="1014"></figure>
+    </div>
+  </section>
+
+  <div class="bestel-balk" data-bestel-balk>
+    <div class="wrap">
+      <label class="bestel-zoek">
+        <span class="visueel-weg">Zoek in de kaart</span>
+        <input type="search" data-bestel-zoek placeholder="Zoek een gerecht..." autocomplete="off">
+      </label>
+      <nav class="bestel-chips" aria-label="Spring naar een categorie">
+        <a href="#bestel-antipasti" data-chip="antipasti">Antipasti</a>
+        <a href="#bestel-pizza-rossa" data-chip="pizza-rossa">Pizza rossa</a>
+        <a href="#bestel-pizza-bianca" data-chip="pizza-bianca">Pizza bianca</a>
+        <a href="#bestel-pasta" data-chip="pasta">Pasta</a>
+        <a href="#bestel-dolci" data-chip="dolci">Dolci</a>
+        <a href="#bestel-drinken" data-chip="drinken">Drinken</a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="bestel-lijf" aria-label="Kies je gerechten">
+    <div class="wrap bestel-indeling">
+      <div class="bestel-menu">
+        <p class="mandje-leeg" data-zoek-leeg hidden>Niets gevonden. Probeer een ander woord, of blader door de categorieën.</p>
+
+        <details class="menu-categorie" id="bestel-antipasti" open>
+          <summary>
+            <h2>Antipasti</h2>
+            <span class="aantal">4 gerechten</span>
+          </summary>
+          <div class="gerechten">
+            <div class="bestel-regel" data-item="antipasti-0" data-zoektekst="pane della casa ovenbrood met rozemarijn, zeezout en olijfolie">
+              <div class="info">
+                <div class="naam">Pane della casa <span class="prijs">· € 6,50</span></div>
+                <div class="oms">Ovenbrood met rozemarijn, zeezout en olijfolie</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Pane della casa minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Pane della casa toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="antipasti-1" data-zoektekst="burrata e pomodori burrata op rijpe tomaat met basilicumolie">
+              <figure class="bestel-foto"><img src="assets/img/burrata-klein.webp" alt="Burrata e pomodori" width="120" height="120" loading="lazy"></figure>
+              <div class="info">
+                <div class="naam">Burrata e pomodori <span class="prijs">· € 12,50</span></div>
+                <div class="oms">Burrata op rijpe tomaat met basilicumolie</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Burrata e pomodori minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Burrata e pomodori toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="antipasti-2" data-zoektekst="bruschetta geroosterd brood met tomaat, knoflook en basilicum">
+              <div class="info">
+                <div class="naam">Bruschetta <span class="prijs">· € 8,00</span></div>
+                <div class="oms">Geroosterd brood met tomaat, knoflook en basilicum</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Bruschetta minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Bruschetta toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="antipasti-3" data-zoektekst="arancini drie gefrituurde rijstballetjes met ragù van rund en mozzarella">
+              <div class="info">
+                <div class="naam">Arancini <span class="prijs">· € 9,50</span></div>
+                <div class="oms">Drie gefrituurde rijstballetjes met ragù van rund en mozzarella</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Arancini minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Arancini toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-categorie" id="bestel-pizza-rossa" open>
+          <summary>
+            <h2>Pizza rossa</h2>
+            <span class="aantal">7 gerechten</span>
+          </summary>
+          <div class="gerechten">
+            <div class="bestel-regel" data-item="pizza-rossa-0" data-zoektekst="margherita san marzano-tomaat, fior di latte, basilicum en olijfolie">
+              <figure class="bestel-foto"><img src="assets/img/margherita-boven-klein.webp" alt="Margherita" width="120" height="120" loading="lazy"></figure>
+              <div class="info">
+                <div class="naam">Margherita <span class="prijs">· € 12,50</span></div>
+                <div class="oms">San Marzano-tomaat, fior di latte, basilicum en olijfolie</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Margherita minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Margherita toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="pizza-rossa-1" data-zoektekst="marinara tomaat, knoflook, oregano en olijfolie">
+              <div class="info">
+                <div class="naam">Marinara <span class="prijs">· € 10,00</span></div>
+                <div class="oms">Tomaat, knoflook, oregano en olijfolie</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Marinara minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Marinara toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="pizza-rossa-2" data-zoektekst="diavola tomaat, fior di latte, pittige salame en chili-olie">
+              <figure class="bestel-foto"><img src="assets/img/diavola-klein.webp" alt="Diavola" width="120" height="120" loading="lazy"></figure>
+              <div class="info">
+                <div class="naam">Diavola <span class="prijs">· € 15,50</span></div>
+                <div class="oms">Tomaat, fior di latte, pittige salame en chili-olie</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Diavola minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Diavola toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="pizza-rossa-3" data-zoektekst="bufala tomaat, buffelmozzarella en basilicum">
+              <figure class="bestel-foto"><img src="assets/img/bufala-klein.webp" alt="Bufala" width="120" height="120" loading="lazy"></figure>
+              <div class="info">
+                <div class="naam">Bufala <span class="prijs">· € 16,50</span></div>
+                <div class="oms">Tomaat, buffelmozzarella en basilicum</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Bufala minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Bufala toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="pizza-rossa-4" data-zoektekst="pomodorini kerstomaatjes, salame, fior di latte en basilicum">
+              <figure class="bestel-foto"><img src="assets/img/pomodorini-klein.webp" alt="Pomodorini" width="120" height="120" loading="lazy"></figure>
+              <div class="info">
+                <div class="naam">Pomodorini <span class="prijs">· € 16,00</span></div>
+                <div class="oms">Kerstomaatjes, salame, fior di latte en basilicum</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Pomodorini minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Pomodorini toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="pizza-rossa-5" data-zoektekst="crudo e rucola tomaat, fior di latte, prosciutto crudo, rucola en grana">
+              <figure class="bestel-foto"><img src="assets/img/rucola-klein.webp" alt="Crudo e rucola" width="120" height="120" loading="lazy"></figure>
+              <div class="info">
+                <div class="naam">Crudo e rucola <span class="prijs">· € 17,50</span></div>
+                <div class="oms">Tomaat, fior di latte, prosciutto crudo, rucola en Grana</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Crudo e rucola minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Crudo e rucola toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="pizza-rossa-6" data-zoektekst="capricciosa tomaat, fior di latte, ham, champignons, artisjok en olijven">
+              <div class="info">
+                <div class="naam">Capricciosa <span class="prijs">· € 16,50</span></div>
+                <div class="oms">Tomaat, fior di latte, ham, champignons, artisjok en olijven</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Capricciosa minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Capricciosa toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-categorie" id="bestel-pizza-bianca" open>
+          <summary>
+            <h2>Pizza bianca</h2>
+            <span class="aantal">3 gerechten</span>
+          </summary>
+          <div class="gerechten">
+            <div class="bestel-regel" data-item="pizza-bianca-0" data-zoektekst="quattro formaggi fior di latte, gorgonzola, taleggio en grana">
+              <figure class="bestel-foto"><img src="assets/img/pecorino-klein.webp" alt="Quattro formaggi" width="120" height="120" loading="lazy"></figure>
+              <div class="info">
+                <div class="naam">Quattro formaggi <span class="prijs">· € 16,00</span></div>
+                <div class="oms">Fior di latte, gorgonzola, taleggio en Grana</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Quattro formaggi minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Quattro formaggi toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="pizza-bianca-1" data-zoektekst="salsiccia e friarielli venkelworst, stengelbroccoli en gerookte provola">
+              <div class="info">
+                <div class="naam">Salsiccia e friarielli <span class="prijs">· € 17,00</span></div>
+                <div class="oms">Venkelworst, stengelbroccoli en gerookte provola</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Salsiccia e friarielli minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Salsiccia e friarielli toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="pizza-bianca-2" data-zoektekst="funghi e tartufo bospaddenstoelen, truffelcrème en fior di latte">
+              <div class="info">
+                <div class="naam">Funghi e tartufo <span class="prijs">· € 18,50</span></div>
+                <div class="oms">Bospaddenstoelen, truffelcrème en fior di latte</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Funghi e tartufo minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Funghi e tartufo toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-categorie" id="bestel-pasta" open>
+          <summary>
+            <h2>Pasta</h2>
+            <span class="aantal">3 gerechten</span>
+          </summary>
+          <div class="gerechten">
+            <div class="bestel-regel" data-item="pasta-0" data-zoektekst="spaghetti al pomodoro tomatensaus met basilicum en grana">
+              <figure class="bestel-foto"><img src="assets/img/pasta-vork-klein.webp" alt="Spaghetti al pomodoro" width="120" height="120" loading="lazy"></figure>
+              <div class="info">
+                <div class="naam">Spaghetti al pomodoro <span class="prijs">· € 13,50</span></div>
+                <div class="oms">Tomatensaus met basilicum en Grana</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Spaghetti al pomodoro minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Spaghetti al pomodoro toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="pasta-1" data-zoektekst="rigatoni all&#x27;arrabbiata pittige tomatensaus met knoflook en peterselie">
+              <figure class="bestel-foto"><img src="assets/img/pasta-donker-klein.webp" alt="Rigatoni all&#x27;arrabbiata" width="120" height="120" loading="lazy"></figure>
+              <div class="info">
+                <div class="naam">Rigatoni all&#x27;arrabbiata <span class="prijs">· € 14,00</span></div>
+                <div class="oms">Pittige tomatensaus met knoflook en peterselie</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Rigatoni all&#x27;arrabbiata minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Rigatoni all&#x27;arrabbiata toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="pasta-2" data-zoektekst="tagliatelle al ragù langzaam gegaarde ragù van rund en varken">
+              <div class="info">
+                <div class="naam">Tagliatelle al ragù <span class="prijs">· € 16,50</span></div>
+                <div class="oms">Langzaam gegaarde ragù van rund en varken</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Tagliatelle al ragù minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Tagliatelle al ragù toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-categorie" id="bestel-dolci" open>
+          <summary>
+            <h2>Dolci</h2>
+            <span class="aantal">3 gerechten</span>
+          </summary>
+          <div class="gerechten">
+            <div class="bestel-regel" data-item="dolci-0" data-zoektekst="tiramisù della casa mascarpone, espresso en cacao, elke ochtend gemaakt">
+              <figure class="bestel-foto"><img src="assets/img/tiramisu-3-klein.webp" alt="Tiramisù della casa" width="120" height="120" loading="lazy"></figure>
+              <div class="info">
+                <div class="naam">Tiramisù della casa <span class="prijs">· € 7,50</span></div>
+                <div class="oms">Mascarpone, espresso en cacao, elke ochtend gemaakt</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Tiramisù della casa minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Tiramisù della casa toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="dolci-1" data-zoektekst="panna cotta met een compote van rood fruit">
+              <div class="info">
+                <div class="naam">Panna cotta <span class="prijs">· € 6,50</span></div>
+                <div class="oms">Met een compote van rood fruit</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Panna cotta minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Panna cotta toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="dolci-2" data-zoektekst="cannolo siciliano krokante koker met ricotta en pistache">
+              <div class="info">
+                <div class="naam">Cannolo siciliano <span class="prijs">· € 5,50</span></div>
+                <div class="oms">Krokante koker met ricotta en pistache</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Cannolo siciliano minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Cannolo siciliano toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="menu-categorie" id="bestel-drinken" open>
+          <summary>
+            <h2>Drinken</h2>
+            <span class="aantal">5 gerechten</span>
+          </summary>
+          <div class="gerechten">
+            <div class="bestel-regel" data-item="drinken-0" data-zoektekst="limonata della casa huisgemaakte citroenlimonade, 0,33 l">
+              <div class="info">
+                <div class="naam">Limonata della casa <span class="prijs">· € 4,00</span></div>
+                <div class="oms">Huisgemaakte citroenlimonade, 0,33 l</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Limonata della casa minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Limonata della casa toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="drinken-1" data-zoektekst="san pellegrino bruisend water, 0,5 l">
+              <div class="info">
+                <div class="naam">San Pellegrino <span class="prijs">· € 3,80</span></div>
+                <div class="oms">Bruisend water, 0,5 l</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén San Pellegrino minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="San Pellegrino toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="drinken-2" data-zoektekst="birra moretti fles, 0,33 l">
+              <div class="info">
+                <div class="naam">Birra Moretti <span class="prijs">· € 4,20</span></div>
+                <div class="oms">Fles, 0,33 l</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Birra Moretti minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Birra Moretti toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="drinken-3" data-zoektekst="huiswijn rood fles uit puglia, 0,75 l">
+              <figure class="bestel-foto"><img src="assets/img/wijn-klein.webp" alt="Huiswijn rood" width="120" height="120" loading="lazy"></figure>
+              <div class="info">
+                <div class="naam">Huiswijn rood <span class="prijs">· € 22,00</span></div>
+                <div class="oms">Fles uit Puglia, 0,75 l</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Huiswijn rood minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Huiswijn rood toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+            <div class="bestel-regel" data-item="drinken-4" data-zoektekst="espresso voor bij de tiramisù">
+              <figure class="bestel-foto"><img src="assets/img/espresso-klein.webp" alt="Espresso" width="120" height="120" loading="lazy"></figure>
+              <div class="info">
+                <div class="naam">Espresso <span class="prijs">· € 2,80</span></div>
+                <div class="oms">Voor bij de tiramisù</div>
+              </div>
+              <div class="plusmin">
+                <button type="button" class="telknop" data-min aria-label="Eén Espresso minder" hidden>−</button>
+                <span class="aantal" data-aantal hidden>0</span>
+                <button type="button" class="telknop" data-plus aria-label="Espresso toevoegen aan je bestelling">+</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+      </div>
+
+      <aside class="mandje" id="mandje" aria-label="Jouw bestelling">
+        <h2>Jouw bestelling</h2>
+        <div id="mandje-stap-kiezen">
+          <div data-account-plek></div>
+          <div class="mandje-regels" data-mandje-regels aria-live="polite">
+            <p class="mandje-leeg">Nog leeg. Kies een pizza van de kaart.</p>
+          </div>
+          <div class="mandje-totaal" data-mandje-totaal hidden><span>Totaal</span><span data-totaal>€ 0,00</span></div>
+          <button class="knop knop-vol" data-naar-afronden disabled>Bestelling afronden</button>
+          <p class="nootje">Betalen doe je bij ontvangst (pin of contant).</p>
+        </div>
+
+        <form id="mandje-stap-afronden" class="formulier" hidden novalidate>
+          <div class="veld">
+            <span style="font-weight:700;font-size:var(--fs-klein)">Hoe wil je je bestelling ontvangen?</span>
+            <div class="slot-raster" id="wijze" role="group" aria-label="Hoe wil je je bestelling ontvangen?">
+              <button type="button" class="slot" data-wijze="afhalen" aria-pressed="true">Afhalen</button>
+              <button type="button" class="slot" data-wijze="bezorgen" aria-pressed="false">Bezorgen</button>
+            </div>
+          </div>
+          <div class="veld" id="bezorg-velden" hidden>
+            <label for="b-adres">Straat en huisnummer</label>
+            <input id="b-adres" name="adres" autocomplete="street-address">
+            <p class="fout" data-fout="adres" hidden></p>
+            <label for="b-postcode" style="margin-top:.4rem">Postcode en plaats</label>
+            <input id="b-postcode" name="postcode" autocomplete="postal-code" placeholder="5211 AB 's-Hertogenbosch">
+            <p class="fout" data-fout="postcode" hidden></p>
+            <p class="nootje" style="text-align:left">Val je buiten ons bezorggebied, dan bellen we je even.</p>
+          </div>
+          <div class="veld">
+            <label for="afhaaltijd" data-tijd-label>Afhaaltijd</label>
+            <select id="afhaaltijd" name="tijd" required></select>
+            <p class="fout" data-fout="tijd" hidden></p>
+          </div>
+          <div class="veld">
+            <label for="b-naam">Je naam</label>
+            <input id="b-naam" name="naam" autocomplete="name" required>
+            <p class="fout" data-fout="naam" hidden></p>
+          </div>
+          <div class="veld">
+            <label for="b-telefoon">Telefoonnummer</label>
+            <input id="b-telefoon" name="telefoon" type="tel" autocomplete="tel" inputmode="tel" required>
+            <p class="fout" data-fout="telefoon" hidden></p>
+          </div>
+          <div class="veld">
+            <label for="b-opmerking">Opmerking <span style="font-weight:400">(niet verplicht)</span></label>
+            <textarea id="b-opmerking" name="opmerking" rows="2" placeholder="Bijvoorbeeld: pizza goed doorbakken"></textarea>
+          </div>
+          <div class="mandje-totaal"><span>Totaal</span><span data-totaal>€ 0,00</span></div>
+          <button class="knop knop-vol" type="submit" data-verstuur>Plaats bestelling</button>
+          <button class="knop knop-lijn" type="button" data-terug>Terug naar de kaart</button>
+          <p class="fout" data-fout="algemeen" hidden></p>
+          <p class="nootje">Je krijgt direct je bestelnummer en tijd te zien. Betalen doe je bij ontvangst.</p>
+        </form>
+
+        <div id="mandje-stap-klaar" class="bevestiging" hidden>
+          <span class="eyebrow">Grazie!</span>
+          <p class="nummer" data-bevestig-nummer></p>
+          <p data-bevestig-tekst></p>
+          <div data-account-plek-klaar></div>
+          <p class="dim" style="font-size:1rem">Is er iets met je bestelling? Bel ons op <a href="tel:0730123456" style="font-weight:700">073 012 34 56</a>.</p>
+          <a class="knop knop-lijn" href="index.html">Terug naar de homepagina</a>
+        </div>
+
+        <p class="mettafel-noot bestel-noot" style="margin-top:1rem">Bestelsysteem powered by <a href="https://servemore.nl" rel="noopener" target="_blank">ServeMore.nl</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bestel-faq" aria-label="Goed om te weten">
+    <div class="wrap" style="max-width:880px">
+      <h2>Goed om te weten</h2>
+      <details class="faq-item" open>
+        <summary><h3>Kan ik online betalen?</h3></summary>
+        <p>Je betaalt bij ontvangst: met pin of contant, aan de balie of aan de deur. Het geld komt rechtstreeks bij ons, zonder commissie aan een tussenpartij.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Bezorgen jullie ook bij mij?</h3></summary>
+        <p>Vul je adres in bij je bestelling. Val je buiten ons bezorggebied, dan bellen we je even om samen iets te regelen.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Ik heb een allergie. Kan de keuken daar rekening mee houden?</h3></summary>
+        <p>Zet het in het opmerkingenveld bij je bestelling, dan denkt de keuken mee. Elke pizza kan ook op een glutenvrije bodem.</p>
+      </details>
+    </div>
+  </section>
+
+  <a class="knop knop-vol mandje-zwever" href="#mandje" data-mandje-zwever hidden>
+    <svg class="ikoon" aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg>
+    <span data-zwever-tekst>Bekijk je bestelling</span>
+  </a>
+</main>
+
+<footer class="voet donker">
+  <div class="wrap">
+    <div class="voet-raster">
+      <div>
+        <span class="logo-tekst voet-logo"><strong>Fornace</strong><small>Pizza dal forno a legna</small></span>
+        <p>Napolitaanse pizza uit de houtoven, aan tafel of bij jou thuis.</p>
+      </div>
+      <div>
+        <b>Bezoek</b>
+        <p>Ovenhof 7<br>5211 AB 's-Hertogenbosch</p>
+      </div>
+      <div>
+        <b>Open</b>
+        <p>Wo t/m zo 17:00-22:00<br>Ma en di gesloten</p>
+      </div>
+      <div>
+        <b>Snel naar</b>
+        <p><a class="streep" href="bestellen.html">Online bestellen</a></p>
+        <p><a class="streep" href="index.html#reserveren" data-reserveer-open>Reserveer een tafel</a></p>
+      </div>
+    </div>
+    <div class="voet-onder">
+      <span>Fornace is een voorbeeldzaak van ServeMore: bestellingen en reserveringen op deze site zijn een demonstratie.</span>
+      <span>Website, bestellen &amp; reserveren powered by <a href="https://servemore.nl" rel="noopener" target="_blank">ServeMore.nl</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/reserveer-widget.js" defer></script>
+<script src="js/kaartdata.js" defer></script>
+<script src="js/bestellen.js" defer></script>
+<script src="js/bestel-plus.js" defer></script>
+</body>
+</html>
