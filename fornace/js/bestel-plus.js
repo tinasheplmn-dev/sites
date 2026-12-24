@@ -41,9 +41,9 @@
 
     /* 1. opties: bij elke pizza een bodem en extra's, met meerprijs */
     opties: [
-      { sleutel: 'bodem', naam: { nl: 'Bodem', en: 'Base' }, categorieen: ['pizza-rossa', 'pizza-bianca'],
+      { sleutel: 'bodem', naam: { nl: 'Bodem', en: 'Base' }, categorieen: ['pizza'],
         keuzes: [{ nl: 'klassiek', en: 'classic' }, { nl: 'glutenvrij', en: 'gluten free', extra: 3 }], standaard: /^klassiek$/i },
-      { sleutel: 'extra', naam: { nl: 'Extra erop', en: 'Extra toppings' }, categorieen: ['pizza-rossa', 'pizza-bianca'], standaard: /^geen extra$/i,
+      { sleutel: 'extra', naam: { nl: 'Extra erop', en: 'Extra toppings' }, categorieen: ['pizza'], standaard: /^geen extra$/i,
         keuzes: [{ nl: 'geen extra', en: 'no extra' }, { nl: 'extra fior di latte', en: 'extra fior di latte', extra: 2 }, { nl: 'buffelmozzarella', en: 'buffalo mozzarella', extra: 3.5 },
                  { nl: "'nduja (pittig)", en: "'nduja (spicy)", extra: 2.5 }, { nl: 'burrata in het midden', en: 'burrata in the middle', extra: 4.5 }] },
     ],
@@ -51,12 +51,12 @@
 
     /* 2. maak het compleet: zodra er een pizza of pasta in het mandje zit */
     compleet: {
-      hoofdCategorieen: ['pizza-rossa', 'pizza-bianca', 'pasta'],
+      hoofdCategorieen: ['pizza', 'pasta'],
       max: 2,
       groepen: [
         { sleutel: 'vooraf', categorie: 'antipasti', ids: ['antipasti-1', 'antipasti-0'],
           reden: { nl: 'Om te delen, vooraf', en: 'To share, before the main' } },
-        { sleutel: 'dolce', categorie: 'dolci', ids: ['dolci-0', 'dolci-2'],
+        { sleutel: 'dolce', categorie: 'dolci', ids: ['dolci-0', 'dolci-1'],
           reden: { nl: 'Huisgemaakt, voor erna', en: 'Homemade, for afterwards' } },
       ],
     },
@@ -79,7 +79,7 @@
        diëten; de filters lezen alleen de ingrediënten uit naam en omschrijving. */
     dieet: [
       { sleutel: 'zonder', groep: 'soort', label: { nl: 'Vegetarisch', en: 'Vegetarian' },
-        woorden: /./, niet: /salame|ham\b|prosciutto|crudo|ragù|ragu|worst|salsiccia|rund|varken|ansjovis/i,
+        woorden: /./, niet: /salame|ham\b|prosciutto|crudo|ragù|ragu|rund|varken|negroni|wijn|espresso|bitter/i,
         noot: { nl: 'Op basis van de ingrediënten op de kaart. Eet je strikt vegetarisch, zet het in je opmerking.',
                 en: 'Based on the ingredients on the menu. If you eat strictly vegetarian, mention it in your note.' } },
       { sleutel: 'pikant', groep: 'dieet', ikoon: 'i-vlam', label: { nl: 'Pikant', en: 'Spicy' },

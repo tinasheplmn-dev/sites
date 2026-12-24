@@ -512,3 +512,5 @@ html:not(.voorbij-hero) .reserveer-zwever { opacity: 0; pointer-events: none; }
 .bestel-promo .glas-tekst h3 { font-size: 1.4rem; }
 .bord img { object-position: 50% 50%; }
 @media (max-width: 1180px) { .kop-knoppen .kop-reserveer { display: none; } }
+.kaart-lijst li { align-items: center; }
+.kaart-duim { width: 56px; height: 56px; flex: none; border-radius: 12px; object-fit: cover; box-shadow: 0 6px 14px rgba(43, 21, 16, .18); }
